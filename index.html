@@ -175,8 +175,10 @@ function viewMe() {
   <div class="foot">Данные на момент открытия приложения</div>`;
 }
 function addStat(k) {
-  if (tg && tg.sendData) { try { tg.sendData('add:' + k); return; } catch (e) {} }
-  alert('Добавить в статистику можно из чата с ботом.');
+  // ссылка на бота с командой: бот получит /start add_<токен> и добавит матч в статистику
+  const link = 'https://t.me/bethint_bot?start=add_' + k;
+  if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 300); }
+  else location.href = link;
 }
 function show(t) {
   document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.dataset.t === t));
