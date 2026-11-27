@@ -17,13 +17,23 @@
   --disp:Unbounded,Onest,system-ui,sans-serif;--body:Onest,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--night);overflow-x:hidden}
+html{background:#050404;overflow-x:hidden}
 body{--top-safe:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));--bot-safe:var(--tg-safe-area-inset-bottom,0px);color:var(--flood);font-family:var(--body);font-size:15px;line-height:1.45;min-height:100vh;padding:calc(12px + var(--top-safe)) 16px calc(116px + var(--bot-safe));overflow-x:hidden;
   font-variant-numeric:tabular-nums;
-  background:
-    radial-gradient(70% 340px at 0 0,rgba(232,45,48,.30),transparent 70%),
-    radial-gradient(60% 300px at 85% 0,rgba(249,146,40,.16),transparent 70%),
-    radial-gradient(80% 380px at 100% 100%,rgba(34,197,94,.14),transparent 70%),var(--night);background-attachment:fixed}
+  background:transparent}
+/* живой фон: чёрная основа, медленно плывущие цветные пятна света и искры */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050404}
+.aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.32;mix-blend-mode:screen;will-change:transform}
+.aura .o1{left:-35vmax;top:-30vmax;background:radial-gradient(closest-side,#ff5a1f,transparent);animation:drift1 26s ease-in-out infinite alternate}
+.aura .o2{right:-40vmax;top:-10vmax;background:radial-gradient(closest-side,#e8203f,transparent);opacity:.24;animation:drift2 32s ease-in-out infinite alternate}
+.aura .o3{left:-20vmax;bottom:-45vmax;background:radial-gradient(closest-side,#1fd760,transparent);opacity:.2;animation:drift3 29s ease-in-out infinite alternate}
+.aura .o4{right:-30vmax;bottom:-35vmax;background:radial-gradient(closest-side,#7c3aed,transparent);opacity:.2;animation:drift4 35s ease-in-out infinite alternate}
+.aura:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(0,0,0,.55))}
+@keyframes drift1{to{transform:translate(28vw,22vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-30vw,30vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(35vw,-25vh) scale(1.2)}}
+@keyframes drift4{to{transform:translate(-25vw,-30vh) scale(1.1)}}
+#sparks{position:absolute;inset:0;width:100%;height:100%}
 svg.i{width:20px;height:20px;flex:none;display:block}
 button{font-family:inherit}
 :focus-visible{outline:2px solid var(--or2);outline-offset:2px}
@@ -147,12 +157,15 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
   border-color:color-mix(in srgb,var(--rc) 30%,transparent)}
 .rankrow .nm{font-family:var(--disp);font-size:22px;font-weight:800}
 .ladder{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:18px -6px 4px}
-.ladder:before{content:"";position:absolute;left:7%;right:7%;top:15px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--rc) var(--lp),rgba(255,255,255,.08) var(--lp))}
-.rung{position:relative}
-.rung{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;font-weight:600;color:var(--mut);letter-spacing:-.2px;white-space:nowrap;min-width:0}
-.rung svg{width:28px;height:28px}
+.ladder:before{content:"";position:absolute;left:7%;right:7%;top:31px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--rc) var(--lp),rgba(255,255,255,.08) var(--lp))}
+.rung{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;font-size:9.5px;font-weight:600;color:var(--mut);letter-spacing:-.2px;white-space:nowrap;min-width:0;height:62px}
+.rung svg{width:24px;height:24px;transition:transform .3s}
 .rung.off svg{opacity:.22;filter:grayscale(1)}
-.rung.cur{color:var(--flood)}
+.rung.cur{color:var(--rc);font-size:11px;font-weight:800;z-index:1}
+.rung.cur svg{width:46px;height:46px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--rc) 70%,transparent)) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.rung.cur:before{content:"";position:absolute;top:-2px;left:50%;width:54px;height:54px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 35%,transparent),transparent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.15);opacity:.6}}
 .prog{position:relative;height:12px;border-radius:9px;background:var(--stand2);overflow:hidden;margin-top:14px;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
 .prog:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 2px),rgba(0,0,0,.45) calc(100%/7 - 2px) calc(100%/7))}
 .prog i{display:block;height:100%;border-radius:9px}
@@ -218,16 +231,25 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .gifts b{display:block;font-family:var(--disp);font-size:18px;font-weight:800;color:var(--pitch);margin:3px 0 1px}
 
 /* колесо */
-.coinsel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
-.copt{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 4px 11px;border-radius:20px;border:1.5px solid var(--edge);background:var(--stand);cursor:pointer;transition:border-color .2s,background .2s}
-.copt svg{width:40px;height:40px;transition:transform .25s}
-.copt b{font-size:13.5px;font-weight:700}
-.copt small{font-size:11px;color:var(--mut);text-align:center;line-height:1.25;min-height:28px;display:flex;align-items:center}
-.copt .cnt{position:absolute;top:8px;right:8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font-family:var(--disp);font-size:11px;font-weight:800;background:var(--stand2);color:var(--mut2)}
-.copt .cnt.has{background:var(--pitch);color:#03230f}
-.copt.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,200,61,.16),var(--stand))}
-.copt.on svg{transform:scale(1.12)}
-.copt .mine{position:absolute;top:-9px;left:50%;transform:translateX(-50%);height:18px;padding:0 8px;border-radius:9px;display:flex;align-items:center;white-space:nowrap;background:var(--or);color:#2b0f00;font-size:10.5px;font-weight:800}
+.coinsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+.copt{--mc:#cd7f32;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 6px 12px;border-radius:22px;cursor:pointer;
+  background:radial-gradient(120% 80% at 50% 0,color-mix(in srgb,var(--mc) 26%,transparent),transparent 70%),linear-gradient(180deg,#1a1716,#0f0d0c);
+  border:1.5px solid color-mix(in srgb,var(--mc) 28%,transparent);opacity:.72;transition:opacity .25s,transform .25s,box-shadow .25s,border-color .25s}
+.copt[data-k="2"]{--mc:#c9d2de}.copt[data-k="3"]{--mc:#ffc83d}
+.copt .coinw{position:relative;width:54px;height:54px;margin-bottom:6px;transition:transform .3s}
+.copt .coinw svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.copt .coinw:after{content:"";position:absolute;left:12%;right:12%;bottom:-7px;height:6px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--mc) 55%,transparent),transparent)}
+.copt b{font-family:var(--disp);font-size:13px;font-weight:800;color:var(--mc);letter-spacing:-.2px}
+.copt small{font-size:10.5px;color:var(--mut);text-align:center;line-height:1.25;min-height:26px;display:flex;align-items:center}
+.copt .cnt{margin-top:6px;height:24px;min-width:48px;padding:0 10px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-family:var(--disp);font-size:12px;font-weight:800;background:rgba(255,255,255,.06);color:var(--mut2);border:1px solid rgba(255,255,255,.08)}
+.copt .cnt.has{background:color-mix(in srgb,var(--mc) 22%,#000);color:#fff;border-color:color-mix(in srgb,var(--mc) 60%,transparent)}
+.copt.on{opacity:1;transform:translateY(-2px);border-color:var(--mc);box-shadow:0 10px 26px color-mix(in srgb,var(--mc) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+.copt.on .coinw{transform:scale(1.12) rotate(-8deg)}
+.copt .mine{position:absolute;top:-10px;left:50%;transform:translateX(-50%);height:20px;padding:0 9px;border-radius:10px;display:flex;align-items:center;white-space:nowrap;
+  background:var(--mc);color:#1a1000;font-size:10px;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.wlegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:14px;font-size:12px;color:var(--mut2)}
+.wlegend span{display:inline-flex;align-items:center;gap:5px}
 .arena{position:relative;margin:10px 0 0;padding:8px 0 0}
 .wheelbox{position:relative;z-index:1;width:min(92vw,370px);margin:0 auto}
 .wheelbox svg{display:block;width:100%;height:auto;overflow:visible}
@@ -264,6 +286,7 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 </head>
 <body>
 <div class="top"><div class="brand"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACAAIADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4qAp4FIKlUVzNnuwiJtpCtShSaCO1Tc15CArTCOOlWNjMwVVLMTgADJP0FXINIlnEsZlC3IUGK1VGkklbIG3C528c8+lDmo7ijQnU0gv6/r7zIIqMo56Kx/Cu4tfhl4rmgFzdWsOmQEf63ULhbcY+hOf0p7eBNHibbe/EbwvDJ/dS4aXn8BWDx9BOylf01/K5rLJsXa8ocv8AitH87HAOjDna35VCwr0UfD3R7k7bH4leFZZOmyS4eHP/AH0KivfhJ43htTdWVjBrFsOfN024S6H5A7v0oWZYe9pSt66fnY5amTYu3NGHN/htL8rnnRFJV27srizuHt7y1lt5k4ZHUqw+qnkVVZMDOQR6ivQjJSV0eLOLi7MZRS0lUSFFFFAG0tSrzUANSqa5We9BkykYqaK3abLbgkSnDSEZAPoB3PtTbeHzmJYlI0GXYDJA7Ae57V6t4Z8MwaRa/wBsax9mt7mCEXAF0C0OlwnpJIOryseEQcsfQAkc1aryWjFXk9l/X9I9XC4aM4urWfLTjq3/AFvfZJat/NrE0fwYIoIrnW2uLGKZd0Vjbjde3SjqT2jT1JwB39afqfip9AuZfD/hqyTS7pGMbWumx+dcsehDzkHn/cBH+1Wd4j8TNrYnW2kubPRJ3x5rYa+1Vl4yx6bR6f6tOgDHrhyTS+Q6SP8AY7Z8BoIHJeXHH72U/NIcY4zj0AqYYTnlep7z/wDJV/n8/wANjkxOeSS5cJ+7j3+215v7N+0bf9vblTUre7vr0z63qNtBKRyl1O91PnHXau4g/Uiiy0/TY7+0xqd6jLMjLKbFUjQ7gdzFpM7RgE8dM0nmiMGO0iSBB/dHNRiNmcFiSc9Sc13ezdrc1vRKx85LER5uZq77tu5Jf2elSaleF9Vu2d5nLy/YleNzuJLKVkztJORx0IpthaX9lepceHdZj89R8osrhrWcn12ttJPsM0hh5PFNaAP8rqHUnowzS9m+Xl5r+qVv0/MlYqPNzctn5N3OysPiLq+p3MHhzx74ch8VK7iFY54vIv4iTgbJQAc89/xNQat8NNN1zSLjxB8M9Sk1i1twWutLlAF9Z/VR/rF/2l/DNc3FfXUEaQy5u7dPuxTOQ0eevlSj5o+PTj1BpLGa/wDD+oQeIvCupT2zWrgmZRtntSeNsqjhkPTIG1uhAPFebLBSpS5sM+R9vsP1XS/dW+ex68cwjiIcuJ/eLv8AbXo+tuzv8tzlXRkYqwwaaRXs9/puk/GHw7da94fsodP8a2UZm1LSYBtj1FB1uIF7P/eX/wCsT406MjlGHIrtweMVdOMlyzjuu3+afR9TgxeF9g04vmi9n3/ya6roMooortOQ1lNSoCzBVUsScADqT6VXU1f0xWk1BEhBadvkhUDrIxCj8s5rmlornt0ffkonf+CdGjiB1q4gS5itJhBZwscLdXh7k/3EAyT2Ck+tUvE3iMa08lulzNc6JbTZkwdjateEcscdFwBj+5GABy2ToeKtTl0GS18M6BO6XWnqthbvEcMbh8GaQEdD8ypn3auOupo2vW2SiSC23RRSY/1jZzJL9XbJ+m0dq48JGU/3j3l+Een37/8ADI7M7xKjL6pH4ae/Zz6vz5fhXp/eYSTMsjXd06yXLgL8g2qqjgIg/hUDgAVVy8773P8AgKj3NNMWbp/IVajXOOOK9NJRVkfLVJt6scsY3HjPPepVjORUyRZY9hmp0iHHBNS2cspFUxnJ/wAKZ5QLDgjntWpFbLJIdxKoPvMOfy966HRvAusa9P5tlYsIMg5Jwqj/AHj1rOdSMdZM4cRjaWHXNVlZeZxKWEkx4BwauW2g6mlytzYowmAKjK7ldTwUZf4lPQg19A+Ffgu0zqsqvdSAZaO3XIH1Y9K7pPDOk+Hk8q2jtVnHB8r5yPq/+FcNXHK2iuj5jFcZKj7+Gi3brsvv/wAj45lOqeD/ABBZeJNEmn0+W2mLRKck2sw5aJs9VIzgn7ykg8g10HxO0jTtf0Kw+KPhy0FtZ6o5i1KzQcWV8Blx/uv94fX3rpPij5CfES7WVljhunWOVyAfLcAeXLj1VsE+oLDvWL8Mr+fV/E2ufDzxNdySr4mieBmnYsYb+PJifJ75Ur/3yKwrylFRxcd4LXzj1Xnbdenmz9DybHrH4OMpK3PZ26KVv12/4ZHkB9qSrl/ZT2OpT2dzGY5onaN0P8LKcEfmDVUrXuRaauiS6p5rtvhhbRXHxBt7y5UGCwjkvpPpGpI/XFcMrc/jXeeACYfDPjS9UYeLQ5EU9xvYLXn5g2qEkuun36H0WSyX1yEn9n3v/AVzfoYtvqVzfahe63O4aWKGW5U9SJpn2g/UGQn/AIDVKRgiJAh+VABVu0sbyLQNQU6fdRus9uZUaJwUjVZGLMCMhc7eenSs4EsxY5ya6qXLzSt0svlb/gni1nJpOW7u363LcWcAZPPNXoBnkniqEfXpWnZQyTusaKSSa1k7HFNN6Itpkuee9WVHI5r07wt8GtW17RZb7DxlF3bAmT7DqMnvgZOAa47XfDOoaFfNDcwnA6MBwRnqDXJHE05vlizCvQnT+JGVCCZhltqqckntXuPgfxnZ6lYQaVOgglhQRxH+FwOBn0b9DXh8EUk8/lopOT6V758NfAKaZpn/AAkGsIUx/q0I5yRwB/tH9BzXNjeVxtLc+K4npUamH/e7rb+vzO7Oqaguni0Sdorc9Y4/lDfXHX8aonnrVLXPEOm6Xsn1GdYFdtqIozgZxnHoKtQzRXECTQSJJG43K6HIYeoNeS07XZ+aVFNpSle2yZ84/F3zJ/E+pPtJiEpiYgcZIrzy41G5sNZ0vxLbMFuQkV4X4B86Ftrc+5jBI/2q7b4oag3/AAlOr2ShSr3e7OeeP/1VxF1Y3b+HNOVrC5ZjPceWgibLxsI2DKMcrndyOOte7SSUYKXXT5W/4B+78NwksBGNtkmvw/zZ0vxr0+C3+LN5qFmoW21SKHU4sdMTIGOP+Bbq85Kc16h8TM3XhDwBqDcyTeHYkY9z5bsteasnNLLW/q8Ivpp92n6HpVJ3m2QK3Neg/DoG58M+NrJTl5NCkdR67GDV50G5rvvg/ewQfFC0sLtgLbUo5dOk57SoQP120Zkn9WnJdNfu1/Q9vJai+uU4y2l7v/gSt+pkWl9dv4d1Flvrp2ae38x2kbLxssilTzkrnbweOlZybjnHYZP8q0bWxubPVtT8O3KhbjZLaBOAfOhbeuR7mMj/AIFSaRcKq3cQhMhuYdqHHTP/AOv9K6KcopycfJ/Ky/4J5tZVOWKSu1pbzvqMtY5J7gRoCSa9/wDhZ8NUaL+3NdYWtpBh3lkXPl56AD+Jz2X8T0rnfh74Gt7Vo9S1kiPaA2GGSg9cd29BXceL/HlrY6NHGQLewgBFtZoeZG7sT3Y92/D0FeTi8d7WXs6ev6/8A/RMu4QlhMN9cxmjtfX7K7vzfRdOvY6fWvF0UV1bW9rKunWVu+LWIPzn++SOrHjLfToMVq3Uej+PNLOn6usVvqJ5W44VJ27Fj/C/+10Pf1r59ae812GLUrqQqZVLIo4Cj0FT+FviDLpWrS6RrLu9tHKyJN1aLB/Ue1Y/VasVzLV9V/kfn2JzLDY2vUo01ZLZ9z1Xwp8J49L8T3V3rRMdtZNudnXp6cd2PYd+vSui8VeMrOwshJKBFap+6tLUHlj/AFPcn/6wrF1Tx3HH4Zja/wBXSazgXdEiyBi/HAHc/j0rwufxPe+LPiHaT3BKwLJiOIH5Y154/wAT3p0oTxDu9kfG5vlLrN8/wrfzt0NjxZqF9qum6hql5IfM4CKOigOMAD0qr4Z+J9/4Zs4YMLcwjO+CQnH1BHQ0viicDw9qCJkAf/FivMZHIUnB54FenSoxnDlktCMuwNCvhZ0KsE4t2t222LniHWH1jWbi/kUB5pGcjPAJJPH51WuL+8j8OadJ/aF1G4nuPKcSvlI1EahVIOQud3A461nSybQXPRRkmtK4066vdW0vw5bRh5wkVmR1Immbe34gvj/gJrecYpxT2X5W/wCCj6rCQVCk1HRJJf19zOw+I6mDwf4BsH/1kPh6J2B6je5avOmXmvRPi/dQ3HxNurC1YG202KLTosdMRIFP65rgGXmsMAmqEW+uv36/qccal1cxqsWV1NZajBd27mOWJ1dHH8LKcg/mBValHvXfJJqzO+MnF3R6x8RLCfVPEWiePfDdrJIPEUaTIsCljFex4EqYHfKhufRjVTw0mmWnjm3u7hI4rS5LSRBiCsUnIaMnp8j8fQqe9P8Ahrqun67ol98M/EN0La01RxJp1254s70DCn/df7p/LvXOS2d54d1e/wDC3iG2lsjBLtmONxtphwJV9UIwCB95SCOQK8KhGSUsHJ6wVl3cOj87bfL+8j6iGMjRxNPM4xum02uimt0/KW69f7rPbtV1qz0nTzPPMGJ+5GrZLn/PevGfE2rX2ra60tw5K7RtVegHoBTbSN7US2V7Ji4Rw6qG3K6EEh0I4ZTxgis3V5M6pkdPLXj8K3wODjRne9/M9ziriirm2FSiuSN1pfr5npdhciPw3pintAOPyrhtUkEniC6BJH+kNj/vqt2K62aHp4zjEP8AQVyl9IT4gucc/wCkH/0Ku6nHVn5DgKNq0n/W51txa+VO2ZSV8sED/gOayPDtwf8AhJrEZwA+cf8AATWhe3JNwRn/AJZj/wBBrntAmC+I7M5zhu3+6azoxfLI+q4jjGVNKC6S/Q7LxFcbtH1EFvX/ANDFedyy574rq9cu9+n6guex/wDQxXI2lrcaheLb2yhnYFssdqoo6sx/hUDkk1rStGLbPmssoPlcV3/yLuj263F/9pnj8y3ttsrpnHmsTiOLPq7YH0DHtXoHw306fTPEWq+NvENtLH/wj6PdSrOpUyX0mREmD0I3Fse4rjbTT59a1Gy8O6FayXiyS7YBt2m9nPBkYHogGev3VHPLGvQ/FN1Y6BoVr4O0y4F3aaVJ5t7c9tQ1Ajn6omPwAx6Vx4mUpv2a3l+Ef+Dt/wAMdeY4iNOmqEN3/T/yXzZ59rRd9UZpiXuiN9y5Od0rEs35ZA+oNZbLmrchZ3Z3Ys7EksepJ6moWWuyKsrHFB2STObpaSiug9YkRyjhlPI9K9k02/0j4w+H7XQNevYNP8a2UYh03Vbg7Y9RQdLeduz/AN1v/rg+MA09HZH3IcH+dcWMwarpSi+Wcdn2/wA0+q6nXhcW6F4tXjLdd/8AJro+h1N/BqHh7UZ/DnivTLi1e1kOIGO2e1J53RMeCh64J2t1BB5qvqGl3zb7qM/bIY1AeWKMh4x1Hmxn5ozg+mPQmux0f4n6Zr2j23h34oaXJrNpbgLaatCQL+y+jn/WL/st+tWr/wCGOs6rc3HiT4d+JIPF6u5mZ7eX7PqMRJJO+IkHPP8ACfwrjjjJUpcuJSg+/wBl+j6X7O3/AG9udE6cZR/dNyj2+0vVdbeX4bGJp4tL6306I38JRoW3eVICyEAcMD0rLn0m3n1mBvt4Rrm4k3bsfJtJx374qDUZ7+xvntvEuhRfaFHzG/tmtZycdNy7ST9c0ljNos2qWhXRrp5JJ0CxfbleNzuAAYNHnaTgHnpXcpSS5kvutb9PyPGhgeWpeFW3y/4f+katzFG97CBdL858s4xxhevX2rN0q30+ynstQvdQ8pBcvHJ0+VACNwHX0/OmX1zo66jdu+kXgdZ3DxfbgkaHccqoWPO0YwOemKXTri+vb9bbw3okQnYfK1hbNdz5x/ebcR9RilHnUb2t62/4P5HqZjOniIKF7W3avd6W6q3mXLqGa8ed13Wunzs2ye6jPmSrnP7uIfM5wM56DuRUWn2d3rV3b6D4e024mW6YYtkObi8I6NIw4VB1/ur1+Y812enfDfV9LvIPEXjTXI/C2xxKs15KLi/lIORshBOD/vE/StC58T6X4f0ibS/B1jNolncj/SNQmIbUr8fX/lmn5AdvSuZ4jmdqfvP/AMlT/X5fgeLVx1KhDkw6u/66/ovvJ4ILH4c6Tc6Zpl7BceJp4vK1LVYfmi02I9YID3c9z1J/Tz69uBcyKI1McEYKxITkgHqSe7HqT/QCnXF41ztjVBFAhykSnIB/vE/xMfX+QqAjjNa0qXJeUneT3Z5UVJy557/1/Xl+ddhUTCrDCoWroN4s5Wiiiug9oKWkooAer44IBHcGr1lfXNldJc2V1NbTpyskblWX6MORWdUin3qZRUlZg2en6f8AGfx7BaLZ3+oW+t2oGPK1W2S7GPTLDd+tWP8AhZWg3R36h8KfB00h6vHbPDk/8BNeXIelWEkb1b864HluHveMLemn5WInVk92elr8RNAgO7T/AIVeD4JOzPbPMQfoxpLv4u+NJ7Y2lleQaRbkf6nS7ZLUY+qjP6152JGPVmP41Krc0LAUFq439dfzucdRJ7nQXGvy3CW8kdskV6qFZ715GmmnbcTuy5OzggfL6Vn+Yzuzu7O7HJZjkk+5qore9Sq1dKgo7HL7OMdiyrU7fUAal3e9KxLiPZqhc0pao2NMqKP/2Q==" alt="">Bet<b>Hint</b></div><div class="chip" id="chip"><i></i>Бета</div></div>
+<div class="aura" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><canvas id="sparks"></canvas></div>
 <main id="view"></main>
 <nav class="tabs" id="tabs"></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div>
@@ -767,8 +790,6 @@ function wheelSVG(w) {  // колесо с серебряным ободом
     <radialGradient id="vign" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
     <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="neck" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f3440"/><stop offset=".3" stop-color="#9aa2b2"/><stop offset=".5" stop-color="#f4f6f9"/><stop offset=".7" stop-color="#9aa2b2"/><stop offset="1" stop-color="#2f3440"/></linearGradient>
-    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2827"/><stop offset="1" stop-color="#121110"/></linearGradient>
     <linearGradient id="ptrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".5" stop-color="#ff2d4b"/><stop offset="1" stop-color="#8a0018"/></linearGradient>
     <pattern id="pin" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="2" height="7" fill="#fff" opacity=".045"/></pattern>
     <clipPath id="disc"><circle cx="${C}" cy="${C}" r="${RIN}"/></clipPath>
@@ -819,39 +840,46 @@ function wheelSVG(w) {  // колесо с серебряным ободом
     const [x1, y1] = pt(RIN + 3, i * 3), [x2, y2] = pt(RIN + (i % 5 ? 5 : 7), i * 3);
     ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2c303b" stroke-opacity=".55" stroke-width=".8"/>`;
   }
-  return `<svg viewBox="0 0 360 452" role="img" aria-label="${W[w].name} колесо фортуны"><defs>${defs}</defs>
-    <ellipse cx="${C}" cy="442" rx="150" ry="11" fill="#000" opacity=".5" filter="url(#soft)"/>
-    <path d="M148 300 L212 300 L236 404 L124 404 Z" fill="url(#neck)"/>
-    <path d="M152 330 h56 M146 360 h68" stroke="#2f3440" stroke-opacity=".5" stroke-width="1.5"/>
-    <rect x="64" y="392" width="232" height="50" rx="15" fill="url(#plate)" stroke="url(#agA)" stroke-width="2.5"/>
-    <rect x="70" y="398" width="220" height="38" rx="11" fill="none" stroke="#fff" stroke-opacity=".06"/>
-    <circle cx="80" cy="417" r="3.2" fill="url(#stud)"/><circle cx="280" cy="417" r="3.2" fill="url(#stud)"/>
-    <text x="${C}" y="415" text-anchor="middle" font-family="Unbounded,Onest,sans-serif" font-size="13" font-weight="800" fill="${gold ? '#ffd257' : '#e9edf3'}" letter-spacing="1">${W[w].name.toUpperCase()}</text>
-    <text x="${C}" y="431" text-anchor="middle" font-family="Onest,sans-serif" font-size="11" font-weight="600" fill="#a9a29c">${W[w].ranks}</text>
-    <circle cx="${C}" cy="${C + 7}" r="${RO + 2}" fill="#000" opacity=".55" filter="url(#soft)"/>
+  // точёный металл: много тонких концентрических колец, как после токарного станка
+  const turned = (r1, r2, step, o) => { let g = ''; for (let r = r1, k = 0; r < r2; r += step, k++) g += `<circle cx="${C}" cy="${C}" r="${r.toFixed(2)}" fill="none" stroke="${k % 3 ? '#000' : '#fff'}" stroke-opacity="${(k % 3 ? o * .6 : o) * (0.6 + 0.4 * Math.sin(k * 1.7) ** 2)}" stroke-width="${step * .55}"/>`; return g; };
+  // тени от перегородок: секторы выглядят утопленными, перегородки — выпуклыми
+  let shade = '';
+  for (let i = 0; i < n; i++) { const [x, y] = pt(RIN, i * a), [x2, y2] = pt(52, i * a); shade += `<line x1="${x2}" y1="${y2}" x2="${x}" y2="${y}" stroke="#000" stroke-opacity=".55" stroke-width="7" transform="rotate(1.6 ${C} ${C})"/>`; }
+  return `<svg viewBox="0 0 360 360" role="img" aria-label="${W[w].name} колесо фортуны"><defs>${defs}
+      <filter id="bl3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.6"/></filter>
+      <radialGradient id="rimShade" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset=".97" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+      <linearGradient id="spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
+    <circle cx="${C}" cy="${C + 8}" r="${RO}" fill="#000" opacity=".6" filter="url(#soft)"/>
     <circle cx="${C}" cy="${C}" r="${RO}" fill="url(#agA)"/>
-    <circle cx="${C}" cy="${C}" r="${RO - 1.5}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>
-    <circle cx="${C}" cy="${C}" r="${RO - 5}" fill="url(#agB)"/>
-    <circle cx="${C}" cy="${C}" r="${RIN + 9}" fill="none" stroke="#2c303b" stroke-opacity=".5" stroke-width="1"/>
-    <circle cx="${C}" cy="${C}" r="${RIN + 8}" fill="url(#agA)"/>
+    ${turned(RIN + 9, RO - 0.5, 1.15, .16)}
+    <circle cx="${C}" cy="${C}" r="${RO - .6}" fill="none" stroke="url(#spec)" stroke-width="1.4"/>
+    <circle cx="${C}" cy="${C}" r="${RO - 5}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width=".8"/>
+    <circle cx="${C}" cy="${C}" r="${RIN + 9}" fill="none" stroke="#2c303b" stroke-opacity=".6" stroke-width="1"/>
+    <circle cx="${C}" cy="${C}" r="${RIN + 8}" fill="url(#agB)"/>
     ${ticks}
     <circle cx="${C}" cy="${C}" r="${RIN + 1.5}" fill="#0b0a0a"/>
     ${studs}
-    <g id="rot" clip-path="url(#disc)">${sec}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#pin)"/>${seps}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#vign)"/>
+    <g id="rot" clip-path="url(#disc)">${sec}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#pin)"/>
+      <g filter="url(#bl3)">${shade}</g>${seps}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#vign)"/>
       <circle cx="${C}" cy="${C}" r="70" fill="url(#core)"/>${txt}${ring}</g>
+    <circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#rimShade)" pointer-events="none"/>
     <g id="pegs">${pegs}</g>
     <path d="M${C - RIN + 8} ${C - 20} A${RIN - 8} ${RIN - 8} 0 0 1 ${C + RIN - 8} ${C - 20} Q ${C} ${C - 58} ${C - RIN + 8} ${C - 20}Z" fill="url(#gloss)" pointer-events="none"/>
-    <circle cx="${C}" cy="${C + 2}" r="36" fill="#000" opacity=".45" filter="url(#soft)"/>
-    <circle cx="${C}" cy="${C}" r="34" fill="url(#agA)"/>
-    <circle cx="${C}" cy="${C}" r="30" fill="url(#agB)"/>
-    <circle cx="${C}" cy="${C}" r="26" fill="#0e0d0c"/>
+    <circle cx="${C}" cy="${C + 3}" r="37" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <circle cx="${C}" cy="${C}" r="35" fill="url(#agA)"/>
+    ${turned(27, 35, .9, .2)}
+    <circle cx="${C}" cy="${C}" r="34.4" fill="none" stroke="url(#spec)" stroke-width="1.2"/>
+    <circle cx="${C}" cy="${C}" r="27.5" fill="#0e0d0c" stroke="#000" stroke-opacity=".6"/>
     <image href="${LOGO}" x="${C - 23}" y="${C - 23}" width="46" height="46" clip-path="url(#hubclip)"/>
     <circle cx="${C}" cy="${C}" r="23.5" fill="none" stroke="#e9edf3" stroke-width="1.4"/>
+    <path d="M${C - 15} ${C - 18} A23 23 0 0 1 ${C + 12} ${C - 20}" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>
     <path d="M${C - 22} 4 h44 a6 6 0 0 1 6 6 v8 h-56 v-8 a6 6 0 0 1 6 -6z" fill="url(#agA)" stroke="#3a3f4c" stroke-width=".8"/>
+    <path d="M${C - 20} 6.5 h40" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
     <g id="ptr" transform="rotate(0 ${C} 14)">
-      <path d="M${C} 56 L${C - 15} 14 A15 15 0 1 1 ${C + 15} 14 Z" fill="#000" opacity=".38" transform="translate(0 3)"/>
-      <path d="M${C} 56 L${C - 15} 14 A15 15 0 1 1 ${C + 15} 14 Z" fill="url(#ptrG)" stroke="#5a0010" stroke-width="1.5"/>
-      <path d="M${C} 50 L${C - 9} 20" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+      <path d="M${C} 58 L${C - 15} 14 A15 15 0 1 1 ${C + 15} 14 Z" fill="#000" opacity=".4" transform="translate(0 3)"/>
+      <path d="M${C} 58 L${C - 15} 14 A15 15 0 1 1 ${C + 15} 14 Z" fill="url(#ptrG)" stroke="#5a0010" stroke-width="1.5"/>
+      <path d="M${C} 52 L${C - 9.5} 19 A10 10 0 0 1 ${C - 4} 6" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M${C} 58 L${C + 15} 14" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
       <circle cx="${C}" cy="14" r="7.5" fill="url(#stud)" stroke="#3a3f4c"/><circle cx="${C - 2}" cy="12" r="2" fill="#fff" opacity=".9"/></g>
   </svg>`;
 }
@@ -882,19 +910,12 @@ function viewWheel() {
   const ls = D.ls && !seen(D.ls.id) ? D.ls : null;
   if (!wsel) wsel = ls ? ls.w : (u.wh || 1);
   const w = W[wsel], have = c[w.coin] || 0;
-  const rows = [];
-  let emp = 0, empN = 0;
-  w.s.forEach(x => { if (x[1]) rows.push(x); else { emp += x[3]; empN++; } });
-  if (new Set(rows.map(r => r[0])).size === 1 && rows.length > 1) rows.splice(0, rows.length, [rows[0][0], rows[0][1], rows[0][2], rows.reduce((t, r) => t + r[3], 0)]);
-  rows.sort((a, b) => b[3] - a[3]);
-  rows.push(['Пусто', '', 0, emp, empN]);
-  const maxp = Math.max(...rows.map(r => r[3]));
   const last = D.ls && D.ls.i >= 0 && W[D.ls.w] ? W[D.ls.w].s[D.ls.i] : null;
   $('#view').innerHTML = `<h1>Колесо фортуны</h1><div class="lead">Монета — один прокрут. Выигранные дни сразу включают подписку.</div>
   <div class="coinsel">${[1, 2, 3].map(k => {
     const n = c[W[k].coin] || 0;
-    return `<div class="copt ${wsel === k ? 'on' : ''}" onclick="pickWheel(${k})" role="button" tabindex="0">${u.wh === k ? '<span class="mine">ваш уровень</span>' : ''}
-      <span class="cnt ${n ? 'has' : ''}">${n}</span>${coinSVG(W[k].coin)}<b>${W[k].name}</b><small>${W[k].ranks}</small></div>`;
+    return `<div class="copt ${wsel === k ? 'on' : ''}" data-k="${k}" onclick="pickWheel(${k})" role="button" tabindex="0">${u.wh === k ? '<span class="mine">ваш уровень</span>' : ''}
+      <div class="coinw">${coinSVG(W[k].coin)}</div><b>${W[k].name}</b><small>${W[k].ranks}</small><span class="cnt ${n ? 'has' : ''}">× ${n}</span></div>`;
   }).join('')}</div>
   <div class="arena"><div class="wheelbox">${wheelSVG(wsel)}</div></div>
   ${last && !ls ? `<div class="lastspin">Прошлый прокрут: <b>${last[1] ? last[0] : 'пусто'}</b></div>` : ''}
@@ -902,13 +923,7 @@ function viewWheel() {
     ? `${I.bolt}Крутить · монет: ${have}`
     : `${I.lock}Нужна ${COIN[w.coin]} монета`}</button>
   ${have ? '' : `<div class="hint">${I.info}Монеты начисляются за каждую оплаченную неделю подписки. Подключить — во вкладке «Кабинет».</div>`}
-  <div class="sect"><h2>Шансы</h2><span>${w.s.length} секторов</span></div>
-  <div class="panel"><div class="odds">${rows.map((r, j) => {
-    const col = r[1] ? (wsel === 3 ? ['#ffe98f', '#e3a41c'] : (j % 2 ? WBLUE : WRED)) : WEMPTY;
-    return `<div class="odd">${r[1] ? abbr(r[1]) : '<span class="ab ab-none">—</span>'}<span>${r[1] ? r[0].match(/^\+\d+ \S+/)[0] : r[0]}${r[4] ? ` <small>· ${r[4]} сектор${r[4] < 5 ? 'а' : 'ов'}</small>` : ''}</span>
-      <div class="ob"><span style="width:${r[3] / maxp * 100}%;background:linear-gradient(90deg,${col[0]},${col[1]})"></span></div><b>${String(+r[3].toFixed(2)).replace('.', ',')}%</b></div>`;
-  }).join('')}</div>
-    <div class="legend">${['day', 'express', 'sel', 'sel_day', 'all'].map(k => `<span>${abbr(k)}${PLANS[k].t}</span>`).join('')}</div></div>`;
+  <div class="wlegend">${['day', 'express', 'sel', 'sel_day', 'all'].map(k => `<span>${abbr(k)}${PLANS[k].t}</span>`).join('')}</div>`;
   angle = 0; ptrA = 0; draw();
   if (ls && ls.w === wsel && ls.i >= 0) setTimeout(() => spinTo(ls.i, () => { markSeen(ls.id); result(w.s[ls.i]); }), 450);
   else idle();
@@ -1018,6 +1033,33 @@ function fitAll() {
 new MutationObserver(() => requestAnimationFrame(fitAll)).observe(document.getElementById('view'), {childList: true});
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 addEventListener('resize', fitAll);
+
+// ---------- искры на фоне ----------
+(function sparks() {
+  const cv = document.getElementById('sparks'); if (!cv) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const x = cv.getContext('2d'); let W0 = 0, H0 = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  const size = () => { W0 = innerWidth; H0 = innerHeight; cv.width = W0 * dpr; cv.height = H0 * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const cols = ['255,150,60', '255,90,70', '60,230,120', '255,210,120', '170,120,255'];
+  const P = Array.from({length: 46}, () => ({x: Math.random() * W0, y: Math.random() * H0, r: .6 + Math.random() * 1.8, v: .08 + Math.random() * .28,
+    dx: (Math.random() - .5) * .15, t: Math.random() * 6.3, c: cols[Math.random() * cols.length | 0]}));
+  const f = () => {
+    if (!document.hidden) {
+      x.clearRect(0, 0, W0, H0);
+      for (const p of P) {
+        p.y -= p.v; p.x += p.dx + Math.sin(p.t) * .12; p.t += .02;
+        if (p.y < -10) { p.y = H0 + 10; p.x = Math.random() * W0; }
+        const a = .25 + .45 * (Math.sin(p.t * 1.7) * .5 + .5);
+        const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        g.addColorStop(0, `rgba(${p.c},${a})`); g.addColorStop(1, `rgba(${p.c},0)`);
+        x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r * 5, 0, 6.3); x.fill();
+      }
+    }
+    requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+})();
 
 // ---------- навигация ----------
 const TABS = [['matches', 'Матчи', I.ball], ['me', 'Кабинет', I.user], ['wheel', 'Колесо', I.wheel], ['stats', 'Статистика', I.chart]];
