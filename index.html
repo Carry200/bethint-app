@@ -124,13 +124,17 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 
 /* кабинет: абонемент болельщика */
 .pass{position:relative;border-radius:22px;padding:14px 16px;margin-bottom:12px;overflow:hidden;color:var(--pf,#fff);
-  background:var(--pbg);box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.25)}
+  background:var(--pbg);box-shadow:0 12px 28px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.35),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1.5px 0 rgba(0,0,0,.3),inset 1px 0 0 rgba(255,255,255,.25),inset -1px 0 0 rgba(0,0,0,.2)}
 .pass:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ptex,none)}
-.pass:after{content:"";position:absolute;top:-60%;left:-30%;width:45%;height:220%;transform:rotate(25deg);pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,var(--shine,.35)),transparent)}
+.pass:after{content:"";position:absolute;top:-60%;left:-24%;width:38%;height:220%;transform:rotate(25deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent 0,rgba(255,255,255,calc(var(--shine,.35)*.35)) 30%,rgba(255,255,255,var(--shine,.35)) 48%,rgba(255,255,255,var(--shine,.35)) 52%,rgba(255,255,255,calc(var(--shine,.35)*.35)) 70%,transparent 100%)}
 .pass>*{position:relative;z-index:1}
+.pass>.frame{position:absolute;inset:6px;border-radius:17px;pointer-events:none;z-index:1;
+  border:1px solid var(--pframe,rgba(255,255,255,.35));box-shadow:0 1px 0 var(--pframe2,rgba(0,0,0,.18)),inset 0 1px 0 var(--pframe2,rgba(0,0,0,.18))}
+.pass .facts div{box-shadow:inset 0 1px 2px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.25)}
 .pass .top2{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pass .who{font-size:12.5px;font-weight:700;opacity:.8}
+.pass .who{font-size:12.5px;font-weight:700;opacity:.85;text-shadow:var(--ptsh)}
+.pass .facts small,.pass .facts b,.pass .role{text-shadow:var(--ptsh)}
 .pass .id{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:1px;margin-top:6px;white-space:nowrap;overflow:hidden;text-shadow:var(--ptsh,0 1px 0 rgba(0,0,0,.25))}
 .pass .role{flex:none;height:26px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:99px;background:var(--pchip,rgba(0,0,0,.25));font-size:12px;font-weight:700}
 .pass .role svg{width:13px;height:13px}
@@ -582,9 +586,23 @@ function viewMe(anchor) {
   const cur = RANKS[u.ri] || RANKS[0], nxt = RANKS[u.ri + 1];
   const frac = nxt ? (u.pd - cur[1]) / (nxt[1] - cur[1]) : 1;
   const c = u.c || {b: 0, s: 0, g: 0};
-  const brushed = 'repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px)';
-  const facets = 'linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.18) 30% 31%,transparent 31%),linear-gradient(65deg,transparent 0 55%,rgba(255,255,255,.14) 55% 56%,transparent 56%),linear-gradient(160deg,rgba(255,255,255,.12) 0 22%,transparent 22% 60%,rgba(0,0,0,.18) 60%),linear-gradient(20deg,transparent 0 70%,rgba(255,255,255,.1) 70% 71%,transparent 71%)';
-  const grain = 'repeating-linear-gradient(176deg,rgba(60,30,10,.18) 0 2px,transparent 2px 7px,rgba(255,220,180,.06) 7px 8px,transparent 8px 13px)';
+  // шлифовка металла: два слоя тонких линий с разным шагом, чтобы рисунок не выглядел полосатым
+  const brushed = 'repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 2px,rgba(0,0,0,.07) 2px 3px,transparent 3px 5px),' +
+    'repeating-linear-gradient(90deg,transparent 0 11px,rgba(255,255,255,.12) 11px 12px,transparent 12px 23px,rgba(0,0,0,.08) 23px 24px),' +
+    'linear-gradient(180deg,rgba(255,255,255,.22),transparent 18%,transparent 82%,rgba(0,0,0,.18))';
+  // грани камня: чёткие светлые и тёмные плоскости, искры
+  const facets = 'radial-gradient(circle at 78% 22%,rgba(255,255,255,.95) 0 1.2px,transparent 2px),radial-gradient(circle at 90% 44%,rgba(255,255,255,.8) 0 1px,transparent 1.8px),' +
+    'radial-gradient(circle at 68% 10%,rgba(255,255,255,.75) 0 1px,transparent 1.6px),' +
+    'linear-gradient(118deg,transparent 0 28%,rgba(255,255,255,.26) 28% 28.6%,rgba(255,255,255,.1) 28.6% 42%,transparent 42%),' +
+    'linear-gradient(62deg,transparent 0 52%,rgba(255,255,255,.22) 52% 52.6%,rgba(0,0,0,.12) 52.6% 66%,transparent 66%),' +
+    'linear-gradient(158deg,rgba(255,255,255,.18) 0 20%,rgba(255,255,255,.3) 20% 20.5%,transparent 20.5% 58%,rgba(0,0,0,.22) 58% 58.5%,rgba(0,0,0,.12) 58.5%),' +
+    'linear-gradient(22deg,transparent 0 72%,rgba(255,255,255,.2) 72% 72.5%,rgba(255,255,255,.06) 72.5% 86%,transparent 86%),' +
+    'linear-gradient(100deg,transparent 0 80%,rgba(0,0,0,.15) 80% 80.5%,transparent 80.5%)';
+  // дерево: волокна разной толщины и сучки
+  const grain = 'radial-gradient(ellipse 22px 7px at 28% 62%,rgba(60,28,8,.55),rgba(60,28,8,.25) 55%,transparent 60%),radial-gradient(ellipse 34px 11px at 28% 62%,transparent 55%,rgba(60,28,8,.25) 58%,transparent 64%),' +
+    'radial-gradient(ellipse 16px 5px at 80% 30%,rgba(60,28,8,.5),transparent 62%),' +
+    'repeating-linear-gradient(177deg,rgba(55,25,6,.28) 0 1px,transparent 1px 4px,rgba(255,225,185,.1) 4px 5px,transparent 5px 9px,rgba(55,25,6,.16) 9px 11px,transparent 11px 16px),' +
+    'repeating-linear-gradient(179deg,transparent 0 23px,rgba(55,25,6,.22) 23px 25px,transparent 25px 41px)';
   const MATS = [  // фон, текст, плашки, текстура
     ['linear-gradient(135deg,#c08552,#8a5a2e 45%,#a86d3c 70%,#6b4220)', '#fff7ec', 'rgba(60,30,8,.3)', grain, .18],
     ['linear-gradient(120deg,#7a3a14,#e8945a 25%,#b9622c 45%,#f2b07a 62%,#8e4518 85%,#c06a30)', '#fff', 'rgba(70,25,5,.3)', brushed, .45],
@@ -594,9 +612,11 @@ function viewMe(anchor) {
     ['radial-gradient(120% 140% at 20% 0,#5af0a0,#0f9a55 45%,#05502b 100%)', '#f0fff6', 'rgba(0,40,20,.3)', facets, .35],
     ['radial-gradient(120% 140% at 20% 0,#ff7a98,#d4113f 45%,#5e0219 100%)', '#fff2f5', 'rgba(60,0,15,.3)', facets, .35]];
   const pm = MATS[u.ri] || MATS[0], dark = [2, 3, 4].includes(u.ri);
+  const engr = dark ? '0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.18)' : '0 1px 0 rgba(0,0,0,.4),0 -1px 0 rgba(255,255,255,.18)';
+  const frame = dark ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.4)', frame2 = dark ? 'rgba(255,255,255,.65)' : 'rgba(0,0,0,.25)';
   $('#view').innerHTML = `<h1>Кабинет</h1><div class="lead">Абонемент, ранг, тарифы и реферальная система</div>
   <div class="sect first"><h2>Абонемент болельщика</h2><span>ваш ID</span></div>
-  <div class="pass" style="--pbg:${pm[0]};--pf:${pm[1]};--pchip:${pm[2]};--ptex:${pm[3]};--shine:${pm[4]};--ptsh:${dark ? '0 1px 0 rgba(255,255,255,.6)' : '0 1px 0 rgba(0,0,0,.3)'}">
+  <div class="pass" style="--pbg:${pm[0]};--pf:${pm[1]};--pchip:${pm[2]};--ptex:${pm[3]};--shine:${pm[4]};--ptsh:${engr};--pframe:${frame};--pframe2:${frame2}"><i class="frame"></i>
     <div class="top2"><div class="who">ID в BetHint</div><span class="role">${I.shield}${roles[u.r] || roles.client}</span></div>
     <div class="id fit">${String(u.id).replace(/\B(?=(\d{3})+(?!\d))/g, NB)}</div>
     <div class="facts"><div><small>Ранг</small><b class="fit">${cur[0]}</b></div><div><small>Очки</small><b class="fit">${u.pd}</b></div></div></div>
