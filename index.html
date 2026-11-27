@@ -125,9 +125,8 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 /* кабинет: абонемент болельщика */
 .pass{position:relative;border-radius:22px;padding:14px 16px;margin-bottom:12px;overflow:hidden;color:var(--pf,#fff);
   background:var(--pbg);box-shadow:0 12px 28px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.35),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1.5px 0 rgba(0,0,0,.3),inset 1px 0 0 rgba(255,255,255,.25),inset -1px 0 0 rgba(0,0,0,.2)}
-.pass:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ptex,none);mix-blend-mode:var(--pblend,overlay);opacity:var(--ptop,1)}
-.pass:after{content:"";position:absolute;top:-60%;left:-24%;width:38%;height:220%;transform:rotate(25deg);pointer-events:none;
-  background:linear-gradient(90deg,transparent 0,rgba(255,255,255,calc(var(--shine,.35)*.35)) 30%,rgba(255,255,255,var(--shine,.35)) 48%,rgba(255,255,255,var(--shine,.35)) 52%,rgba(255,255,255,calc(var(--shine,.35)*.35)) 70%,transparent 100%)}
+.pass:after{content:"";position:absolute;top:-40%;left:18%;width:30%;height:180%;transform:rotate(12deg);pointer-events:none;mix-blend-mode:soft-light;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,var(--shine,.3)) 45%,rgba(255,255,255,var(--shine,.3)) 55%,transparent)}
 .pass>*{position:relative;z-index:1}
 .pass>.frame{position:absolute;inset:6px;border-radius:17px;pointer-events:none;z-index:1;
   border:1px solid var(--pframe,rgba(255,255,255,.35));box-shadow:0 1px 0 var(--pframe2,rgba(0,0,0,.18)),inset 0 1px 0 var(--pframe2,rgba(0,0,0,.18))}
@@ -454,6 +453,124 @@ function rankSVG(i, big) {  // объёмный щит: металлически
     ${leaves}<g transform="translate(14 6)">${svg.replace('<svg viewBox="0 0 64 64">', '<svg viewBox="0 0 64 64" width="64" height="64" overflow="visible">')}</g></svg>`;
 }
 
+// ---------- материал абонемента: каждая карточка — SVG-«фотография» материала с освещением ----------
+function svgUrl(body) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='160' viewBox='0 0 360 160' preserveAspectRatio='none'>${body}</svg>`;
+  // кавычки и скобки тоже кодируются: значение стоит внутри style="…" и url('…')
+  return `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')}') 0 0/100% 100% no-repeat`;
+}
+const GRAYM = `type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'`;
+const linF = (k, b) => ['R', 'G', 'B'].map(c => `<feFunc${c} type='linear' slope='${k}' intercept='${b}'/>`).join('');
+const tabF = v => ['R', 'G', 'B'].map(c => `<feFunc${c} type='table' tableValues='${v}'/>`).join('');
+
+// шлифованный металл: горизонтальные штрихи, блики по бороздкам, мелкое зерно, редкие царапины
+function metalSVG([L, M, D, H], seed) {
+  return svgUrl(`<defs>
+    <linearGradient id='env' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0' stop-color='${M}'/><stop offset='.1' stop-color='${L}'/><stop offset='.24' stop-color='${H}'/>
+      <stop offset='.38' stop-color='${L}'/><stop offset='.55' stop-color='${M}'/><stop offset='.7' stop-color='${D}'/>
+      <stop offset='.86' stop-color='${M}'/><stop offset='1' stop-color='${L}'/></linearGradient>
+    <linearGradient id='lat' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0' stop-color='#000' stop-opacity='.24'/><stop offset='.22' stop-color='#fff' stop-opacity='.1'/>
+      <stop offset='.42' stop-color='#fff' stop-opacity='.24'/><stop offset='.56' stop-color='#000' stop-opacity='0'/>
+      <stop offset='.82' stop-color='#000' stop-opacity='.1'/><stop offset='1' stop-color='#000' stop-opacity='.28'/></linearGradient>
+    <filter id='br' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.0022 0.95' numOctaves='3' seed='${seed}' result='n'/>
+      <feColorMatrix in='n' ${GRAYM} result='g'/>
+      <feComponentTransfer in='g' result='gc'>${linF(2.6, -0.8)}</feComponentTransfer>
+      <feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='${seed + 3}' result='f'/>
+      <feColorMatrix in='f' ${GRAYM} result='fg'/>
+      <feComposite in='gc' in2='fg' operator='arithmetic' k2='.82' k3='.18' result='tex'/>
+      <feComposite in='SourceGraphic' in2='tex' operator='arithmetic' k1='.5' k2='.76' result='base'/>
+      <feSpecularLighting in='n' surfaceScale='1.6' specularConstant='1' specularExponent='34' lighting-color='#ffffff' result='sp'>
+        <feDistantLight azimuth='90' elevation='58'/></feSpecularLighting>
+      <feComposite in='base' in2='sp' operator='arithmetic' k2='1' k3='.16'/>
+    </filter>
+    <filter id='sc' x='0' y='0' width='100%' height='100%'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.006 0.5' numOctaves='2' seed='${seed + 7}'/>
+      <feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 16 -11.9'/></filter>
+    <filter id='sd' x='0' y='0' width='100%' height='100%'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.008 0.45' numOctaves='2' seed='${seed + 11}'/>
+      <feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 -12.1'/></filter></defs>
+    <rect width='360' height='160' fill='url(#env)' filter='url(#br)'/>
+    <rect width='360' height='160' fill='url(#lat)'/>
+    <g transform='rotate(-17 180 80)' opacity='.3'><rect x='-90' y='-130' width='540' height='420' filter='url(#sc)'/></g>
+    <g transform='rotate(11 180 80)' opacity='.16'><rect x='-90' y='-130' width='540' height='420' filter='url(#sd)'/></g>`);
+}
+
+// дерево под лаком: годовые слои (тонкая тёмная поздняя древесина, широкая светлая ранняя), поры вдоль волокон
+function woodSVG() {
+  const ring = '.04 .4 .76 .92 1 .95 .84 .68';
+  const table = Array.from({length: 9}, () => ring).join(' ') + ' .04';
+  return svgUrl(`<defs>
+    <filter id='wd' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.0024 0.028' numOctaves='4' seed='23' result='n'/>
+      <feColorMatrix in='n' ${GRAYM} result='g'/>
+      <feComponentTransfer in='g' result='gs'>${linF(2.8, -0.9)}</feComponentTransfer>
+      <feComponentTransfer in='gs' result='rings'>${tabF(table)}</feComponentTransfer>
+      <feTurbulence type='fractalNoise' baseFrequency='0.01 0.8' numOctaves='2' seed='5' result='p'/>
+      <feColorMatrix in='p' ${GRAYM} result='pg'/>
+      <feComponentTransfer in='pg' result='pores'>${linF(3, -1)}</feComponentTransfer>
+      <feComposite in='rings' in2='pores' operator='arithmetic' k2='.8' k3='.26' k4='-.08' result='h'/>
+      <feComponentTransfer in='h' result='col'>
+        <feFuncR type='linear' slope='.5' intercept='.27'/><feFuncG type='linear' slope='.37' intercept='.13'/>
+        <feFuncB type='linear' slope='.22' intercept='.055'/><feFuncA type='linear' slope='0' intercept='1'/></feComponentTransfer>
+      <feSpecularLighting in='p' surfaceScale='1.2' specularConstant='.7' specularExponent='22' lighting-color='#ffe9cc' result='sp'>
+        <feDistantLight azimuth='90' elevation='50'/></feSpecularLighting>
+      <feComposite in='col' in2='sp' operator='arithmetic' k2='1' k3='.1'/>
+    </filter>
+    <linearGradient id='lq' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0' stop-color='#fff' stop-opacity='.2'/><stop offset='.3' stop-color='#fff' stop-opacity='.04'/>
+      <stop offset='.7' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='.26'/></linearGradient>
+    <radialGradient id='vg' cx='.5' cy='.45' r='.75'><stop offset='.6' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='.35'/></radialGradient></defs>
+    <rect width='360' height='160' filter='url(#wd)'/>
+    <rect width='360' height='160' fill='url(#lq)'/><rect width='360' height='160' fill='url(#vg)'/>`);
+}
+
+// самоцвет изумрудной огранки: ступени короны, «зеркальный коридор» в площадке, включения, искры
+function gemSVG([B, M, D, K], inc) {
+  const W = 360, H = 160;
+  const oct = (i, c) => [[i + c, i], [W - i - c, i], [W - i, i + c], [W - i, H - i - c], [W - i - c, H - i], [i + c, H - i], [i, H - i - c], [i, i + c]];
+  const P = p => p.map(q => q.map(v => +v.toFixed(1)).join(',')).join(' ');
+  const light = [.36, .12, -.22, -.4, -.3, -.08, .17, .42];  // свет сверху слева
+  const dirs = ['0 0 0 1', '1 0 0 1', '1 0 0 0', '1 1 0 0', '0 1 0 0', '0 1 1 0', '0 0 1 0', '0 0 1 1'];
+  let defs = `<radialGradient id='bd' cx='.42' cy='.38' r='.78'><stop offset='0' stop-color='${M}'/><stop offset='.5' stop-color='${D}'/><stop offset='1' stop-color='${K}'/></radialGradient>
+    <radialGradient id='gl' cx='.24' cy='.12' r='.6'><stop offset='0' stop-color='#fff' stop-opacity='.3'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient>
+    <radialGradient id='core' cx='.55' cy='.55' r='.35'><stop offset='0' stop-color='${B}' stop-opacity='.55'/><stop offset='1' stop-color='${B}' stop-opacity='0'/></radialGradient>
+    <filter id='glow' x='-1' y='-1' width='3' height='3'><feGaussianBlur stdDeviation='2.2' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter>
+    <filter id='jar' x='0' y='0' width='100%' height='100%'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.016 0.05' numOctaves='4' seed='31'/>
+      <feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -5.2'/><feGaussianBlur stdDeviation='.4'/></filter>`;
+  let body = `<rect width='${W}' height='${H}' fill='url(#bd)'/><rect width='${W}' height='${H}' fill='url(#core)'/>`;
+  let n = 0;
+  const band = (A, Bo, mul) => A.forEach((p, j) => {
+    const o = light[j] * mul, c = o > 0 ? '#fff' : '#000', a = Math.abs(o), id = 'f' + (n++);
+    const [x1, y1, x2, y2] = dirs[j].split(' ');
+    defs += `<linearGradient id='${id}' x1='${x1}' y1='${y1}' x2='${x2}' y2='${y2}'><stop offset='0' stop-color='${c}' stop-opacity='${(a * 1.3).toFixed(2)}'/><stop offset='1' stop-color='${c}' stop-opacity='${(a * .35).toFixed(2)}'/></linearGradient>`;
+    body += `<polygon points='${P([p, A[(j + 1) % 8], Bo[(j + 1) % 8], Bo[j]])}' fill='url(#${id})'/>`;
+  });
+  // корона: три ступени
+  const crown = [oct(0, 26), oct(14, 20), oct(28, 14), oct(42, 9)];
+  [1, -.55, .8].forEach((m, r) => band(crown[r], crown[r + 1], m));
+  // площадка: отражения ступеней павильона — вложенные рамки, светлые и тёмные по очереди
+  const hall = [oct(42, 9), oct(51, 7), oct(59, 5), oct(66, 4), oct(72, 3)];
+  [-.75, .6, -.5, .42].forEach((m, r) => band(hall[r], hall[r + 1], m));
+  body += `<polygon points='${P(hall[4])}' fill='${K}' fill-opacity='.35'/>`;
+  // рёбра граней: светлая линия и тень под ней
+  const edges = [...crown, ...hall.slice(1)];
+  let lines = edges.map(o => `<polygon points='${P(o)}'/>`).join('');
+  for (let r = 0; r < edges.length - 1; r++) edges[r].forEach((p, j) => { lines += `<line x1='${p[0]}' y1='${p[1]}' x2='${edges[r + 1][j][0]}' y2='${edges[r + 1][j][1]}'/>`; });
+  body += `<g fill='none' stroke='#000' stroke-opacity='.3' stroke-width='.9' transform='translate(.6 .9)'>${lines}</g><g fill='none' stroke='#fff' stroke-opacity='.42' stroke-width='.6'>${lines}</g>`;
+  // включения («сад» изумруда) — только внутри площадки
+  defs += `<clipPath id='tb'><polygon points='${P(crown[3])}'/></clipPath>`;
+  body += `<g clip-path='url(#tb)' opacity='${inc}'><rect width='${W}' height='${H}' filter='url(#jar)'/></g>`;
+  body += `<rect width='${W}' height='${H}' fill='url(#gl)'/>`;
+  // искры на рёбрах
+  const star = (x, y, r) => `<path d='M${x} ${y - r}L${x + r * .16} ${y - r * .16}L${x + r} ${y}L${x + r * .16} ${y + r * .16}L${x} ${y + r}L${x - r * .16} ${y + r * .16}L${x - r} ${y}L${x - r * .16} ${y - r * .16}Z' fill='#fff'/>`;
+  body += `<g filter='url(#glow)'>${star(334, 14, 9)}${star(14, 132, 4.5)}${star(340, 150, 4)}${star(176, 153, 3.5)}</g>`;
+  return svgUrl(`<defs>${defs}</defs>${body}`);
+}
+
 // ---------- правила, как в боте (subs.py) ----------
 const PLANS = {
   day: {t: 'Матч дня', p: 499, d: 'Один самый выгодный матч каждый день', f: ['day']},
@@ -586,50 +703,22 @@ function viewMe(anchor) {
   const cur = RANKS[u.ri] || RANKS[0], nxt = RANKS[u.ri + 1];
   const frac = nxt ? (u.pd - cur[1]) / (nxt[1] - cur[1]) : 1;
   const c = u.c || {b: 0, s: 0, g: 0};
-  // Реалистичные материалы: шум SVG (feTurbulence) даёт настоящую шлифовку металла и волокна дерева,
-  // а камень собран из граней-многоугольников, как огранённый самоцвет.
-  // кавычки и скобки тоже кодируются: значение стоит внутри style="…" и url('…')
-  const svgBg = body => `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='360' height='160' viewBox='0 0 360 160' preserveAspectRatio='none'>${body}</svg>`).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')}') 0 0/100% 100% no-repeat`;
-  const noise = (fx, fy, oct, seed, contrast) => svgBg(`<filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${fx} ${fy}' numOctaves='${oct}' seed='${seed}' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='${contrast}' intercept='${(1 - contrast) / 2}'/><feFuncG type='linear' slope='${contrast}' intercept='${(1 - contrast) / 2}'/><feFuncB type='linear' slope='${contrast}' intercept='${(1 - contrast) / 2}'/><feFuncA type='table' tableValues='1 1'/></feComponentTransfer></filter><rect width='360' height='160' filter='url(#f)'/>`);
-  const brushedTex = noise(1.4, .012, 2, 7, 2.2) + ',' + noise(.9, .9, 1, 3, 1.4);  // вертикальная шлифовка + мелкое зерно
-  const woodTex = noise(.006, .16, 5, 11, 1.9) + ',' + noise(.9, .02, 2, 5, 1.5);  // годовые слои + поры
-  // грани самоцвета: ступенчатая «изумрудная» огранка — вложенные восьмиугольники, свет сверху слева
-  const GW = 360, GH = 160, oct = (i, c) => [[i + c, i], [GW - i - c, i], [GW - i, i + c], [GW - i, GH - i - c], [GW - i - c, GH - i], [i + c, GH - i], [i, GH - i - c], [i, i + c]];
-  const rings = [oct(0, 24), oct(15, 18), oct(30, 12), oct(46, 7)];
-  const side = [.32, .08, -.22, -.36, -.26, -.06, .16, .42];
-  let gem = '';
-  for (let r = 0; r < rings.length - 1; r++) {
-    const A = rings[r], B = rings[r + 1], k = [1, -.55, .8][r];
-    for (let j = 0; j < 8; j++) {
-      const o = side[j] * k, A2 = A[(j + 1) % 8], B2 = B[(j + 1) % 8];
-      gem += `<polygon points='${A[j]} ${A2} ${B2} ${B[j]}' fill='${o > 0 ? '#fff' : '#000'}' fill-opacity='${Math.abs(o).toFixed(2)}' stroke='#fff' stroke-opacity='.22' stroke-width='.7'/>`;
-    }
-  }
-  gem += `<polygon points='${rings[3].join(' ')}' fill='#fff' fill-opacity='.05' stroke='#fff' stroke-opacity='.3' stroke-width='.7'/>`;
-  // отражения нижних граней в площадке камня
-  const T = rings[3], cx = GW / 2, cy = GH / 2;
-  gem += `<g stroke='#fff' stroke-opacity='.12' stroke-width='.7' fill='none'>${T.map(p => `<line x1='${p[0]}' y1='${p[1]}' x2='${cx}' y2='${cy}'/>`).join('')}</g>`;
-  gem += `<polygon points='${T[0]} ${T[1]} ${cx},${cy}' fill='#fff' fill-opacity='.07'/><polygon points='${T[4]} ${T[5]} ${cx},${cy}' fill='#000' fill-opacity='.1'/>`;
-  gem += `<radialGradient id='g' cx='.3' cy='.2' r='.7'><stop offset='0' stop-color='#fff' stop-opacity='.35'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient><rect width='360' height='160' fill='url(#g)'/>`;
-  [[318, 30, 5], [42, 128, 3.5]].forEach(([x, y, r]) =>
-    gem += `<path d='M${x} ${y - r}L${x + r * .2} ${y - r * .2}L${x + r} ${y}L${x + r * .2} ${y + r * .2}L${x} ${y + r}L${x - r * .2} ${y + r * .2}L${x - r} ${y}L${x - r * .2} ${y - r * .2}Z' fill='#fff' opacity='.9'/>`);
-  const gemTex = svgBg(gem);
-  // металл: отражения полосами вдоль карточки, как у листа шлифованного металла
-  const metal = (c) => `linear-gradient(180deg,${c[0]} 0%,${c[1]} 14%,${c[2]} 32%,${c[3]} 46%,${c[1]} 62%,${c[4]} 80%,${c[2]} 100%),linear-gradient(100deg,rgba(255,255,255,.18),transparent 35%,transparent 65%,rgba(0,0,0,.14))`;
-  const MATS = [  // фон, текст, плашки, текстура, сила блика, режим наложения текстуры, прозрачность текстуры
-    ['linear-gradient(180deg,#8f5a30,#774724 30%,#93603a 55%,#6b3f1f 80%,#83532d)', '#fff7ec', 'rgba(40,18,4,.35)', woodTex, .12, 'overlay', .62],
-    [metal(['#e9a06c', '#b9622c', '#f6b989', '#8e4518', '#d67b42']), '#fff', 'rgba(70,25,5,.3)', brushedTex, .35, 'overlay', .55],
-    [metal(['#ffffff', '#b7bec9', '#eef1f5', '#8d95a3', '#d3d8df']), '#1b2130', 'rgba(255,255,255,.42)', brushedTex, .55, 'overlay', .5],
-    [metal(['#fff4b8', '#d39a12', '#ffe48a', '#9a6a08', '#ecbf3c']), '#3a2600', 'rgba(255,248,214,.42)', brushedTex, .5, 'overlay', .5],
-    [metal(['#ffffff', '#a8c4cf', '#eaf6fa', '#7f9dab', '#cfe4ec']), '#14303d', 'rgba(255,255,255,.42)', brushedTex, .55, 'overlay', .5],
-    ['radial-gradient(130% 160% at 75% 20%,#7dffbf,#16b866 30%,#0a7a40 60%,#033d1f 100%)', '#f0fff6', 'rgba(0,40,20,.32)', gemTex, .3, 'normal', 1],
-    ['radial-gradient(130% 160% at 75% 20%,#ff9db3,#e3204e 30%,#a8072d 60%,#4d0113 100%)', '#fff2f5', 'rgba(60,0,15,.32)', gemTex, .3, 'normal', 1]];
+  const MATS = [  // карточка-«фотография» материала (SVG со светом), текст, плашки, сила блика
+    [woodSVG(), '#fff7ec', 'rgba(40,18,4,.38)', 0],
+    [metalSVG(['#e38a52', '#b0531f', '#5e2208', '#ffbe8e'], 3), '#fff', 'rgba(60,18,2,.34)', .12],
+    [metalSVG(['#f4f6f9', '#c3c9d2', '#838c9a', '#ffffff'], 5), '#1b2130', 'rgba(255,255,255,.4)', .3],
+    [metalSVG(['#ffe38a', '#d8a426', '#8c5f05', '#fff6c8'], 7), '#3a2600', 'rgba(255,248,214,.4)', .28],
+    [metalSVG(['#dde9ef', '#a3b8c4', '#5e7688', '#f7fcff'], 9), '#102833', 'rgba(255,255,255,.38)', .28],
+    [gemSVG(['#5dffb0', '#0fc46a', '#05803f', '#012e17'], .12), '#f0fff6', 'rgba(0,36,18,.44)', 0],
+    [gemSVG(['#ff93ab', '#df1747', '#980527', '#40000f'], .06), '#fff2f5', 'rgba(56,0,14,.44)', 0]];
   const pm = MATS[u.ri] || MATS[0], dark = [2, 3, 4].includes(u.ri);
-  const engr = dark ? '0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.18)' : '0 1px 0 rgba(0,0,0,.4),0 -1px 0 rgba(255,255,255,.18)';
+  const gemCard = u.ri >= 5;
+  const engr = dark ? '0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.18)'
+    : (gemCard ? '0 1px 2px rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.25)' : '0 1px 1px rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.14)');
   const frame = dark ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.4)', frame2 = dark ? 'rgba(255,255,255,.65)' : 'rgba(0,0,0,.25)';
   $('#view').innerHTML = `<h1>Кабинет</h1><div class="lead">Абонемент, ранг, тарифы и реферальная система</div>
   <div class="sect first"><h2>Абонемент болельщика</h2><span>ваш ID</span></div>
-  <div class="pass" style="--pbg:${pm[0]};--pf:${pm[1]};--pchip:${pm[2]};--ptex:${pm[3]};--pblend:${pm[5]};--ptop:${pm[6]};--shine:${pm[4]};--ptsh:${engr};--pframe:${frame};--pframe2:${frame2}"><i class="frame"></i>
+  <div class="pass" style="--pbg:${pm[0]};--pf:${pm[1]};--pchip:${pm[2]};--shine:${pm[3]};--ptsh:${engr};--pframe:${frame};--pframe2:${frame2}">${gemCard ? '' : '<i class="frame"></i>'}
     <div class="top2"><div class="who">ID в BetHint</div><span class="role">${I.shield}${roles[u.r] || roles.client}</span></div>
     <div class="id fit">${String(u.id).replace(/\B(?=(\d{3})+(?!\d))/g, NB)}</div>
     <div class="facts"><div><small>Ранг</small><b class="fit">${cur[0]}</b></div><div><small>Очки</small><b class="fit">${u.pd}</b></div></div></div>
