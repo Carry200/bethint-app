@@ -23,7 +23,7 @@ body{--top-safe:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-a
   background:transparent}
 /* живой фон: чёрная основа, медленно плывущие цветные пятна света и искры */
 .aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050404}
-.aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.32;mix-blend-mode:screen;will-change:transform}
+.aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.3;will-change:transform}
 .aura .o1{left:-35vmax;top:-30vmax;background:radial-gradient(closest-side,#ff5a1f,transparent);animation:drift1 26s ease-in-out infinite alternate}
 .aura .o2{right:-40vmax;top:-10vmax;background:radial-gradient(closest-side,#e8203f,transparent);opacity:.24;animation:drift2 32s ease-in-out infinite alternate}
 .aura .o3{left:-20vmax;bottom:-45vmax;background:radial-gradient(closest-side,#1fd760,transparent);opacity:.2;animation:drift3 29s ease-in-out infinite alternate}
@@ -33,7 +33,11 @@ body{--top-safe:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-a
 @keyframes drift2{to{transform:translate(-30vw,30vh) scale(.9)}}
 @keyframes drift3{to{transform:translate(35vw,-25vh) scale(1.2)}}
 @keyframes drift4{to{transform:translate(-25vw,-30vh) scale(1.1)}}
-#sparks{position:absolute;inset:0;width:100%;height:100%}
+.aura .fl{position:absolute;bottom:-80px;will-change:transform;animation:floatUp linear infinite;color:var(--fc)}
+.aura .fl svg{width:100%;height:100%;display:block;animation:spinSlow linear infinite;animation-duration:inherit}
+@keyframes floatUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),calc(-100vh - 160px),0)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.aura .fl{display:none}}
 svg.i{width:20px;height:20px;flex:none;display:block}
 button{font-family:inherit}
 :focus-visible{outline:2px solid var(--or2);outline-offset:2px}
@@ -252,7 +256,9 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .wlegend span{display:inline-flex;align-items:center;gap:5px}
 .arena{position:relative;margin:10px 0 0;padding:8px 0 0}
 .wheelbox{position:relative;z-index:1;width:min(92vw,370px);margin:0 auto}
-.wheelbox svg{display:block;width:100%;height:auto;overflow:visible}
+.wstack{position:relative;width:100%;aspect-ratio:1}
+.wstack .wl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wstack .wdisc{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
 .lastspin{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;color:var(--mut2);font-size:13px}
 .lastspin b{color:var(--flood)}
 .odds{display:flex;flex-direction:column;gap:10px}
@@ -286,7 +292,7 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 </head>
 <body>
 <div class="top"><div class="brand"><img src="data:image/jpeg;base64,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" alt="">Bet<b>Hint</b></div><div class="chip" id="chip"><i></i>Бета</div></div>
-<div class="aura" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><canvas id="sparks"></canvas></div>
+<div class="aura" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><div id="floaters"></div></div>
 <main id="view"></main>
 <nav class="tabs" id="tabs"></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div>
@@ -845,7 +851,7 @@ function wheelSVG(w) {  // колесо с серебряным ободом
   // тени от перегородок: секторы выглядят утопленными, перегородки — выпуклыми
   let shade = '';
   for (let i = 0; i < n; i++) { const [x, y] = pt(RIN, i * a), [x2, y2] = pt(52, i * a); shade += `<line x1="${x2}" y1="${y2}" x2="${x}" y2="${y}" stroke="#000" stroke-opacity=".55" stroke-width="7" transform="rotate(1.6 ${C} ${C})"/>`; }
-  return `<svg viewBox="0 0 360 360" role="img" aria-label="${W[w].name} колесо фортуны"><defs>${defs}
+  return `<div class="wstack" role="img" aria-label="${W[w].name} колесо фортуны"><svg class="wl" viewBox="0 0 360 360"><defs>${defs}
       <filter id="bl3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.6"/></filter>
       <radialGradient id="rimShade" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset=".97" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
       <linearGradient id="spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
@@ -858,12 +864,12 @@ function wheelSVG(w) {  // колесо с серебряным ободом
     <circle cx="${C}" cy="${C}" r="${RIN + 8}" fill="url(#agB)"/>
     ${ticks}
     <circle cx="${C}" cy="${C}" r="${RIN + 1.5}" fill="#0b0a0a"/>
-    ${studs}
-    <g id="rot" clip-path="url(#disc)">${sec}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#pin)"/>
+    ${studs}</svg>
+    <svg class="wl wdisc" id="rot" viewBox="0 0 360 360"><g clip-path="url(#disc)">${sec}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#pin)"/>
       <g filter="url(#bl3)">${shade}</g>${seps}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#vign)"/>
-      <circle cx="${C}" cy="${C}" r="70" fill="url(#core)"/>${txt}${ring}</g>
+      <circle cx="${C}" cy="${C}" r="70" fill="url(#core)"/>${txt}${ring}</g>${pegs}</svg>
+    <svg class="wl" viewBox="0 0 360 360">
     <circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#rimShade)" pointer-events="none"/>
-    <g id="pegs">${pegs}</g>
     <path d="M${C - RIN + 8} ${C - 20} A${RIN - 8} ${RIN - 8} 0 0 1 ${C + RIN - 8} ${C - 20} Q ${C} ${C - 58} ${C - RIN + 8} ${C - 20}Z" fill="url(#gloss)" pointer-events="none"/>
     <circle cx="${C}" cy="${C + 3}" r="37" fill="#000" opacity=".5" filter="url(#soft)"/>
     <circle cx="${C}" cy="${C}" r="35" fill="url(#agA)"/>
@@ -881,7 +887,7 @@ function wheelSVG(w) {  // колесо с серебряным ободом
       <path d="M${C} 52 L${C - 9.5} 19 A10 10 0 0 1 ${C - 4} 6" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M${C} 58 L${C + 15} 14" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
       <circle cx="${C}" cy="14" r="7.5" fill="url(#stud)" stroke="#3a3f4c"/><circle cx="${C - 2}" cy="12" r="2" fill="#fff" opacity=".9"/></g>
-  </svg>`;
+  </svg></div>`;
 }
 
 let wsel = null, angle = 0, spinning = false, raf = null, ptrA = 0, chase = 0, lastFrame = 0;
@@ -889,8 +895,7 @@ function seen(id) { try { return localStorage.getItem('bh_spin') === String(id);
 function markSeen(id) { try { localStorage.setItem('bh_spin', String(id)); } catch (e) {} }
 function draw() {
   const r = document.getElementById('rot'); if (!r) return false;
-  r.setAttribute('transform', `rotate(${angle} ${C} ${C})`);
-  document.getElementById('pegs').setAttribute('transform', `rotate(${angle} ${C} ${C})`);
+  r.style.transform = `rotate(${angle.toFixed(3)}deg)`;
   document.getElementById('ptr').setAttribute('transform', `rotate(${ptrA} ${C} 14)`);
   return true;
 }
@@ -1045,31 +1050,25 @@ new MutationObserver(() => requestAnimationFrame(fitAll)).observe(document.getEl
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 addEventListener('resize', fitAll);
 
-// ---------- искры на фоне ----------
-(function sparks() {
-  const cv = document.getElementById('sparks'); if (!cv) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const x = cv.getContext('2d'); let W0 = 0, H0 = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-  const size = () => { W0 = innerWidth; H0 = innerHeight; cv.width = W0 * dpr; cv.height = H0 * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  size(); addEventListener('resize', size);
-  const cols = ['255,150,60', '255,90,70', '60,230,120', '255,210,120', '170,120,255'];
-  const P = Array.from({length: 46}, () => ({x: Math.random() * W0, y: Math.random() * H0, r: .6 + Math.random() * 1.8, v: .08 + Math.random() * .28,
-    dx: (Math.random() - .5) * .15, t: Math.random() * 6.3, c: cols[Math.random() * cols.length | 0]}));
-  const f = () => {
-    if (!document.hidden) {
-      x.clearRect(0, 0, W0, H0);
-      for (const p of P) {
-        p.y -= p.v; p.x += p.dx + Math.sin(p.t) * .12; p.t += .02;
-        if (p.y < -10) { p.y = H0 + 10; p.x = Math.random() * W0; }
-        const a = .25 + .45 * (Math.sin(p.t * 1.7) * .5 + .5);
-        const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-        g.addColorStop(0, `rgba(${p.c},${a})`); g.addColorStop(1, `rgba(${p.c},0)`);
-        x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r * 5, 0, 6.3); x.fill();
-      }
-    }
-    requestAnimationFrame(f);
-  };
-  requestAnimationFrame(f);
+// ---------- фон: тонкие светящиеся контуры мячей, звёзд и монет медленно всплывают и вращаются ----------
+(function floaters() {
+  const box = document.getElementById('floaters'); if (!box) return;
+  const shapes = [
+    '<circle cx="12" cy="12" r="10"/><path d="M12 7.5l4.3 3.1-1.6 5h-5.4l-1.6-5z"/><path d="M12 2v5.5M21.5 9.5l-5.2 1.1M2.5 9.5l5.2 1.1M6.3 20l2.4-4.4M17.7 20l-2.4-4.4"/>',
+    '<path d="M12 2.5l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/>',
+    '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.5"/><path d="M12 8.5l1.1 2.3 2.5.3-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.3z"/>',
+    '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="1.5 2"/>',
+    '<path d="M6 4h12v4a6 6 0 0 1-12 0z"/><path d="M6 6H3v1.5A3.5 3.5 0 0 0 6.5 11M18 6h3v1.5A3.5 3.5 0 0 1 17.5 11M10 14h4l-.5 3h-3zM8 17h8v3H8z"/>'];
+  const cols = ['#ff8a3d', '#ff4d6d', '#3cf08c', '#ffd166', '#a78bfa'];
+  let html = '';
+  for (let i = 0; i < 14; i++) {
+    const size = 22 + Math.random() * 34, dur = 26 + Math.random() * 30, delay = -Math.random() * dur;
+    const c = cols[i % cols.length], sh = shapes[i % shapes.length];
+    html += `<div class="fl" style="left:${(i * 7.3 + Math.random() * 6) % 100}%;width:${size}px;height:${size}px;--fc:${c};--dx:${(Math.random() * 80 - 40).toFixed(0)}px;
+      animation-duration:${dur.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s;opacity:${(.18 + Math.random() * .22).toFixed(2)};filter:drop-shadow(0 0 6px ${c})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="animation-duration:${(dur * 1.4).toFixed(1)}s;animation-direction:${i % 2 ? 'reverse' : 'normal'}">${sh}</svg></div>`;
+  }
+  box.innerHTML = html;
 })();
 
 // ---------- навигация ----------
