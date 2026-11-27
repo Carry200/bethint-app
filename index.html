@@ -396,6 +396,12 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .cpf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 12px 14px}
 .cpf>div{border-radius:12px;background:rgba(255,255,255,.045);padding:8px}
 .cpf .num{font-size:13.5px;margin-top:3px}.cpf .lbl{font-size:11.5px}
+#toast2{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:99;
+  max-width:88vw;padding:12px 16px;border-radius:14px;background:#0f2a1a;border:1px solid rgba(43,217,107,.5);color:#d9ffe7;font-size:14px;font-weight:700;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);transition:opacity .2s,transform .2s;text-align:center}
+#toast2.on{opacity:1;transform:translate(-50%,0)}
+#toast2.err{background:#2a0f12;border-color:rgba(255,77,94,.55);color:#ffd9dd}
+.btn.go.done,.btn.go.done[disabled]{background:rgba(43,217,107,.14);color:var(--pitch);box-shadow:none;border:1px solid rgba(43,217,107,.4)}
 </style>
 </head>
 <body>
@@ -739,7 +745,32 @@ function openBot(arg) {  // бот получит /start <arg>
   if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 300); }
   else location.href = link;
 }
-const addStat = k => openBot('add_' + k);
+async function addStat(k, btn) {  // добавляем в статистику через бота в фоне, приложение не закрывается
+  if (btn && btn.disabled) return;
+  if (!(D.api && tg && tg.initData)) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
+  const html = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Добавляю…'; }
+  try {
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 8000);
+    const r = await (await fetch(D.api + '/api/stat', {method: 'POST', body: JSON.stringify({initData: tg.initData, k}), signal: ctrl.signal})).json();
+    if (!r.ok) throw new Error(r.error || 'Не удалось добавить');
+    if (r.d) { const api = D.api; Object.assign(D, r.d); D.api = r.d.api || api; D.m = D.m || []; D.x = D.x || []; D.a = D.a || {}; }
+    const it = D.m.find(x => x.k === k); if (it) it.ad = 1;
+    haptic('notificationOccurred', 'success');
+    toastMsg(r.added ? 'Матч добавлен в статистику' : 'Этот матч уже в статистике');
+    if (btn) { btn.classList.add('done'); btn.innerHTML = I.check + 'В статистике'; }
+  } catch (e) {
+    haptic('notificationOccurred', 'error');
+    toastMsg(e.name === 'AbortError' || e instanceof TypeError ? 'Бот не отвечает. Попробуйте ещё раз через минуту.' : e.message, 1);
+    if (btn) { btn.disabled = false; btn.innerHTML = html; }
+  }
+}
+function toastMsg(t, err) {
+  let el = document.getElementById('toast2');
+  if (!el) { el = document.createElement('div'); el.id = 'toast2'; document.body.appendChild(el); }
+  el.textContent = t; el.className = 'on' + (err ? ' err' : '');
+  clearTimeout(el._t); el._t = setTimeout(() => el.className = '', 2600);
+}
 const nouser = '<div class="panel empty">Откройте приложение кнопкой в боте — тогда здесь появятся ваши данные.</div>';
 
 // ---------- Матчи ----------
@@ -789,7 +820,8 @@ function board(it, isDay) {
     <div class="money"><div><div class="lbl">Ставка</div><div class="num o">${rub(it.s)}</div></div><div class="arr">→</div>
       <div><div class="lbl">Вернётся</div><div class="num">${rub(it.s * it.o)}</div><div class="lbl ev-p" style="margin-top:2px">${rub(it.s * (it.o - 1), 1)} прибыли</div></div></div>
   </div>
-  ${it.k ? `<button class="btn go" onclick="addStat('${it.k}')">${I.check}Добавить в статистику</button>` : ''}`;
+  ${it.k ? (it.ad ? `<button class="btn go done" disabled>${I.check}В статистике</button>`
+    : `<button class="btn go" onclick="addStat('${it.k}', this)">${I.check}Добавить в статистику</button>`) : ''}`;
 }
 const NEED = {day: ['day', 'sel_day', 'all'], sel: ['sel', 'sel_day', 'all'], express: ['express', 'all']};
 function locked(f, title) {
@@ -1243,7 +1275,7 @@ show(['matches', 'me', 'wheel', 'stats'].includes(start) ? start : 'matches');
 
 // данные в адресе приложения могут быть устаревшими (кнопка «Приложение» запоминает их на момент выдачи),
 // поэтому сразу спрашиваем у бота актуальные и перерисовываем текущую вкладку
-(async function freshState() {
+async function freshState() {
   if (!(D.api && tg && tg.initData)) return;
   try {
     const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 7000);
@@ -1257,7 +1289,8 @@ show(['matches', 'me', 'wheel', 'stats'].includes(start) ? start : 'matches');
     const cur = (document.querySelector('.tab.on') || {}).dataset;
     if (cur && cur.t) { const y = scrollY; ({matches: viewMatches, me: () => viewMe(), wheel: viewWheel, stats: viewStats})[cur.t](); scrollTo(0, y); }
   } catch (e) {}
-})();
+}
+freshState();
 </script>
 </body>
 </html>
