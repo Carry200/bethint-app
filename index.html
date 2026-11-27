@@ -50,7 +50,7 @@ h1{font-size:30px;font-weight:800;margin-bottom:4px}
 .grid4 .box{padding:8px}.grid4 .val{font-size:14px}
 .tabs{position:fixed;left:12px;right:12px;bottom:14px;display:flex;background:rgba(22,21,20,.92);backdrop-filter:blur(10px);
 border:1px solid var(--line);border-radius:18px;padding:6px;gap:6px;z-index:5}
-.tab{flex:1;text-align:center;padding:10px 4px;border-radius:13px;color:var(--mut2);font-size:12px;font-weight:700;cursor:pointer}
+.tab{flex:1;text-align:center;padding:10px 2px;border-radius:13px;color:var(--mut2);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .tab.on{background:#26201c;color:var(--or)}
 .empty{text-align:center;color:var(--mut2);padding:30px 10px;line-height:1.5}
 .idcard{border:2px solid #6a3a22;background:linear-gradient(120deg,#2a1210,#13201a)}
@@ -60,15 +60,36 @@ border:1px solid var(--line);border-radius:18px;padding:6px;gap:6px;z-index:5}
 .foot{color:var(--mut);font-size:12px;text-align:center;margin-top:8px}
 .btn{display:block;width:100%;border:none;border-radius:14px;padding:13px;font-weight:800;font-size:15px;margin-top:10px;cursor:pointer;font-family:inherit}
 .btn.gr{background:var(--gr);color:#0c2816}.btn.dk{background:#232120;color:var(--txt);border:1px solid var(--line)}
+.seg{display:flex;gap:6px;background:#141312;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg div{flex:1;text-align:center;padding:9px 2px;border-radius:10px;font-size:13px;font-weight:700;color:var(--mut2);cursor:pointer}
+.seg div.on{background:#26201c;color:var(--or)}
+.lock{text-align:center;padding:26px 16px}.lock .ic{font-size:40px;margin-bottom:8px}
+.lock p{color:var(--mut2);font-size:14px;line-height:1.5;margin-top:6px}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan:last-child{border-bottom:none}.plan b{font-size:15px}.plan small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.plan .st{font-size:12px;font-weight:800;border-radius:8px;padding:5px 9px;white-space:nowrap}
+.on-g{background:#122a1a;color:var(--gr);border:1px solid #1e6e3a}.off{background:#222;color:var(--mut2);border:1px solid #333}
+.buy{white-space:nowrap;background:var(--or);color:#2a1300;border:none;font-weight:800;border-radius:9px;padding:7px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.coins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.coin{text-align:center}.coin .c{font-size:26px}.coin .val{font-size:20px}
+.wheelbox{position:relative;width:290px;height:290px;margin:6px auto 10px}
+.wheelbox svg{width:100%;height:100%;transition:transform 4.5s cubic-bezier(.17,.67,.15,1)}
+.ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--or);filter:drop-shadow(0 0 6px rgba(249,146,40,.7));z-index:2}
+.odds{font-size:13px;color:var(--mut2);line-height:1.7}.odds b{color:var(--txt)}
+.res{text-align:center;font-weight:800;font-size:18px;margin:6px 0}
+.reflink{background:#141312;border:1px dashed #4a3a30;border-radius:12px;padding:10px;font-size:13px;word-break:break-all;color:var(--or);margin-top:8px}
+.leg{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.leg:last-child{border-bottom:none}.leg small{color:var(--mut);display:block;font-size:12px}
 </style>
 </head>
 <body>
 <div class="top"><div class="brand"><img src="data:image/jpeg;base64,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" alt="">Bet<b>Hint</b></div><div class="chip" id="chip">BETA</div></div>
 <div id="view"></div>
 <div class="tabs">
- <div class="tab" data-t="day">⭐ Матч дня</div>
- <div class="tab" data-t="list">📋 Подборка</div>
+ <div class="tab" data-t="matches">⚽ Матчи</div>
  <div class="tab" data-t="me">👤 Кабинет</div>
+ <div class="tab" data-t="wheel">🎡 Колесо</div>
+ <div class="tab" data-t="stats">📊 Статистика</div>
 </div>
 <script>
 const tg = window.Telegram && Telegram.WebApp;
@@ -82,7 +103,9 @@ function decode() {
     return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
   } catch (e) { return null; }
 }
-const D = decode() || {m: [], u: null, s: null, upd: '', b: 0};
+const D = decode() || {m: [], x: [], u: null, s: null, a: {}, upd: '', b: 0};
+D.m = D.m || []; D.x = D.x || []; D.a = D.a || {};
+const BOT = D.bot || 'bethint_bot';
 const $ = s => document.querySelector(s);
 const rub = (v, sign) => (sign ? (v >= 0 ? '+' : '−') : (v < 0 ? '−' : '')) +
   Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
@@ -97,9 +120,34 @@ function split(n) {
 const pcol = p => p >= .5 ? 'var(--gr)' : (p >= .33 ? 'var(--gd)' : '#f04646');
 const ring = (p, c) => `<div class="ring" style="background:conic-gradient(${c} ${p * 360}deg,#2a2a2a 0)"><span>${Math.round(p * 100)}%</span></div>`;
 
+// ---- подписки, ранги, колёса (те же правила, что в боте: subs.py) ----
+const PLANS = {day: ['Матч дня', 499, 'Самый выгодный матч'], express: ['Экспрессы', 699, '2–4 матча в одной ставке'],
+  sel: ['Подборка', 799, 'Все выгодные матчи, без Матча дня'], sel_day: ['Подборка + Матч дня', 1099, 'Подборка и Матч дня'],
+  all: ['Все', 1649, 'Матч дня, Подборка и Экспрессы']};
+const ORDER = ['day', 'express', 'sel', 'sel_day', 'all'];
+const RANKS = [['Дерево', 0, '#7a5636'], ['Медь', 7, '#cc7e31'], ['Серебро', 28, '#c0c6cf'], ['Золото', 42, '#f5c542'],
+  ['Платина', 63, '#96cddc'], ['Изумруд', 77, '#2ecc71'], ['Рубин', 98, '#e62850']];
+const RANK_COINS = ['—', '1 бронзовая', '2 бронзовые', '1 серебряная', '2 серебряные', '1 золотая', '2 золотые'];
+const W = {
+  1: {coin: 'b', ranks: 'Дерево · Медь · Серебро', s: [['Пусто', 12], ['+1 день Экспрессов', 15], ['+2 дня Матча дня', 12], ['Пусто', 12],
+      ['+1 день Подборки', 13], ['+1 день Экспрессов', 15], ['Пусто', 12], ['+3 дня Матча дня', 9]]},
+  2: {coin: 's', ranks: 'Золото · Платина', s: [['Пусто', 8.75], ['+2 дня Подборки', 12], ['Пусто', 8.75], ['+1 день Подборки + МД', 12],
+      ['+1 день «Все»', 8], ['Пусто', 8.75], ['+2 дня Экспрессов', 15], ['+3 дня Матча дня', 13], ['Пусто', 8.75], ['+1 день Экспрессов', 5]]},
+  3: {coin: 'g', ranks: 'Изумруд · Рубин', s: [['+3 дня «Все»', 7], ['Пусто', 13], ['+3 дня «Все»', 7], ['Пусто', 13], ['+3 дня «Все»', 7],
+      ['Пусто', 13], ['+3 дня «Все»', 7], ['Пусто', 13], ['+3 дня «Все»', 7], ['Пусто', 13]]}};
+const COIN = {b: ['🥉', 'Бронзовые'], s: ['🥈', 'Серебряные'], g: ['🥇', 'Золотые']};
+
+function openBot(arg) {  // команда боту через ссылку: бот получит /start <arg>
+  const link = 'https://t.me/' + BOT + '?start=' + arg;
+  if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 300); }
+  else location.href = link;
+}
+const addStat = k => openBot('add_' + k);
+
+// ---------- Матчи ----------
 function matchCard(it, title) {
   const [h, a, lg] = split(it.n); const [mk, mn] = mode(it.o);
-  return `<h1>${title}</h1><div class="sub">${it.t || ''}</div>
+  return `<div class="sub" style="margin-bottom:8px"><b style="color:var(--txt);font-size:18px">${title}</b> · ${it.t || ''}</div>
   <div class="card">
     <div class="row"><div class="box"><div class="lbl">Лига</div><div class="val">${lg || '—'}</div></div>
       <div class="box"><div class="lbl">Режим</div><div style="margin-top:6px"><span class="pill m-${mk}">◎ ${mn}</span></div></div></div>
@@ -118,77 +166,190 @@ function matchCard(it, title) {
       <div class="box tot"><div class="lbl" style="color:#0a3a1c">Итого</div><div class="val">${rub(it.s * it.o)}</div></div>
     </div>
   </div>
-  ${it.k ? `<button class="btn gr" onclick="addStat('${it.k}')">Добавить в статистику</button>` : ''}
-  <div class="foot">Данные обновлены: ${D.upd || '—'}</div>`;
+  ${it.k ? `<button class="btn gr" onclick="addStat('${it.k}')">Добавить в статистику</button>` : ''}`;
 }
-function empty() {
-  $('#view').innerHTML = '<h1>Матчи</h1><div class="empty">Сейчас выгодных матчей нет: наши оценки совпадают с коэффициентами букмекера.<br>Данные обновляются каждый час — загляните позже.</div>';
+const NEED = {day: '«Матч дня», «Подборка + Матч дня» или «Все»', sel: '«Подборка», «Подборка + Матч дня» или «Все»',
+  express: '«Экспрессы» или «Все»'};
+function locked(f, title) {
+  return `<div class="card lock"><div class="ic">🔒</div><b style="font-size:18px">${title}</b>
+  <p>Доступно по подписке ${NEED[f]}.<br>Оформить — во вкладке «Кабинет».<br>Есть монеты? Испытайте удачу в «Колесе»: выигранные дни включают подписку.</p>
+  <button class="btn gr" onclick="show('me')">Подписки</button><button class="btn dk" onclick="show('wheel')">🎡 Колесо фортуны</button></div>`;
 }
-function viewDay() {
-  if (!D.m.length) return empty();
-  $('#view').innerHTML = matchCard(D.m.reduce((a, b) => b.e > a.e ? b : a), 'Матч дня');
-}
-function viewList() {
-  if (!D.m.length) return empty();
-  const tot = D.m.reduce((a, b) => a + b.s, 0);
-  $('#view').innerHTML = `<h1>Подборка матчей</h1><div class="sub">Бюджет ${rub(D.b || 0)} · ставки на ${rub(tot)}</div>` +
-    D.m.map((it, i) => {
-      const [h, a, lg] = split(it.n); const [mk, mn] = mode(it.o);
-      return `<div class="card item" onclick="openItem(${i})"><div class="h"><div class="nm"><span class="num">${String(i + 1).padStart(2, '0')}</span>${h}${a ? ' — ' + a : ''}</div>
-      <span class="out" style="margin:0">${it.l} · ${odds(it.o)}</span></div>
-      <div class="tags"><span class="tag">🕒 ${it.t || '—'}</span><span class="pill m-${mk}">${mn}</span>${lg ? '<span class="tag">' + lg + '</span>' : ''}</div>
-      <div class="grid4"><div class="box"><div class="lbl">Ставка</div><div class="val o">${rub(it.s)}</div></div>
-      <div class="box"><div class="lbl">Шанс</div><div class="val" style="color:${pcol(it.p)}">${Math.round(it.p * 100)}%</div></div>
-      <div class="box"><div class="lbl">Выгода</div><div class="val g">${pct(it.e)}</div></div>
-      <div class="box"><div class="lbl">Выигрыш</div><div class="val g">${rub(it.s * (it.o - 1), 1)}</div></div></div></div>`;
-    }).join('') + '<div class="foot">Нажмите на матч, чтобы открыть подробно</div>';
+const none = txt => `<div class="empty">${txt}<br>Данные обновляются каждый час — загляните позже.</div>`;
+let sub = new URLSearchParams(location.hash.slice(1)).get('sub') || 'day';
+function viewMatches() {
+  const seg = `<h1>Матчи</h1><div class="sub">Обновлено: ${D.upd || '—'}</div><div class="seg">` +
+    [['day', '⭐ Матч дня'], ['sel', '📋 Подборка'], ['express', '🔗 Экспрессы']].map(([k, t]) =>
+      `<div class="${sub === k ? 'on' : ''}" onclick="sub='${k}';viewMatches()">${D.a[k] ? '' : '🔒 '}${t}</div>`).join('') + '</div>';
+  let h = '';
+  if (sub === 'day') {
+    if (!D.a.day) h = locked('day', 'Матч дня');
+    else { const b = D.m.find(x => x.b) || D.m[0]; h = b ? matchCard(b, 'Матч дня') : none('Сейчас нет выгодного матча.'); }
+  } else if (sub === 'sel') {
+    if (!D.a.sel) h = locked('sel', 'Подборка матчей');
+    else if (!D.m.length) h = none('Сейчас выгодных матчей нет.');
+    else {
+      const tot = D.m.reduce((a, b) => a + b.s, 0);
+      h = `<div class="sub">Бюджет ${rub(D.b || 0)} · ставки на ${rub(tot)}</div>` + D.m.map((it, i) => {
+        const [hh, a, lg] = split(it.n); const [mk, mn] = mode(it.o);
+        return `<div class="card item" onclick="openItem(${i})"><div class="h"><div class="nm"><span class="num">${String(i + 1).padStart(2, '0')}</span>${hh}${a ? ' — ' + a : ''}</div>
+        <span class="out" style="margin:0">${it.l} · ${odds(it.o)}</span></div>
+        <div class="tags"><span class="tag">🕒 ${it.t || '—'}</span><span class="pill m-${mk}">${mn}</span>${lg ? '<span class="tag">' + lg + '</span>' : ''}</div>
+        <div class="grid4"><div class="box"><div class="lbl">Ставка</div><div class="val o">${rub(it.s)}</div></div>
+        <div class="box"><div class="lbl">Шанс</div><div class="val" style="color:${pcol(it.p)}">${Math.round(it.p * 100)}%</div></div>
+        <div class="box"><div class="lbl">Выгода</div><div class="val g">${pct(it.e)}</div></div>
+        <div class="box"><div class="lbl">Выигрыш</div><div class="val g">${rub(it.s * (it.o - 1), 1)}</div></div></div></div>`;
+      }).join('') + '<div class="foot">Нажмите на матч, чтобы открыть подробно</div>';
+    }
+  } else {
+    if (!D.a.express) h = locked('express', 'Экспрессы');
+    else if (!D.x.length) h = none('Сейчас не из чего собрать выгодный экспресс.');
+    else h = D.x.map(e => `<div class="card"><div class="h" style="display:flex;justify-content:space-between;align-items:center">
+        <b style="font-size:17px">${e.t}</b><span class="out" style="margin:0">кэф ${odds(e.o)}</span></div>
+        <div style="margin:8px 0">${e.lg.map(l => `<div class="leg"><div>${l[0]}<small>🕒 ${l[3] || '—'}</small></div><b class="g" style="white-space:nowrap">${l[1]} · ${odds(l[2])}</b></div>`).join('')}</div>
+        <div class="grid4" style="grid-template-columns:repeat(4,1fr)">
+        <div class="box"><div class="lbl">Шанс</div><div class="val" style="color:${pcol(e.p)}">${(e.p * 100).toFixed(1).replace('.', ',')}%</div></div>
+        <div class="box"><div class="lbl">Выгода</div><div class="val g">${pct(e.e)}</div></div>
+        <div class="box"><div class="lbl">Ставка</div><div class="val o">${rub(e.s)}</div></div>
+        <div class="box"><div class="lbl">Выигрыш</div><div class="val g">${rub(e.s * (e.o - 1), 1)}</div></div></div></div>`).join('') +
+      '<div class="foot">Экспресс выигрывает, только если сыграли все матчи. Шансы — оценка, не гарантия.</div>';
+  }
+  $('#view').innerHTML = seg + h;
 }
 function openItem(i) {
   $('#view').innerHTML = matchCard(D.m[i], 'Матч №' + (i + 1)) +
-    '<button class="btn dk" onclick="show(\'list\')">« К подборке</button>';
+    '<button class="btn dk" onclick="viewMatches()">« К подборке</button>';
   scrollTo(0, 0);
 }
+
+// ---------- Кабинет ----------
+const nouser = '<div class="empty">Откройте приложение кнопкой в боте, чтобы увидеть свои данные.</div>';
 function viewMe() {
-  const u = D.u, s = D.s;
-  if (!u) { $('#view').innerHTML = '<div class="empty">Откройте приложение кнопкой в боте, чтобы увидеть свой кабинет.</div>'; return; }
+  const u = D.u;
+  if (!u) { $('#view').innerHTML = nouser; return; }
   const roles = {client: ['КЛИЕНТ', 'var(--gr)'], tester: ['БЕТА-ТЕСТЕР', '#be8cff'], admin: ['АДМИН', 'var(--or)']};
   const [rt, rc] = roles[u.r] || roles.client;
-  const rk = ['#8b6138', '#cc7e31', '#c0c6cf', '#f5c542', '#82cdf0', '#a855f7'];
   const idf = String(u.id).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  $('#view').innerHTML = `<h1>Личный кабинет</h1><div class="sub">Профиль и статистика</div>
+  const cur = RANKS[u.ri] || RANKS[0], nxt = RANKS[u.ri + 1];
+  const frac = nxt ? (u.pd - cur[1]) / (nxt[1] - cur[1]) : 1;
+  const pl = u.pl || {};
+  const plans = ORDER.map(p => `<div class="plan"><div><b>${PLANS[p][0]}</b><small>${PLANS[p][2]} · ${PLANS[p][1]} ₽ / неделя</small></div>
+    <div style="text-align:right">${pl[p] ? `<span class="st on-g">до ${pl[p].slice(0, 5)}</span>` : '<span class="st off">нет</span>'}
+    ${u.tb ? `<div style="margin-top:6px"><button class="buy" onclick="openBot('buy_${p}')">🧪 Купить</button></div>` : ''}</div></div>`).join('');
+  const c = u.c || {b: 0, s: 0, g: 0};
+  const ref = `https://t.me/${BOT}?start=ref_${u.id}`;
+  $('#view').innerHTML = `<h1>Личный кабинет</h1><div class="sub">Профиль, подписки и бонусы</div>
   <div class="card idcard"><span class="role" style="color:${rc};border-color:${rc}">✓ ${rt}</span>
     <div class="lbl o">Ваш ID</div><div class="idn">${idf}</div></div>
-  <div class="row">
-    <div class="card"><div class="lbl">Вы с нами</div><div class="val o">${u.d} дн.</div></div>
-    <div class="card"><div class="lbl">Ранг</div><div class="val" style="color:${rk[u.ri] || '#fff'}">${u.rn}</div>
-      <div class="dots">${rk.map((c, i) => '<i style="background:' + (i <= u.ri ? c : '#2a2a28') + '"></i>').join('')}</div></div>
-  </div>
-  <div class="card"><div class="lbl">Подписка</div><div class="val g">${u.sub}</div></div>
-  <div class="card"><div class="lbl">Статистика</div>
-    <div class="row" style="margin-top:10px;align-items:center">${ring(s.hit, 'var(--gr)')}
+  <div class="card"><div class="row" style="align-items:center"><div><div class="lbl">Ранг</div>
+    <div class="val" style="color:${cur[2]};font-size:22px">${cur[0]}</div></div>
+    <div style="text-align:right"><div class="lbl">Оплачено</div><div class="val">${u.pd} дн.</div></div></div>
+    <div class="dots">${RANKS.map((r, i) => '<i style="background:' + (i <= u.ri ? r[2] : '#2a2a28') + '"></i>').join('')}</div>
+    <div class="bar"><i style="width:${Math.round(frac * 100)}%"></i></div>
+    <div class="sub" style="margin:8px 0 0;font-size:13px">${nxt ? `До «${nxt[0]}» — ещё ${nxt[1] - u.pd} оплаченных дней` : 'Максимальный ранг'}.
+    За неделю подписки: ${RANK_COINS[u.ri]} ${u.ri ? 'монета' : ''}</div>
+    <div class="sub" style="margin:4px 0 0;font-size:12px">Ранг растёт только от платной подписки. Перерыв не сбрасывает ранг.</div></div>
+  <div class="card"><div class="lbl">Подписки · только на неделю</div>${plans}
+    <div class="foot" style="text-align:left">${u.tb ? '🧪 БЕТА: оплата не подключена, покупка бесплатная и засчитывается как платная.' : 'Оплата появится после бета-теста.'}</div></div>
+  <div class="card"><div class="lbl">Монеты</div><div class="coins" style="margin-top:8px">
+    ${['b', 's', 'g'].map(k => `<div class="box coin"><div class="c">${COIN[k][0]}</div><div class="val">${c[k] || 0}</div><div class="lbl">${COIN[k][1]}</div></div>`).join('')}</div>
+    <button class="btn dk" onclick="show('wheel')">🎡 Крутить колесо</button></div>
+  <div class="card"><div class="lbl">Реферальная программа</div>
+    <div class="sub" style="margin:8px 0 0;font-size:13px;line-height:1.5">Друг покупает любую недельную подписку — вам <b class="g">+1 день Экспрессов</b> и монета вашего колеса, другу — <b class="g">+3 дня Экспрессов</b>.</div>
+    <div class="reflink" id="ref">${ref}</div>
+    <button class="btn gr" onclick="copyRef()">Скопировать ссылку</button>
+    <div class="foot">Друзей с подпиской: ${u.rf || 0}</div></div>`;
+}
+function copyRef() {
+  const t = $('#ref').textContent;
+  const ok = () => { if (tg && tg.showAlert) tg.showAlert('Ссылка скопирована'); };
+  try { navigator.clipboard.writeText(t).then(ok, () => shareRef(t)); } catch (e) { shareRef(t); }
+}
+function shareRef(t) {
+  const link = 'https://t.me/share/url?url=' + encodeURIComponent(t) + '&text=' + encodeURIComponent('Попробуй BetHint — подборки выгодных матчей');
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(link); else location.href = link;
+}
+
+// ---------- Колесо фортуны ----------
+const PAL = ['#2a1d16', '#3a2418'];
+function wheelSVG(w) {
+  const s = W[w].s, n = s.length, R = 140, a = 2 * Math.PI / n;
+  let g = '';
+  s.forEach((x, i) => {
+    const a0 = i * a - Math.PI / 2, a1 = a0 + a;
+    const p0 = [150 + R * Math.cos(a0), 150 + R * Math.sin(a0)], p1 = [150 + R * Math.cos(a1), 150 + R * Math.sin(a1)];
+    const empty = x[0] === 'Пусто';
+    const fill = empty ? PAL[i % 2] : (w === 3 ? '#8a6a12' : ['#1f6b3d', '#9a5a14', '#1d5a6a', '#6a2a6a'][i % 4]);
+    g += `<path d="M150 150 L${p0[0]} ${p0[1]} A${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}Z" fill="${fill}" stroke="#0b0908" stroke-width="2"/>`;
+    const am = (a0 + a1) / 2 * 180 / Math.PI;
+    const lbl = empty ? '✕' : x[0].replace('+', '').replace('Подборки + МД', 'Подб.+МД').replace('Экспрессов', 'Экспр.').replace('Матча дня', 'МД').replace('Подборки', 'Подб.');
+    const flip = Math.cos((a0 + a1) / 2) < -0.01;  // слева текст переворачиваем, чтобы не был вверх ногами
+    g += `<text x="150" y="150" transform="rotate(${flip ? am + 180 : am} 150 150) translate(${flip ? -R * 0.58 : R * 0.58} 0)" fill="${empty ? '#7a6a60' : '#fff'}"
+      font-size="${empty ? 16 : 10.5}" font-weight="800" text-anchor="middle" dominant-baseline="middle" font-family="Inter,sans-serif">${lbl}</text>`;
+  });
+  return `<svg viewBox="0 0 300 300" id="wsvg"><circle cx="150" cy="150" r="146" fill="none" stroke="#f99228" stroke-width="4"/>${g}
+    <circle cx="150" cy="150" r="24" fill="#161514" stroke="#f99228" stroke-width="3"/><text x="150" y="151" fill="#f99228" font-size="12" font-weight="800" text-anchor="middle" dominant-baseline="middle">${w}</text></svg>`;
+}
+let wsel = null;
+function seen(id) { try { return localStorage.getItem('bh_spin') === String(id); } catch (e) { return false; } }
+function markSeen(id) { try { localStorage.setItem('bh_spin', String(id)); } catch (e) {} }
+function viewWheel() {
+  const u = D.u;
+  if (!u) { $('#view').innerHTML = nouser; return; }
+  const c = u.c || {b: 0, s: 0, g: 0};
+  const ls = D.ls && !seen(D.ls.id) ? D.ls : null;
+  if (!wsel) wsel = ls ? ls.w : (u.wh || 1);
+  const w = W[wsel], have = c[w.coin] || 0;
+  const prizes = w.s.filter(x => x[0] !== 'Пусто'), emp = w.s.filter(x => x[0] === 'Пусто').reduce((a, x) => a + x[1], 0);
+  $('#view').innerHTML = `<h1>Колесо фортуны</h1><div class="sub">Монеты — за каждую купленную неделю подписки</div>
+  <div class="coins" style="margin-bottom:12px">${['b', 's', 'g'].map(k => `<div class="box coin"><div class="c">${COIN[k][0]}</div><div class="val">${c[k] || 0}</div></div>`).join('')}</div>
+  <div class="seg">${[1, 2, 3].map(k => `<div class="${wsel === k ? 'on' : ''}" onclick="wsel=${k};viewWheel()">${COIN[W[k].coin][0]} Колесо ${k}${u.wh === k ? ' •' : ''}</div>`).join('')}</div>
+  <div class="card"><div class="sub" style="text-align:center;margin-bottom:4px">${w.ranks} · ${COIN[w.coin][1].toLowerCase()} монеты</div>
+    <div class="wheelbox"><div class="ptr"></div>${wheelSVG(wsel)}</div>
+    <div class="res" id="res"></div>
+    <button class="btn ${have ? 'gr' : 'dk'}" ${have ? `onclick="openBot('spin_${wsel}')"` : 'disabled'}>${have ? `Крутить за ${COIN[w.coin][0]} (есть ${have})` : 'Нет монет для этого колеса'}</button>
+    <div class="foot">Выигранные дни включают подписку, даже если она закончилась</div></div>
+  <div class="card"><div class="lbl">Шансы</div><div class="odds" style="margin-top:6px">
+    ${prizes.map(x => `${x[0]} — <b>${x[1]}%</b>`).join('<br>')}<br>Пустые сектора — <b>${emp}%</b></div></div>`;
+  if (ls && ls.w === wsel && ls.i >= 0) {  // показать результат последнего прокрута, который сделал бот
+    const n = w.s.length, deg = 360 * 6 - (ls.i + 0.5) * 360 / n;
+    const svg = $('#wsvg');
+    requestAnimationFrame(() => requestAnimationFrame(() => { svg.style.transform = `rotate(${deg}deg)`; }));
+    setTimeout(() => {
+      const x = w.s[ls.i];
+      $('#res').innerHTML = x[0] === 'Пусто' ? 'Пусто — повезёт в следующий раз' : `<span class="g">🎉 ${x[0]}!</span>`;
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      markSeen(ls.id);
+    }, 4600);
+  }
+}
+
+// ---------- Статистика ----------
+function viewStats() {
+  const s = D.s;
+  if (!s) { $('#view').innerHTML = nouser; return; }
+  $('#view').innerHTML = `<h1>Статистика</h1><div class="sub">Ставки, которые вы добавили</div>
+  <div class="card"><div class="row" style="align-items:center">${ring(s.hit, 'var(--gr)')}
       <div><div class="lbl">Заработали</div><div class="big ${s.pr >= 0 ? 'g' : 'r'}">${rub(s.pr, s.pr !== 0)}</div>
-      <div class="lbl" style="margin-top:6px">ROI ${s.st ? pct(s.roi) : '—'}</div></div></div>
+      <div class="lbl" style="margin-top:6px">ROI ${s.st ? pct(s.roi) : '—'} · поставлено ${rub(s.st)}</div></div></div>
     <div class="grid4" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
       <div class="box"><div class="lbl">Выиграно</div><div class="val g">${s.w}</div></div>
       <div class="box"><div class="lbl">Проиграно</div><div class="val r">${s.l}</div></div>
       <div class="box"><div class="lbl">Ждут</div><div class="val">${s.pe}</div></div></div></div>
-  <div class="foot">Данные на момент открытия приложения</div>`;
+  <div class="foot">Отметить результаты ставок: в боте «Личный кабинет» → «Статистика»</div>`;
 }
-function addStat(k) {
-  // ссылка на бота с командой: бот получит /start add_<токен> и добавит матч в статистику
-  const link = 'https://t.me/bethint_bot?start=add_' + k;
-  if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 300); }
-  else location.href = link;
-}
+
 function show(t) {
   document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.dataset.t === t));
-  ({day: viewDay, list: viewList, me: viewMe})[t]();
+  ({matches: viewMatches, me: viewMe, wheel: viewWheel, stats: viewStats})[t]();
   scrollTo(0, 0);
   if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
 }
 document.querySelectorAll('.tab').forEach(e => e.onclick = () => show(e.dataset.t));
 if (D.u && D.u.r === 'admin') $('#chip').textContent = 'ADMIN';
-show(new URLSearchParams(location.hash.slice(1)).get('tab') || 'day');
+let start = new URLSearchParams(location.hash.slice(1)).get('tab') || 'matches';
+if (start === 'day' || start === 'list') { sub = start === 'day' ? 'day' : 'sel'; start = 'matches'; }
+show(['matches', 'me', 'wheel', 'stats'].includes(start) ? start : 'matches');
 </script>
 </body>
 </html>
