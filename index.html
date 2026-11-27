@@ -125,7 +125,7 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 /* кабинет: абонемент болельщика */
 .pass{position:relative;border-radius:22px;padding:14px 16px;margin-bottom:12px;overflow:hidden;color:var(--pf,#fff);
   background:var(--pbg);box-shadow:0 12px 28px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.35),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1.5px 0 rgba(0,0,0,.3),inset 1px 0 0 rgba(255,255,255,.25),inset -1px 0 0 rgba(0,0,0,.2)}
-.pass:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ptex,none)}
+.pass:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ptex,none);mix-blend-mode:var(--pblend,overlay);opacity:var(--ptop,1)}
 .pass:after{content:"";position:absolute;top:-60%;left:-24%;width:38%;height:220%;transform:rotate(25deg);pointer-events:none;
   background:linear-gradient(90deg,transparent 0,rgba(255,255,255,calc(var(--shine,.35)*.35)) 30%,rgba(255,255,255,var(--shine,.35)) 48%,rgba(255,255,255,var(--shine,.35)) 52%,rgba(255,255,255,calc(var(--shine,.35)*.35)) 70%,transparent 100%)}
 .pass>*{position:relative;z-index:1}
@@ -586,37 +586,50 @@ function viewMe(anchor) {
   const cur = RANKS[u.ri] || RANKS[0], nxt = RANKS[u.ri + 1];
   const frac = nxt ? (u.pd - cur[1]) / (nxt[1] - cur[1]) : 1;
   const c = u.c || {b: 0, s: 0, g: 0};
-  // шлифовка металла: два слоя тонких линий с разным шагом, чтобы рисунок не выглядел полосатым
-  const brushed = 'repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 2px,rgba(0,0,0,.07) 2px 3px,transparent 3px 5px),' +
-    'repeating-linear-gradient(90deg,transparent 0 11px,rgba(255,255,255,.12) 11px 12px,transparent 12px 23px,rgba(0,0,0,.08) 23px 24px),' +
-    'linear-gradient(180deg,rgba(255,255,255,.22),transparent 18%,transparent 82%,rgba(0,0,0,.18))';
-  // грани камня: чёткие светлые и тёмные плоскости, искры
-  const facets = 'radial-gradient(circle at 78% 22%,rgba(255,255,255,.95) 0 1.2px,transparent 2px),radial-gradient(circle at 90% 44%,rgba(255,255,255,.8) 0 1px,transparent 1.8px),' +
-    'radial-gradient(circle at 68% 10%,rgba(255,255,255,.75) 0 1px,transparent 1.6px),' +
-    'linear-gradient(118deg,transparent 0 28%,rgba(255,255,255,.26) 28% 28.6%,rgba(255,255,255,.1) 28.6% 42%,transparent 42%),' +
-    'linear-gradient(62deg,transparent 0 52%,rgba(255,255,255,.22) 52% 52.6%,rgba(0,0,0,.12) 52.6% 66%,transparent 66%),' +
-    'linear-gradient(158deg,rgba(255,255,255,.18) 0 20%,rgba(255,255,255,.3) 20% 20.5%,transparent 20.5% 58%,rgba(0,0,0,.22) 58% 58.5%,rgba(0,0,0,.12) 58.5%),' +
-    'linear-gradient(22deg,transparent 0 72%,rgba(255,255,255,.2) 72% 72.5%,rgba(255,255,255,.06) 72.5% 86%,transparent 86%),' +
-    'linear-gradient(100deg,transparent 0 80%,rgba(0,0,0,.15) 80% 80.5%,transparent 80.5%)';
-  // дерево: волокна разной толщины и сучки
-  const grain = 'radial-gradient(ellipse 22px 7px at 28% 62%,rgba(60,28,8,.55),rgba(60,28,8,.25) 55%,transparent 60%),radial-gradient(ellipse 34px 11px at 28% 62%,transparent 55%,rgba(60,28,8,.25) 58%,transparent 64%),' +
-    'radial-gradient(ellipse 16px 5px at 80% 30%,rgba(60,28,8,.5),transparent 62%),' +
-    'repeating-linear-gradient(177deg,rgba(55,25,6,.28) 0 1px,transparent 1px 4px,rgba(255,225,185,.1) 4px 5px,transparent 5px 9px,rgba(55,25,6,.16) 9px 11px,transparent 11px 16px),' +
-    'repeating-linear-gradient(179deg,transparent 0 23px,rgba(55,25,6,.22) 23px 25px,transparent 25px 41px)';
-  const MATS = [  // фон, текст, плашки, текстура
-    ['linear-gradient(135deg,#c08552,#8a5a2e 45%,#a86d3c 70%,#6b4220)', '#fff7ec', 'rgba(60,30,8,.3)', grain, .18],
-    ['linear-gradient(120deg,#7a3a14,#e8945a 25%,#b9622c 45%,#f2b07a 62%,#8e4518 85%,#c06a30)', '#fff', 'rgba(70,25,5,.3)', brushed, .45],
-    ['linear-gradient(120deg,#8d95a3,#f4f6f9 22%,#b9c0cb 42%,#ffffff 58%,#9aa2b0 78%,#d7dce3)', '#1b2130', 'rgba(255,255,255,.45)', brushed, .7],
-    ['linear-gradient(120deg,#9a6a08,#ffe27a 24%,#d9a21a 44%,#fff1a8 60%,#b98207 80%,#f0c040)', '#3a2600', 'rgba(255,248,214,.45)', brushed, .6],
-    ['linear-gradient(120deg,#7fa3b2,#eef9fd 22%,#b7d6e2 42%,#ffffff 58%,#8fb6c6 78%,#d4ecf4)', '#14303d', 'rgba(255,255,255,.45)', brushed, .7],
-    ['radial-gradient(120% 140% at 20% 0,#5af0a0,#0f9a55 45%,#05502b 100%)', '#f0fff6', 'rgba(0,40,20,.3)', facets, .35],
-    ['radial-gradient(120% 140% at 20% 0,#ff7a98,#d4113f 45%,#5e0219 100%)', '#fff2f5', 'rgba(60,0,15,.3)', facets, .35]];
+  // Реалистичные материалы: шум SVG (feTurbulence) даёт настоящую шлифовку металла и волокна дерева,
+  // а камень собран из граней-многоугольников, как огранённый самоцвет.
+  // кавычки и скобки тоже кодируются: значение стоит внутри style="…" и url('…')
+  const svgBg = body => `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='360' height='160' viewBox='0 0 360 160' preserveAspectRatio='none'>${body}</svg>`).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')}') 0 0/100% 100% no-repeat`;
+  const noise = (fx, fy, oct, seed, contrast) => svgBg(`<filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${fx} ${fy}' numOctaves='${oct}' seed='${seed}' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='${contrast}' intercept='${(1 - contrast) / 2}'/><feFuncG type='linear' slope='${contrast}' intercept='${(1 - contrast) / 2}'/><feFuncB type='linear' slope='${contrast}' intercept='${(1 - contrast) / 2}'/><feFuncA type='table' tableValues='1 1'/></feComponentTransfer></filter><rect width='360' height='160' filter='url(#f)'/>`);
+  const brushedTex = noise(1.4, .012, 2, 7, 2.2) + ',' + noise(.9, .9, 1, 3, 1.4);  // вертикальная шлифовка + мелкое зерно
+  const woodTex = noise(.006, .16, 5, 11, 1.9) + ',' + noise(.9, .02, 2, 5, 1.5);  // годовые слои + поры
+  // грани самоцвета: ступенчатая «изумрудная» огранка — вложенные восьмиугольники, свет сверху слева
+  const GW = 360, GH = 160, oct = (i, c) => [[i + c, i], [GW - i - c, i], [GW - i, i + c], [GW - i, GH - i - c], [GW - i - c, GH - i], [i + c, GH - i], [i, GH - i - c], [i, i + c]];
+  const rings = [oct(0, 24), oct(15, 18), oct(30, 12), oct(46, 7)];
+  const side = [.32, .08, -.22, -.36, -.26, -.06, .16, .42];
+  let gem = '';
+  for (let r = 0; r < rings.length - 1; r++) {
+    const A = rings[r], B = rings[r + 1], k = [1, -.55, .8][r];
+    for (let j = 0; j < 8; j++) {
+      const o = side[j] * k, A2 = A[(j + 1) % 8], B2 = B[(j + 1) % 8];
+      gem += `<polygon points='${A[j]} ${A2} ${B2} ${B[j]}' fill='${o > 0 ? '#fff' : '#000'}' fill-opacity='${Math.abs(o).toFixed(2)}' stroke='#fff' stroke-opacity='.22' stroke-width='.7'/>`;
+    }
+  }
+  gem += `<polygon points='${rings[3].join(' ')}' fill='#fff' fill-opacity='.05' stroke='#fff' stroke-opacity='.3' stroke-width='.7'/>`;
+  // отражения нижних граней в площадке камня
+  const T = rings[3], cx = GW / 2, cy = GH / 2;
+  gem += `<g stroke='#fff' stroke-opacity='.12' stroke-width='.7' fill='none'>${T.map(p => `<line x1='${p[0]}' y1='${p[1]}' x2='${cx}' y2='${cy}'/>`).join('')}</g>`;
+  gem += `<polygon points='${T[0]} ${T[1]} ${cx},${cy}' fill='#fff' fill-opacity='.07'/><polygon points='${T[4]} ${T[5]} ${cx},${cy}' fill='#000' fill-opacity='.1'/>`;
+  gem += `<radialGradient id='g' cx='.3' cy='.2' r='.7'><stop offset='0' stop-color='#fff' stop-opacity='.35'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient><rect width='360' height='160' fill='url(#g)'/>`;
+  [[318, 30, 5], [42, 128, 3.5]].forEach(([x, y, r]) =>
+    gem += `<path d='M${x} ${y - r}L${x + r * .2} ${y - r * .2}L${x + r} ${y}L${x + r * .2} ${y + r * .2}L${x} ${y + r}L${x - r * .2} ${y + r * .2}L${x - r} ${y}L${x - r * .2} ${y - r * .2}Z' fill='#fff' opacity='.9'/>`);
+  const gemTex = svgBg(gem);
+  // металл: отражения полосами вдоль карточки, как у листа шлифованного металла
+  const metal = (c) => `linear-gradient(180deg,${c[0]} 0%,${c[1]} 14%,${c[2]} 32%,${c[3]} 46%,${c[1]} 62%,${c[4]} 80%,${c[2]} 100%),linear-gradient(100deg,rgba(255,255,255,.18),transparent 35%,transparent 65%,rgba(0,0,0,.14))`;
+  const MATS = [  // фон, текст, плашки, текстура, сила блика, режим наложения текстуры, прозрачность текстуры
+    ['linear-gradient(180deg,#8f5a30,#774724 30%,#93603a 55%,#6b3f1f 80%,#83532d)', '#fff7ec', 'rgba(40,18,4,.35)', woodTex, .12, 'overlay', .62],
+    [metal(['#e9a06c', '#b9622c', '#f6b989', '#8e4518', '#d67b42']), '#fff', 'rgba(70,25,5,.3)', brushedTex, .35, 'overlay', .55],
+    [metal(['#ffffff', '#b7bec9', '#eef1f5', '#8d95a3', '#d3d8df']), '#1b2130', 'rgba(255,255,255,.42)', brushedTex, .55, 'overlay', .5],
+    [metal(['#fff4b8', '#d39a12', '#ffe48a', '#9a6a08', '#ecbf3c']), '#3a2600', 'rgba(255,248,214,.42)', brushedTex, .5, 'overlay', .5],
+    [metal(['#ffffff', '#a8c4cf', '#eaf6fa', '#7f9dab', '#cfe4ec']), '#14303d', 'rgba(255,255,255,.42)', brushedTex, .55, 'overlay', .5],
+    ['radial-gradient(130% 160% at 75% 20%,#7dffbf,#16b866 30%,#0a7a40 60%,#033d1f 100%)', '#f0fff6', 'rgba(0,40,20,.32)', gemTex, .3, 'normal', 1],
+    ['radial-gradient(130% 160% at 75% 20%,#ff9db3,#e3204e 30%,#a8072d 60%,#4d0113 100%)', '#fff2f5', 'rgba(60,0,15,.32)', gemTex, .3, 'normal', 1]];
   const pm = MATS[u.ri] || MATS[0], dark = [2, 3, 4].includes(u.ri);
   const engr = dark ? '0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.18)' : '0 1px 0 rgba(0,0,0,.4),0 -1px 0 rgba(255,255,255,.18)';
   const frame = dark ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.4)', frame2 = dark ? 'rgba(255,255,255,.65)' : 'rgba(0,0,0,.25)';
   $('#view').innerHTML = `<h1>Кабинет</h1><div class="lead">Абонемент, ранг, тарифы и реферальная система</div>
   <div class="sect first"><h2>Абонемент болельщика</h2><span>ваш ID</span></div>
-  <div class="pass" style="--pbg:${pm[0]};--pf:${pm[1]};--pchip:${pm[2]};--ptex:${pm[3]};--shine:${pm[4]};--ptsh:${engr};--pframe:${frame};--pframe2:${frame2}"><i class="frame"></i>
+  <div class="pass" style="--pbg:${pm[0]};--pf:${pm[1]};--pchip:${pm[2]};--ptex:${pm[3]};--pblend:${pm[5]};--ptop:${pm[6]};--shine:${pm[4]};--ptsh:${engr};--pframe:${frame};--pframe2:${frame2}"><i class="frame"></i>
     <div class="top2"><div class="who">ID в BetHint</div><span class="role">${I.shield}${roles[u.r] || roles.client}</span></div>
     <div class="id fit">${String(u.id).replace(/\B(?=(\d{3})+(?!\d))/g, NB)}</div>
     <div class="facts"><div><small>Ранг</small><b class="fit">${cur[0]}</b></div><div><small>Очки</small><b class="fit">${u.pd}</b></div></div></div>
