@@ -302,7 +302,7 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .chip.acc{background:rgba(var(--acc),.14);color:rgb(var(--acc));font-weight:700}
 .chip.mine{background:#000;color:#ffbe7a;font-weight:700}
 .chip.star{background:linear-gradient(90deg,#ff8a1f,#ffc83d);color:#1a0d00;font-weight:800}
-.chip.r{margin-left:auto}
+.chip.push{margin-left:auto}
 .teams{display:grid;grid-template-columns:1fr 64px 1fr;align-items:start;gap:6px;margin:18px 0 14px}
 .tm{text-align:center;min-width:0}
 .tm b{display:block;font-size:14.5px;font-weight:700;line-height:1.25;margin-top:9px;overflow-wrap:anywhere}
@@ -402,6 +402,46 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 #toast2.on{opacity:1;transform:translate(-50%,0)}
 #toast2.err{background:#2a0f12;border-color:rgba(255,77,94,.55);color:#ffd9dd}
 .btn.go.done,.btn.go.done[disabled]{background:rgba(43,217,107,.14);color:var(--pitch);box-shadow:none;border:1px solid rgba(43,217,107,.4)}
+
+/* ---------- статистика ---------- */
+.sseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:18px;background:var(--stand);border:1px solid var(--edge);margin-bottom:14px}
+.sseg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:48px;padding:0 2px;border-radius:14px;border:none;
+  background:none;color:var(--mut2);font:700 12.5px var(--body);cursor:pointer;white-space:nowrap;min-width:0}
+.sseg button i{font-style:normal;font-size:11px;font-weight:600;color:var(--mut)}
+.sseg button.on{background:var(--flood);color:var(--night)}.sseg button.on i{color:rgba(0,0,0,.55)}
+.sbig{border-radius:24px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.09);
+  background:radial-gradient(100% 70% at 0 0,rgba(255,138,31,.16),transparent 60%),linear-gradient(180deg,#1c1917,#121010)}
+.sbig>.num{font-size:34px;margin-top:4px}
+.wl{display:flex;gap:3px;height:8px;margin:14px 0 12px;border-radius:9px;overflow:hidden}.wl i{display:block;height:100%}
+.sq{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sq>div{border-radius:12px;background:rgba(255,255,255,.045);padding:9px 10px}.sq .num{font-size:16px;margin-top:3px}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.kd{border-radius:16px;padding:11px 10px;background:var(--stand);border:1px solid var(--edge);cursor:pointer;min-width:0}
+.kd .kh{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--mut2);white-space:nowrap}.kd .kh svg{width:14px;height:14px;flex:none}
+.kd .num{font-size:15px;margin:6px 0 3px}.kd .lbl{font-size:11.5px}
+.bet{border-radius:20px;padding:13px 14px;margin-bottom:10px;background:#171413;border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+.bet:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--bc)}
+.bet.win{--bc:var(--pitch)}.bet.lose{--bc:var(--red)}.bet.void{--bc:var(--mut)}.bet.wait{--bc:var(--gold)}
+.bl-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.bl-top>span:last-child{font-size:12.5px;font-weight:800;color:var(--bc);white-space:nowrap}
+.bl-m{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.bl-m .nm{min-width:0;font-weight:700;font-size:14.5px;line-height:1.25}
+.bl-m .nm span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl-m .nm span+span{color:var(--mut2);font-weight:600}
+.bl-m .nm small{display:block;color:var(--mut);font-size:11.5px;font-weight:600;margin-top:3px}
+.bl-m .opill{--acc:255,138,31}
+.bl-legs>div{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:7px 0}
+.bl-legs>div+div{border-top:1px solid var(--edge)}
+.bl-legs .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--or);color:var(--or);font:800 10.5px var(--disp)}
+.bl-legs .t{min-width:0}.bl-legs b{display:block;font-size:13.5px;line-height:1.3}.bl-legs small{display:block;color:var(--mut);font-size:11.5px;font-weight:600;margin-top:2px}
+.bl-legs .op2{font:800 12.5px var(--disp);color:var(--or2);white-space:nowrap}
+.bl-f{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px;margin-top:11px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.1)}
+.bl-f .num{font-size:14.5px;margin-top:3px}.bl-f .lbl{font-size:11.5px}
+.bl-d{color:var(--mut);font-size:11.5px;font-weight:600;margin-top:9px}
+.bl-mark{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}
+.bl-mark span{grid-column:1/-1;color:var(--mut);font-size:12px;font-weight:600}
+.bl-mark button{height:32px;padding:0 11px;border-radius:10px;border:1px solid var(--edge);background:var(--stand2);color:var(--mut2);font:700 12.5px var(--body);cursor:pointer}
+.bl-mark button.mw{color:var(--pitch);border-color:rgba(43,217,107,.35)}.bl-mark button.ml{color:#ff6b78;border-color:rgba(255,77,94,.35)}
+.bl-mark button[disabled]{opacity:.5}
 </style>
 </head>
 <body>
@@ -745,17 +785,17 @@ function openBot(arg) {  // бот получит /start <arg>
   if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 300); }
   else location.href = link;
 }
-async function addStat(k, btn) {  // добавляем в статистику через бота в фоне, приложение не закрывается
+async function addStat(k, btn, kind) {  // добавляем в статистику через бота в фоне, приложение не закрывается
   if (btn && btn.disabled) return;
   if (!(D.api && tg && tg.initData)) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
   const html = btn ? btn.innerHTML : '';
   if (btn) { btn.disabled = true; btn.innerHTML = 'Добавляю…'; }
   try {
     const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 8000);
-    const r = await (await fetch(D.api + '/api/stat', {method: 'POST', body: JSON.stringify({initData: tg.initData, k}), signal: ctrl.signal})).json();
+    const r = await (await fetch(D.api + '/api/stat', {method: 'POST', body: JSON.stringify({initData: tg.initData, k, kind}), signal: ctrl.signal})).json();
     if (!r.ok) throw new Error(r.error || 'Не удалось добавить');
     if (r.d) { const api = D.api; Object.assign(D, r.d); D.api = r.d.api || api; D.m = D.m || []; D.x = D.x || []; D.a = D.a || {}; }
-    const it = D.m.find(x => x.k === k); if (it) it.ad = 1;
+    const it = D.m.find(x => x.k === k) || D.x.find(x => x.k === k); if (it) it.ad = 1;
     haptic('notificationOccurred', 'success');
     toastMsg(r.added ? 'Матч добавлен в статистику' : 'Этот матч уже в статистике');
     if (btn) { btn.classList.add('done'); btn.innerHTML = I.check + 'В статистике'; }
@@ -801,13 +841,13 @@ function meter(e) {
   const w = Math.min(50, Math.abs(e) / .2 * 50), col = e >= .03 ? 'var(--pitch)' : (e >= 0 ? 'var(--gold)' : '#ff6b78');
   return `<div class="meter"><i style="${e >= 0 ? 'left:50%' : 'right:50%'};width:${Math.max(w, 2)}%;background:${col};box-shadow:0 0 10px ${col}"></i></div>`;
 }
-function board(it, isDay) {
+function board(it, isDay, kind = 'sel') {
   const [h, a, lg] = split(it.n), [mk, mn] = mode(it.o), [dd, tt] = (it.t || '— —').split(' ');
   const oo = it.oo && it.oo.length ? it.oo : null, labs = LABS(oo ? oo.length : 3);
   const outs = oo ? `<div class="outs" style="--n:${oo.length}">${oo.map((o, j) => `<div class="out ${labs[j] === it.l ? 'on' : ''}"><small>${labs[j]}</small><b>${odds(o)}</b><em>${it.pp ? Math.round(it.pp[j] * 100) + '%' : ''}</em></div>`).join('')}</div>`
     : `<div class="outs" style="--n:1"><div class="out on"><small>${it.l}</small><b>${odds(it.o)}</b><em>${Math.round(it.p * 100)}%</em></div></div>`;
   return `<div class="mc ${mk}">
-    <div class="mtop">${isDay ? `<span class="chip star">${I.star}Матч дня</span>` : ''}${it.f ? '<span class="chip mine">Ваш выбор</span>' : ''}${lg ? `<span class="chip">${lg}</span>` : ''}<span class="chip acc r">${mn}</span></div>
+    <div class="mtop">${isDay ? `<span class="chip star">${I.star}Матч дня</span>` : ''}${it.f ? '<span class="chip mine">Ваш выбор</span>' : ''}${lg ? `<span class="chip">${lg}</span>` : ''}<span class="chip acc push">${mn}</span></div>
     <div class="teams">
       <div class="tm ${it.l === 'П1' ? 'on' : ''}">${crest(h)}<b>${h}</b></div>
       <div class="vsx"><i>VS</i><small>${tt || ''}</small><small style="margin-top:2px;font-size:11px;color:var(--mut)">${dd || ''}</small></div>
@@ -821,7 +861,7 @@ function board(it, isDay) {
       <div><div class="lbl">Вернётся</div><div class="num">${rub(it.s * it.o)}</div><div class="lbl ev-p" style="margin-top:2px">${rub(it.s * (it.o - 1), 1)} прибыли</div></div></div>
   </div>
   ${it.k ? (it.ad ? `<button class="btn go done" disabled>${I.check}В статистике</button>`
-    : `<button class="btn go" onclick="addStat('${it.k}', this)">${I.check}Добавить в статистику</button>`) : ''}`;
+    : `<button class="btn go" onclick="addStat('${it.k}', this, '${kind}')">${I.check}Добавить в статистику</button>`) : ''}`;
 }
 const NEED = {day: ['day', 'sel_day', 'all'], sel: ['sel', 'sel_day', 'all'], express: ['express', 'all']};
 function locked(f, title) {
@@ -849,7 +889,9 @@ function coupon(e) {
       <div><div class="lbl">Шанс</div><div class="num" style="color:${pcol(e.p)}">${(e.p * 100).toFixed(1).replace('.', ',')}%</div></div>
       <div><div class="lbl">Выгода</div><div class="num ${evc(e.e)}">${pct(e.e)}</div></div>
       <div><div class="lbl">Ставка</div><div class="num o">${rub(e.s)}</div></div>
-      <div><div class="lbl">Выигрыш</div><div class="num ev-p">${rub(e.s * (e.o - 1), 1)}</div></div></div></div>`;
+      <div><div class="lbl">Выигрыш</div><div class="num ev-p">${rub(e.s * (e.o - 1), 1)}</div></div></div>
+    ${e.k ? `<div style="padding:0 12px 14px">${e.ad ? `<button class="btn go done" disabled style="margin:0">${I.check}В статистике</button>`
+      : `<button class="btn go" style="margin:0" onclick="addStat('${e.k}', this, 'exp')">${I.check}Добавить в статистику</button>`}</div>` : ''}</div>`;
 }
 function viewMatches() {
   crestN = 0;
@@ -859,7 +901,7 @@ function viewMatches() {
   let h = '';
   if (sub === 'day') {
     if (!D.a.day) h = locked('day', 'Матч дня');
-    else { const b = D.m.find(x => x.b) || D.m[0]; h = b ? board(b, false) : none('Сегодня матча дня пока нет.'); }
+    else { const b = D.m.find(x => x.b) || D.m[0]; h = b ? board(b, false, 'day') : none('Сегодня матча дня пока нет.'); }
   } else if (sub === 'sel') {
     if (!D.a.sel) h = locked('sel', 'Подборка матчей');
     else if (!D.m.length) h = none('Матчей в подборке сейчас нет.');
@@ -1206,21 +1248,81 @@ function confetti() {
 }
 
 // ---------- Статистика ----------
+const SKIND = {day: ['Матч дня', I.star, 'day'], sel: ['Подборка', I.list, 'sel'], exp: ['Экспрессы', I.link, 'express']};
+const RES = {w: ['Выиграла', 'win'], l: ['Проиграла', 'lose'], v: ['Возврат', 'void'], '': ['Ждёт результата', 'wait']};
+let sflt = 'all';
+function sumOf(list) {
+  const w = list.filter(e => e.r === 'w'), l = list.filter(e => e.r === 'l'), v = list.filter(e => e.r === 'v'), pe = list.filter(e => !e.r);
+  const st = [...w, ...l].reduce((a, e) => a + e.s, 0), pr = w.reduce((a, e) => a + e.w, 0) - l.reduce((a, e) => a + e.s, 0);
+  return {n: list.length, w: w.length, l: l.length, v: v.length, pe: pe.length, st, pr, roi: st ? pr / st : 0, hit: (w.length + l.length) ? w.length / (w.length + l.length) : 0,
+    ps: pe.reduce((a, e) => a + e.s, 0)};
+}
+function betCard(e) {
+  const [rt, rc] = RES[e.r] || RES[''], [kt, ki] = SKIND[e.k] || SKIND.sel;
+  const res = e.r === 'w' ? `<div class="num ev-p">${rub(e.w, 1)}</div>` : e.r === 'l' ? `<div class="num ev-n">${rub(-e.s, 1)}</div>`
+    : e.r === 'v' ? `<div class="num" style="color:var(--mut2)">0${NB}₽</div>` : `<div class="num" style="color:var(--mut2)">до ${rub(e.w, 1)}</div>`;
+  let body;
+  if (e.lg && e.lg.length) {
+    body = `<div class="bl-legs">${e.lg.map((l, j) => { const [h, a, lg] = split(l[0]);
+      return `<div><span class="n">${j + 1}</span><span class="t"><b>${h}${a ? ' — ' + a : ''}</b><small>${(l[3] || '').replace(' МСК', '')}${lg ? ' · ' + lg : ''}</small></span><span class="op2">${l[1]} ${odds(l[2])}</span></div>`; }).join('')}</div>`;
+  } else {
+    const [h, a, lg] = split(e.n);
+    body = `<div class="bl-m"><div class="pair">${crest(h, '')}${crest(a || '—', '')}</div>
+      <div class="nm"><span>${h}</span><span>${a || ''}</span><small>${[e.t, lg].filter(Boolean).join(' · ')}</small></div>
+      <div class="opill"><small>${e.l}</small><b>${odds(e.o)}</b></div></div>`;
+  }
+  return `<div class="bet ${rc}">
+    <div class="bl-top"><span class="chip">${ki}${kt === 'Экспрессы' ? 'Экспресс «' + e.l + '»' : kt}</span><span class="st-${rc}">${rt}</span></div>
+    ${body}
+    <div class="bl-f"><div><div class="lbl">Ставка</div><div class="num o">${rub(e.s)}</div></div>
+      <div><div class="lbl">Кэф</div><div class="num">${odds(e.o)}</div></div>
+      <div style="text-align:right"><div class="lbl">${e.r ? 'Итог' : 'Возможный выигрыш'}</div>${res}</div></div>
+    ${e.r ? `<div class="bl-d">Добавлена ${e.a}</div>` : `<div class="bl-mark"><span>Как сыграла?</span>
+      <button onclick="setRes('${e.i}','w',this)" class="mw">Выиграла</button><button onclick="setRes('${e.i}','l',this)" class="ml">Проиграла</button><button onclick="setRes('${e.i}','v',this)">Возврат</button></div>`}
+  </div>`;
+}
+async function setRes(id, res, btn) {
+  if (!(D.api && tg && tg.initData)) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
+  const box = btn.parentElement; box.querySelectorAll('button').forEach(b => b.disabled = true);
+  try {
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 8000);
+    const r = await (await fetch(D.api + '/api/result', {method: 'POST', body: JSON.stringify({initData: tg.initData, id, res}), signal: ctrl.signal})).json();
+    if (!r.ok) throw new Error(r.error || 'Не удалось сохранить');
+    if (r.d) { const api = D.api; Object.assign(D, r.d); D.api = r.d.api || api; D.m = D.m || []; D.x = D.x || []; D.a = D.a || {}; }
+    else { const e = (D.st || []).find(x => x.i === id); if (e) e.r = res; }
+    haptic('notificationOccurred', 'success'); toastMsg('Результат сохранён');
+    const y = scrollY; viewStats(); scrollTo(0, y);
+  } catch (e) {
+    haptic('notificationOccurred', 'error');
+    toastMsg(e.name === 'AbortError' || e instanceof TypeError ? 'Бот не отвечает. Попробуйте ещё раз через минуту.' : e.message, 1);
+    box.querySelectorAll('button').forEach(b => b.disabled = false);
+  }
+}
 function viewStats() {
-  const s = D.s;
-  if (!s) { $('#view').innerHTML = nouser; return; }
-  const settled = s.w + s.l;
-  $('#view').innerHTML = `<h1>Статистика</h1><div class="lead">Ставки, которые вы добавили из подборок</div>
-  <div class="board"><div class="lbl">Результат</div><div class="num ${s.pr >= 0 ? 'g' : 'r'}" style="font-size:34px;margin-top:4px">${rub(s.pr, s.pr !== 0)}</div>
-    <div class="row2"><div class="well"><div class="lbl">Проходимость</div><div class="num" style="font-size:20px">${settled ? Math.round(s.hit * 100) + '%' : '—'}</div></div>
-      <div class="well"><div class="lbl">ROI</div><div class="num" style="font-size:20px">${s.st ? pct(s.roi) : '—'}</div></div></div>
-    <div class="prog" style="margin-top:14px;display:flex">${settled ? `<i style="width:${s.w / settled * 100}%;background:var(--pitch);border-radius:9px 0 0 9px"></i><i style="width:${s.l / settled * 100}%;background:var(--red);border-radius:0 9px 9px 0"></i>` : ''}</div></div>
-  <div class="stats3">
-    <div class="panel" style="margin:0"><div class="lbl">Выиграли</div><div class="num g" style="font-size:24px">${s.w}</div></div>
-    <div class="panel" style="margin:0"><div class="lbl">Проиграли</div><div class="num r" style="font-size:24px">${s.l}</div></div>
-    <div class="panel" style="margin:0"><div class="lbl">Ждут</div><div class="num" style="font-size:24px">${s.pe}</div></div></div>
-  <div class="panel" style="margin-top:12px"><div class="lbl">Поставлено всего</div><div class="num o" style="font-size:24px;margin-top:3px">${rub(s.st)}</div>
-    <div class="hint">${I.info}Результаты ставок отмечаются в боте: «Личный кабинет» → «Статистика».</div></div>`;
+  if (!D.u) { $('#view').innerHTML = nouser; return; }
+  crestN = 0;
+  const all = D.st || [], list = sflt === 'all' ? all : all.filter(e => e.k === sflt), s = sumOf(list), settled = s.w + s.l;
+  const tabs = [['all', 'Общая'], ['day', 'Матч дня'], ['sel', 'Подборка'], ['exp', 'Экспрессы']];
+  let h = `<h1>Статистика</h1><div class="lead">${sflt === 'all' ? 'Все ставки, которые вы добавили' : 'Ставки из тарифа «' + SKIND[sflt][0] + '»'}</div>
+  <div class="sseg">${tabs.map(([k, t]) => `<button class="${sflt === k ? 'on' : ''}" onclick="sflt='${k}';viewStats()">${t}<i>${(n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'ставка' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'ставки' : 'ставок')))(k === 'all' ? all.length : all.filter(e => e.k === k).length)}</i></button>`).join('')}</div>
+  <div class="sbig"><div class="lbl">Прибыль</div><div class="num ${s.pr > 0 ? 'ev-p' : (s.pr < 0 ? 'ev-n' : '')}">${rub(s.pr, s.pr !== 0)}</div>
+    <div class="lbl" style="margin-top:4px">Поставлено в рассчитанных ставках: ${rub(s.st)}</div>
+    <div class="wl">${settled ? `<i style="flex:${s.w};background:var(--pitch)"></i><i style="flex:${s.l};background:var(--red)"></i>` : '<i style="flex:1;background:rgba(255,255,255,.08)"></i>'}</div>
+    <div class="sq">
+      <div><div class="lbl">ROI</div><div class="num ${s.roi > 0 ? 'ev-p' : (s.roi < 0 ? 'ev-n' : '')}">${s.st ? pct(s.roi) : '—'}</div></div>
+      <div><div class="lbl">Проходимость</div><div class="num">${settled ? Math.round(s.hit * 100) + '%' : '—'}</div></div>
+      <div><div class="lbl">Выиграли</div><div class="num ev-p">${s.w}</div></div>
+      <div><div class="lbl">Проиграли</div><div class="num ev-n">${s.l}</div></div>
+      <div><div class="lbl">Возврат</div><div class="num">${s.v}</div></div>
+      <div><div class="lbl">Ждут</div><div class="num" style="color:var(--gold)">${s.pe}</div></div></div></div>`;
+  if (sflt === 'all' && all.length) {
+    h += `<div class="sect"><h2>По тарифам</h2></div><div class="kinds">${Object.entries(SKIND).map(([k, [t, ic]]) => { const q = sumOf(all.filter(e => e.k === k));
+      return `<div class="kd" onclick="sflt='${k}';viewStats();scrollTo(0,0)"><div class="kh">${ic}${t}</div><div class="num ${q.pr > 0 ? 'ev-p' : (q.pr < 0 ? 'ev-n' : '')}">${rub(q.pr, q.pr !== 0)}</div>
+        <div class="lbl">${q.n ? `${q.w}–${q.l}${q.pe ? ' · ждут ' + q.pe : ''}` : 'ставок нет'}</div></div>`; }).join('')}</div>`;
+  }
+  h += `<div class="sect"><h2>${sflt === 'all' ? 'Все ставки' : 'Ставки'}</h2><span>${list.length}</span></div>`;
+  h += list.length ? list.map(betCard).join('') : `<div class="panel empty">Здесь пока пусто.<br>Нажмите «Добавить в статистику» под матчем${sflt === 'exp' ? ' или экспрессом' : ''} во вкладке «Матчи».</div>`;
+  $('#view').innerHTML = h;
 }
 
 // ---------- подгонка текста по ширине ----------
