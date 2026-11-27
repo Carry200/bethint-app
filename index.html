@@ -910,6 +910,13 @@ function viewWheel() {
   const ls = D.ls && !seen(D.ls.id) ? D.ls : null;
   if (!wsel) wsel = ls ? ls.w : (u.wh || 1);
   const w = W[wsel], have = c[w.coin] || 0;
+  const rows = [];
+  let emp = 0, empN = 0;
+  w.s.forEach(x => { if (x[1]) rows.push(x); else { emp += x[3]; empN++; } });
+  if (new Set(rows.map(r => r[0])).size === 1 && rows.length > 1) rows.splice(0, rows.length, [rows[0][0], rows[0][1], rows[0][2], rows.reduce((t, r) => t + r[3], 0)]);
+  rows.sort((a, b) => b[3] - a[3]);
+  rows.push(['Пусто', '', 0, emp, empN]);
+  const maxp = Math.max(...rows.map(r => r[3]));
   const last = D.ls && D.ls.i >= 0 && W[D.ls.w] ? W[D.ls.w].s[D.ls.i] : null;
   $('#view').innerHTML = `<h1>Колесо фортуны</h1><div class="lead">Монета — один прокрут. Выигранные дни сразу включают подписку.</div>
   <div class="coinsel">${[1, 2, 3].map(k => {
@@ -922,8 +929,12 @@ function viewWheel() {
   <button class="btn ${have ? 'hot' : ''}" id="spinbtn" ${have ? `onclick="spinNow()"` : 'disabled'}>${have
     ? `${I.bolt}Крутить · монет: ${have}`
     : `${I.lock}Нужна ${COIN[w.coin]} монета`}</button>
-  ${have ? '' : `<div class="hint">${I.info}Монеты начисляются за каждую оплаченную неделю подписки. Подключить — во вкладке «Кабинет».</div>`}
-  <div class="wlegend">${['day', 'express', 'sel', 'sel_day', 'all'].map(k => `<span>${abbr(k)}${PLANS[k].t}</span>`).join('')}</div>`;
+  <div class="sect"><h2>Шансы</h2><span>${w.s.length} секторов</span></div>
+  <div class="panel"><div class="odds">${rows.map((r, j) => {
+    const col = r[1] ? (wsel === 3 ? ['#ffe98f', '#e3a41c'] : (j % 2 ? WBLUE : WRED)) : WEMPTY;
+    return `<div class="odd">${r[1] ? abbr(r[1]) : '<span class="ab ab-none">—</span>'}<span>${r[1] ? r[0].match(/^\+\d+ \S+/)[0] : r[0]}${r[4] ? ` <small>· ${r[4]} сектор${r[4] < 5 ? 'а' : 'ов'}</small>` : ''}</span>
+      <div class="ob"><span style="width:${r[3] / maxp * 100}%;background:linear-gradient(90deg,${col[0]},${col[1]})"></span></div><b>${String(+r[3].toFixed(2)).replace('.', ',')}%</b></div>`;
+  }).join('')}</div></div>`;
   angle = 0; ptrA = 0; draw();
   if (ls && ls.w === wsel && ls.i >= 0) setTimeout(() => spinTo(ls.i, () => { markSeen(ls.id); result(w.s[ls.i]); }), 450);
   else idle();
