@@ -958,15 +958,18 @@ async function spinNow() {  // приз определяет бот: монет�
   try {
     const resp = await fetch(D.api + '/api/spin', {method: 'POST', body: JSON.stringify({initData: tg.initData, w})});
     r = await resp.json();
-  } catch (e) { r = {ok: false, error: 'Нет связи с ботом. Попробуйте ещё раз через минуту.'}; }
+  } catch (e) { r = {ok: false, error: 'Нет связи с ботом. Закройте приложение и откройте его снова кнопкой «Приложение» в боте.'}; }
+  if (r.coins) D.u.c = r.coins;
+  if (r.plans) D.u.pl = r.plans;
   if (!r.ok) {
-    b.disabled = false; b.innerHTML = `${I.bolt}Крутить ещё раз`;
+    viewWheel();  // перерисовать с настоящим числом монет
     if (tg.showAlert) tg.showAlert(r.error || 'Не получилось прокрутить колесо.'); return;
   }
-  D.u.c = r.coins || D.u.c; D.u.pl = r.plans || D.u.pl;
+  if (r.id) markSeen(r.id);
   spinTo(r.sector, () => { result(W[w].s[r.sector]); });
 }
 function spinTo(i, done) {
+  if (spinning) return;  // не запускать две анимации одновременно
   cancelAnimationFrame(raf);
   spinning = true;
   const n = W[wsel].s.length, a = 360 / n;
@@ -1087,6 +1090,24 @@ if (D.u && D.u.r === 'admin') $('#chip').innerHTML = '<i></i>Админ';
 let start = new URLSearchParams(location.hash.slice(1)).get('tab') || 'matches';
 if (start === 'day' || start === 'list') { sub = start === 'day' ? 'day' : 'sel'; start = 'matches'; }
 show(['matches', 'me', 'wheel', 'stats'].includes(start) ? start : 'matches');
+
+// данные в адресе приложения могут быть устаревшими (кнопка «Приложение» запоминает их на момент выдачи),
+// поэтому сразу спрашиваем у бота актуальные и перерисовываем текущую вкладку
+(async function freshState() {
+  if (!(D.api && tg && tg.initData)) return;
+  try {
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 7000);
+    const resp = await fetch(D.api + '/api/state', {method: 'POST', body: JSON.stringify({initData: tg.initData}), signal: ctrl.signal});
+    const j = await resp.json();
+    if (!j.ok || !j.d) return;
+    const api = D.api;
+    Object.assign(D, j.d); D.api = j.d.api || api;
+    D.m = D.m || []; D.x = D.x || []; D.a = D.a || {};
+    if (spinning || $('#modal').classList.contains('on')) return;
+    const cur = (document.querySelector('.tab.on') || {}).dataset;
+    if (cur && cur.t) { const y = scrollY; ({matches: viewMatches, me: () => viewMe(), wheel: viewWheel, stats: viewStats})[cur.t](); scrollTo(0, y); }
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
