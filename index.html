@@ -123,18 +123,21 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .lock p{color:var(--mut2);font-size:14px;margin-top:8px}
 
 /* кабинет: абонемент болельщика */
-.pass{position:relative;border-radius:26px;padding:18px;margin-bottom:12px;overflow:hidden;color:#fff;
-  background:radial-gradient(120% 120% at 100% 0,rgba(255,255,255,.22),transparent 45%),linear-gradient(135deg,var(--pa),var(--pb));box-shadow:0 16px 36px rgba(0,0,0,.35)}
-.pass:after{content:"";position:absolute;right:-40px;bottom:-70px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.08)}
-.pass .top2{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
-.pass .who{font-size:13px;font-weight:600;opacity:.85}
-.pass .id{position:relative;z-index:1;font-family:var(--disp);font-size:28px;font-weight:800;letter-spacing:1px;margin-top:12px;white-space:nowrap;overflow:hidden}
-.pass .role{flex:none;height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:99px;background:rgba(0,0,0,.25);font-size:12.5px;font-weight:700}
-.pass .role svg{width:14px;height:14px}
-.pass .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;position:relative;z-index:1}
-.pass .facts div{background:rgba(0,0,0,.2);border-radius:14px;padding:10px}
-.pass .facts small{display:block;font-size:12px;opacity:.85}
-.pass .facts b{display:block;font-family:var(--disp);font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden}
+.pass{position:relative;border-radius:22px;padding:14px 16px;margin-bottom:12px;overflow:hidden;color:var(--pf,#fff);
+  background:var(--pbg);box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.25)}
+.pass:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ptex,none)}
+.pass:after{content:"";position:absolute;top:-60%;left:-30%;width:45%;height:220%;transform:rotate(25deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,var(--shine,.35)),transparent)}
+.pass>*{position:relative;z-index:1}
+.pass .top2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pass .who{font-size:12.5px;font-weight:700;opacity:.8}
+.pass .id{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:1px;margin-top:6px;white-space:nowrap;overflow:hidden;text-shadow:var(--ptsh,0 1px 0 rgba(0,0,0,.25))}
+.pass .role{flex:none;height:26px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:99px;background:var(--pchip,rgba(0,0,0,.25));font-size:12px;font-weight:700}
+.pass .role svg{width:13px;height:13px}
+.pass .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pass .facts div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:var(--pchip,rgba(0,0,0,.2));border-radius:12px;padding:8px 11px}
+.pass .facts small{font-size:12px;opacity:.8;white-space:nowrap}
+.pass .facts b{min-width:0;font-family:var(--disp);font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-align:right}
 .rankrow{display:flex;align-items:center;gap:14px}
 .rankrow .gem{width:92px;height:84px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .rankcard{background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--rc) 22%,transparent),transparent 60%),var(--stand);
@@ -579,13 +582,24 @@ function viewMe(anchor) {
   const cur = RANKS[u.ri] || RANKS[0], nxt = RANKS[u.ri + 1];
   const frac = nxt ? (u.pd - cur[1]) / (nxt[1] - cur[1]) : 1;
   const c = u.c || {b: 0, s: 0, g: 0};
-  const passCol = {0: ['#8a5a2b', '#3b2412'], 1: ['#e8893a', '#8a3a12'], 2: ['#8e9ab3', '#39415a'], 3: ['#f0a81c', '#8a4a06'], 4: ['#4fb6cf', '#1d4f73'], 5: ['#1fbf6a', '#0b5a45'], 6: ['#ff3d6e', '#7a1240']}[u.ri] || ['#ff8a1f', '#c2410c'];
+  const brushed = 'repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px)';
+  const facets = 'linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.18) 30% 31%,transparent 31%),linear-gradient(65deg,transparent 0 55%,rgba(255,255,255,.14) 55% 56%,transparent 56%),linear-gradient(160deg,rgba(255,255,255,.12) 0 22%,transparent 22% 60%,rgba(0,0,0,.18) 60%),linear-gradient(20deg,transparent 0 70%,rgba(255,255,255,.1) 70% 71%,transparent 71%)';
+  const grain = 'repeating-linear-gradient(176deg,rgba(60,30,10,.18) 0 2px,transparent 2px 7px,rgba(255,220,180,.06) 7px 8px,transparent 8px 13px)';
+  const MATS = [  // фон, текст, плашки, текстура
+    ['linear-gradient(135deg,#c08552,#8a5a2e 45%,#a86d3c 70%,#6b4220)', '#fff7ec', 'rgba(60,30,8,.3)', grain, .18],
+    ['linear-gradient(120deg,#7a3a14,#e8945a 25%,#b9622c 45%,#f2b07a 62%,#8e4518 85%,#c06a30)', '#fff', 'rgba(70,25,5,.3)', brushed, .45],
+    ['linear-gradient(120deg,#8d95a3,#f4f6f9 22%,#b9c0cb 42%,#ffffff 58%,#9aa2b0 78%,#d7dce3)', '#1b2130', 'rgba(255,255,255,.45)', brushed, .7],
+    ['linear-gradient(120deg,#9a6a08,#ffe27a 24%,#d9a21a 44%,#fff1a8 60%,#b98207 80%,#f0c040)', '#3a2600', 'rgba(255,248,214,.45)', brushed, .6],
+    ['linear-gradient(120deg,#7fa3b2,#eef9fd 22%,#b7d6e2 42%,#ffffff 58%,#8fb6c6 78%,#d4ecf4)', '#14303d', 'rgba(255,255,255,.45)', brushed, .7],
+    ['radial-gradient(120% 140% at 20% 0,#5af0a0,#0f9a55 45%,#05502b 100%)', '#f0fff6', 'rgba(0,40,20,.3)', facets, .35],
+    ['radial-gradient(120% 140% at 20% 0,#ff7a98,#d4113f 45%,#5e0219 100%)', '#fff2f5', 'rgba(60,0,15,.3)', facets, .35]];
+  const pm = MATS[u.ri] || MATS[0], dark = [2, 3, 4].includes(u.ri);
   $('#view').innerHTML = `<h1>Кабинет</h1><div class="lead">Абонемент, ранг, тарифы и реферальная система</div>
   <div class="sect first"><h2>Абонемент болельщика</h2><span>ваш ID</span></div>
-  <div class="pass" style="--pa:${passCol[0]};--pb:${passCol[1]}">
+  <div class="pass" style="--pbg:${pm[0]};--pf:${pm[1]};--pchip:${pm[2]};--ptex:${pm[3]};--shine:${pm[4]};--ptsh:${dark ? '0 1px 0 rgba(255,255,255,.6)' : '0 1px 0 rgba(0,0,0,.3)'}">
     <div class="top2"><div class="who">ID в BetHint</div><span class="role">${I.shield}${roles[u.r] || roles.client}</span></div>
     <div class="id fit">${String(u.id).replace(/\B(?=(\d{3})+(?!\d))/g, NB)}</div>
-    <div class="facts"><div><small>Ранг</small><b class="fit">${cur[0]}</b></div><div><small>Очки</small><b class="fit">${u.pd}</b></div><div><small>Друзей</small><b class="fit">${u.rf || 0}</b></div></div></div>
+    <div class="facts"><div><small>Ранг</small><b class="fit">${cur[0]}</b></div><div><small>Очки</small><b class="fit">${u.pd}</b></div></div></div>
 
   <div class="sect"><h2>Ранг</h2><span>по очкам</span></div>
   <div class="panel rankcard" style="--rc:${cur[2]}"><div class="rankrow"><div class="gem">${rankSVG(u.ri, true)}</div>
