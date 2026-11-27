@@ -436,12 +436,12 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .bl-legs .op2{font:800 12.5px var(--disp);color:var(--or2);white-space:nowrap}
 .bl-f{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px;margin-top:11px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.1)}
 .bl-f .num{font-size:14.5px;margin-top:3px}.bl-f .lbl{font-size:11.5px}
-.bl-d{color:var(--mut);font-size:11.5px;font-weight:600;margin-top:9px}
-.bl-mark{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}
-.bl-mark span{grid-column:1/-1;color:var(--mut);font-size:12px;font-weight:600}
-.bl-mark button{height:32px;padding:0 11px;border-radius:10px;border:1px solid var(--edge);background:var(--stand2);color:var(--mut2);font:700 12.5px var(--body);cursor:pointer}
-.bl-mark button.mw{color:var(--pitch);border-color:rgba(43,217,107,.35)}.bl-mark button.ml{color:#ff6b78;border-color:rgba(255,77,94,.35)}
-.bl-mark button[disabled]{opacity:.5}
+.bl-d{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:11.5px;font-weight:600;margin-top:9px}.bl-d svg{width:13px;height:13px}
+.bl-m .nm .score{display:inline-block;margin-top:5px;font-style:normal;font:800 11.5px var(--disp);color:var(--flood);background:rgba(255,255,255,.07);border-radius:6px;padding:2px 7px}
+.bl-legs .lr-w .n{border-color:var(--pitch);color:var(--pitch);background:rgba(43,217,107,.12)}
+.bl-legs .lr-l .n{border-color:var(--red);color:var(--red);background:rgba(255,77,94,.12)}
+.bl-legs .lr-v .n{border-color:var(--mut);color:var(--mut2)}
+.bl-legs .lr-l b{color:var(--mut2);text-decoration:line-through;text-decoration-color:rgba(255,77,94,.6)}
 </style>
 </head>
 <body>
@@ -1263,12 +1263,12 @@ function betCard(e) {
     : e.r === 'v' ? `<div class="num" style="color:var(--mut2)">0${NB}₽</div>` : `<div class="num" style="color:var(--mut2)">до ${rub(e.w, 1)}</div>`;
   let body;
   if (e.lg && e.lg.length) {
-    body = `<div class="bl-legs">${e.lg.map((l, j) => { const [h, a, lg] = split(l[0]);
-      return `<div><span class="n">${j + 1}</span><span class="t"><b>${h}${a ? ' — ' + a : ''}</b><small>${(l[3] || '').replace(' МСК', '')}${lg ? ' · ' + lg : ''}</small></span><span class="op2">${l[1]} ${odds(l[2])}</span></div>`; }).join('')}</div>`;
+    body = `<div class="bl-legs">${e.lg.map((l, j) => { const [h, a, lg] = split(l[0]), lr = (e.lr || [])[j] || '', ls = (e.ls || [])[j] || '';
+      return `<div class="lr-${lr || 'wait'}"><span class="n">${lr === 'w' ? '✓' : lr === 'l' ? '✕' : lr === 'v' ? '↺' : j + 1}</span><span class="t"><b>${h}${a ? ' — ' + a : ''}</b><small>${(l[3] || '').replace(' МСК', '')}${lg ? ' · ' + lg : ''}${ls ? ' · счёт ' + ls : ''}</small></span><span class="op2">${l[1]} ${odds(l[2])}</span></div>`; }).join('')}</div>`;
   } else {
     const [h, a, lg] = split(e.n);
     body = `<div class="bl-m"><div class="pair">${crest(h, '')}${crest(a || '—', '')}</div>
-      <div class="nm"><span>${h}</span><span>${a || ''}</span><small>${[e.t, lg].filter(Boolean).join(' · ')}</small></div>
+      <div class="nm"><span>${h}</span><span>${a || ''}</span><small>${[e.t, lg].filter(Boolean).join(' · ')}</small>${e.sc ? `<em class="score">Счёт ${e.sc}</em>` : ''}</div>
       <div class="opill"><small>${e.l}</small><b>${odds(e.o)}</b></div></div>`;
   }
   return `<div class="bet ${rc}">
@@ -1277,26 +1277,8 @@ function betCard(e) {
     <div class="bl-f"><div><div class="lbl">Ставка</div><div class="num o">${rub(e.s)}</div></div>
       <div><div class="lbl">Кэф</div><div class="num">${odds(e.o)}</div></div>
       <div style="text-align:right"><div class="lbl">${e.r ? 'Итог' : 'Возможный выигрыш'}</div>${res}</div></div>
-    ${e.r ? `<div class="bl-d">Добавлена ${e.a}</div>` : `<div class="bl-mark"><span>Как сыграла?</span>
-      <button onclick="setRes('${e.i}','w',this)" class="mw">Выиграла</button><button onclick="setRes('${e.i}','l',this)" class="ml">Проиграла</button><button onclick="setRes('${e.i}','v',this)">Возврат</button></div>`}
+    <div class="bl-d">${e.r ? `Добавлена ${e.a}${e.dn ? ' · рассчитана ' + e.dn : ''}` : `${I.clock}Результат появится автоматически после матча`}</div>
   </div>`;
-}
-async function setRes(id, res, btn) {
-  if (!(D.api && tg && tg.initData)) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
-  const box = btn.parentElement; box.querySelectorAll('button').forEach(b => b.disabled = true);
-  try {
-    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 8000);
-    const r = await (await fetch(D.api + '/api/result', {method: 'POST', body: JSON.stringify({initData: tg.initData, id, res}), signal: ctrl.signal})).json();
-    if (!r.ok) throw new Error(r.error || 'Не удалось сохранить');
-    if (r.d) { const api = D.api; Object.assign(D, r.d); D.api = r.d.api || api; D.m = D.m || []; D.x = D.x || []; D.a = D.a || {}; }
-    else { const e = (D.st || []).find(x => x.i === id); if (e) e.r = res; }
-    haptic('notificationOccurred', 'success'); toastMsg('Результат сохранён');
-    const y = scrollY; viewStats(); scrollTo(0, y);
-  } catch (e) {
-    haptic('notificationOccurred', 'error');
-    toastMsg(e.name === 'AbortError' || e instanceof TypeError ? 'Бот не отвечает. Попробуйте ещё раз через минуту.' : e.message, 1);
-    box.querySelectorAll('button').forEach(b => b.disabled = false);
-  }
 }
 function viewStats() {
   if (!D.u) { $('#view').innerHTML = nouser; return; }
