@@ -288,6 +288,114 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .mbox .btn{background:#fff;color:#141414}
 .t-none{--ta:#3a3532;--tb:#1a1716}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ---------- карточки матчей ---------- */
+.mc{position:relative;border-radius:24px;padding:16px;margin-bottom:12px;overflow:hidden;border:1px solid rgba(255,255,255,.09);
+  background:radial-gradient(120% 70% at 50% -10%,rgba(var(--acc),.16),transparent 60%),linear-gradient(180deg,#1c1917,#121010)}
+.mc:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.018) 46px 92px)}
+.mc>*{position:relative;z-index:1}
+.mc.safe{--acc:43,217,107}.mc.mid{--acc:255,200,61}.mc.bold{--acc:255,77,94}
+.mtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{height:26px;display:inline-flex;align-items:center;gap:5px;padding:0 9px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--mut2);font-size:12px;font-weight:600;white-space:nowrap}
+.chip svg{width:13px;height:13px}
+.chip.acc{background:rgba(var(--acc),.14);color:rgb(var(--acc));font-weight:700}
+.chip.mine{background:#000;color:#ffbe7a;font-weight:700}
+.chip.star{background:linear-gradient(90deg,#ff8a1f,#ffc83d);color:#1a0d00;font-weight:800}
+.chip.r{margin-left:auto}
+.teams{display:grid;grid-template-columns:1fr 64px 1fr;align-items:start;gap:6px;margin:18px 0 14px}
+.tm{text-align:center;min-width:0}
+.tm b{display:block;font-size:14.5px;font-weight:700;line-height:1.25;margin-top:9px;overflow-wrap:anywhere}
+.crest2{width:58px;height:64px;margin:0 auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.tm.on b{color:rgb(var(--acc))}
+.tm.on .crest2{filter:drop-shadow(0 0 14px rgba(var(--acc),.55))}
+.vsx{text-align:center;padding-top:14px}
+.vsx i{display:block;font-style:normal;font-family:var(--disp);font-weight:900;font-size:15px;color:rgba(255,255,255,.28);letter-spacing:1px}
+.vsx small{display:block;margin-top:6px;font-family:var(--disp);font-weight:700;font-size:13px;color:var(--mut2)}
+.outs{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:6px}
+.out{position:relative;border-radius:14px;padding:9px 6px 8px;text-align:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06)}
+.out small{display:block;color:var(--mut);font-size:11.5px;font-weight:700}
+.out b{display:block;font-family:var(--disp);font-size:16px;font-weight:800;margin:3px 0 2px}
+.out em{display:block;font-style:normal;color:var(--mut);font-size:11.5px;font-weight:600}
+.out.on{background:linear-gradient(180deg,rgba(var(--acc),.24),rgba(var(--acc),.08));border-color:rgba(var(--acc),.75);box-shadow:0 0 0 3px rgba(var(--acc),.12),0 8px 22px rgba(var(--acc),.18)}
+.out.on small,.out.on em{color:rgba(255,255,255,.75)}.out.on b{color:#fff}
+.out.on:before{content:"ставка";position:absolute;top:-9px;left:50%;transform:translateX(-50%);height:17px;line-height:17px;padding:0 7px;border-radius:6px;
+  background:rgb(var(--acc));color:#0b0908;font-size:10px;font-weight:800}
+.gauges{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:10px}
+.ring{width:86px;border-radius:16px;background:rgba(255,255,255,.045);padding:9px 0 8px;text-align:center}
+.ring svg{width:52px;height:52px;display:block;margin:0 auto}
+.ring small{display:block;color:var(--mut);font-size:11.5px;font-weight:600;margin-top:3px}
+.val{border-radius:16px;background:rgba(255,255,255,.045);padding:11px 12px}
+.val .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.val .num{font-size:19px}
+.meter{position:relative;height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:10px}
+.meter:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;border-radius:2px;background:rgba(255,255,255,.35)}
+.meter i{position:absolute;top:0;bottom:0;border-radius:9px}
+.val .cap{display:flex;justify-content:space-between;color:var(--mut);font-size:10.5px;font-weight:600;margin-top:5px}
+.vtxt{color:var(--mut2);font-size:12px;font-weight:600}
+.money{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:10px;border-radius:16px;padding:11px 14px;
+  background:linear-gradient(90deg,rgba(255,138,31,.12),rgba(43,217,107,.12));border:1px solid rgba(255,255,255,.06)}
+.money .num{font-size:17px;margin-top:2px}
+.money .arr{color:var(--mut);font-size:18px}
+.money>div:last-child{text-align:right}
+.ev-p{color:var(--pitch)}.ev-z{color:var(--gold)}.ev-n{color:#ff6b78}
+/* подборка: компактная строка */
+.mrow{cursor:pointer;border-radius:20px;padding:13px 14px;margin-bottom:10px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(90deg,rgba(var(--acc),.12),transparent 45%),#171413}
+.mrow:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:rgb(var(--acc))}
+.mrow.safe{--acc:43,217,107}.mrow.mid{--acc:255,200,61}.mrow.bold{--acc:255,77,94}
+.mr1{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.pair{position:relative;width:52px;height:40px}
+.pair svg{position:absolute;width:30px;height:33px;top:0}.pair svg+svg{left:20px;top:7px}
+.mr1 .nm{min-width:0;font-weight:700;font-size:14.5px;line-height:1.25}
+.mr1 .nm span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mr1 .nm span+span{color:var(--mut2);font-weight:600}
+.opill{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;height:48px;border-radius:13px;
+  background:rgba(var(--acc),.14);border:1px solid rgba(var(--acc),.45)}
+.opill small{color:rgb(var(--acc));font-size:11px;font-weight:800}
+.opill b{font-family:var(--disp);font-size:15px;font-weight:800;color:#fff}
+.mr2{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+.mr3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.mr3>div{border-radius:12px;background:rgba(255,255,255,.045);padding:8px}
+.mr3 .num{font-size:13.5px;margin-top:3px}
+.mr3 .lbl{font-size:11.5px}
+.total{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.total .num{font-size:17px}
+/* экспресс: купон */
+.cp{position:relative;border-radius:24px;margin-bottom:14px;overflow:hidden;border:1px solid rgba(var(--acc),.28);
+  background:radial-gradient(90% 60% at 100% 0,rgba(var(--acc),.18),transparent 60%),linear-gradient(180deg,#1b1816,#121010)}
+.cp.safe{--acc:43,217,107}.cp.mid{--acc:255,200,61}.cp.bold{--acc:255,77,94}
+.cph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px 12px}
+.cph h2{display:flex;align-items:center;gap:8px}
+.cph h2 i{width:10px;height:10px;border-radius:50%;background:rgb(var(--acc));box-shadow:0 0 12px rgb(var(--acc))}
+.cph .lbl{margin-top:3px}
+.bigk{text-align:right}
+.bigk small{display:block;color:var(--mut);font-size:11.5px;font-weight:700}
+.bigk b{font-family:var(--disp);font-size:24px;font-weight:900;color:rgb(var(--acc));letter-spacing:-.5px}
+.chain{position:relative;margin:0 12px;padding:2px 0}
+.chain:before{content:"";position:absolute;left:21px;top:30px;bottom:30px;width:2px;background:linear-gradient(rgba(var(--acc),.9),rgba(var(--acc),.25))}
+.lg2{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 4px 10px 0;border-radius:16px}
+.lg2+.lg2{margin-top:4px}
+.lg2 .nd{width:44px;display:grid;place-items:center}
+.lg2 .nd span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0c0a09;border:2px solid rgb(var(--acc));
+  font-family:var(--disp);font-size:11px;font-weight:800;color:rgb(var(--acc))}
+.lg2 .tt{min-width:0}
+.lg2 .tt b{display:block;font-size:14px;font-weight:700;line-height:1.3}
+.lg2 .tt small{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px;color:var(--mut);font-size:11.5px;font-weight:600}
+.lg2 .tt small .mine{background:#000;color:#ffbe7a;border-radius:5px;padding:0 5px}
+.lg2 .op{min-width:58px;height:44px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.lg2 .op small{font-size:11px;font-weight:800;color:rgb(var(--acc))}
+.lg2 .op b{font-family:var(--disp);font-size:14px;font-weight:800}
+.tear{position:relative;height:22px;margin:8px 0 0}
+.tear:before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:2px dashed rgba(255,255,255,.12)}
+.tear i,.tear em{position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:#050404}
+.tear i{left:-11px}.tear em{right:-11px}
+.formula{text-align:center;color:var(--mut2);font-family:var(--disp);font-size:12.5px;font-weight:700;padding:2px 12px 0}
+.formula b{color:rgb(var(--acc))}
+.cpf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 12px 14px}
+.cpf>div{border-radius:12px;background:rgba(255,255,255,.045);padding:8px}
+.cpf .num{font-size:13.5px;margin-top:3px}.cpf .lbl{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -635,25 +743,52 @@ const addStat = k => openBot('add_' + k);
 const nouser = '<div class="panel empty">Откройте приложение кнопкой в боте — тогда здесь появятся ваши данные.</div>';
 
 // ---------- Матчи ----------
-const crest = name => name.replace(/[^A-Za-zА-Яа-яЁё0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
-function board(it) {
-  const [h, a, lg] = split(it.n), [mk, mn] = mode(it.o);
-  return `<div class="board">
-    <div class="bhead"><span class="when">${I.clock}${it.t || '—'}${lg ? ' · ' + lg : ''}</span><span class="mode m-${mk}">${mn}</span></div>
-    <div class="vs">
-      <div class="side ${it.l === 'П1' ? 'pick' : ''}"><div class="crest">${crest(h)}</div><b>${h}</b></div>
-      <div class="pickbox"><small>ставка</small><div class="k">${it.l}</div><small>кэф ${odds(it.o)}</small></div>
-      <div class="side ${it.l === 'П2' ? 'pick' : ''}"><div class="crest">${crest(a || '—')}</div><b>${a || '—'}</b></div>
+const hue = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
+const ini = n => n.replace(/[^A-Za-zА-Яа-яЁё0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 1 || /\d/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+let crestN = 0;
+function crest(name, cls = 'crest2') {  // щит в цветах, вычисленных из названия команды
+  const h = hue(name), id = 'cr' + (crestN++), c1 = `hsl(${h},70%,52%)`, c2 = `hsl(${(h + 28) % 360},75%,26%)`, st = h % 3;
+  const band = st === 0 ? `<path d="M0 0h29v66H0z" fill="${c2}" opacity=".9"/>` : st === 1 ? `<path d="M0 26h60v14H0z" fill="${c2}" opacity=".9"/>` : `<path d="M-8 52L60 6v14L-8 66z" fill="${c2}" opacity=".9"/>`;
+  return `<svg class="${cls}" viewBox="0 0 58 64"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="hsl(${h},70%,34%)"/></linearGradient>
+    <clipPath id="${id}c"><path d="M29 2L54 9v21c0 16-11 27-25 32C15 57 4 46 4 30V9z"/></clipPath>
+    <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <g clip-path="url(#${id}c)"><rect width="58" height="64" fill="url(#${id}g)"/>${band}<rect width="58" height="64" fill="url(#${id}s)"/></g>
+    <path d="M29 2L54 9v21c0 16-11 27-25 32C15 57 4 46 4 30V9z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+    <path d="M29 6.5L50 12.4V30c0 13.6-9.2 23-21 27.6C17.2 53 8 43.6 8 30V12.4z" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/>
+    <text x="29" y="38" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="${ini(name).length > 1 ? 16 : 19}" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width=".6">${ini(name)}</text></svg>`;
+}
+const evc = e => e >= .03 ? 'ev-p' : (e >= 0 ? 'ev-z' : 'ev-n');
+const evtxt = e => e >= .03 ? 'Кэф выше справедливого' : (e >= 0 ? 'Почти по рынку' : 'Кэф ниже нашей оценки');
+const LABS = n => n === 2 ? ['П1', 'П2'] : ['П1', 'Х', 'П2'];
+function ring(p) {
+  const r = 22, c = 2 * Math.PI * r, col = pcol(p);
+  return `<div class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
+    <circle cx="26" cy="26" r="${r}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 26 26)"/>
+    <text x="26" y="30.5" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="12.5" fill="#fff">${Math.round(p * 100)}%</text></svg><small>шанс</small></div>`;
+}
+function meter(e) {
+  const w = Math.min(50, Math.abs(e) / .2 * 50), col = e >= .03 ? 'var(--pitch)' : (e >= 0 ? 'var(--gold)' : '#ff6b78');
+  return `<div class="meter"><i style="${e >= 0 ? 'left:50%' : 'right:50%'};width:${Math.max(w, 2)}%;background:${col};box-shadow:0 0 10px ${col}"></i></div>`;
+}
+function board(it, isDay) {
+  const [h, a, lg] = split(it.n), [mk, mn] = mode(it.o), [dd, tt] = (it.t || '— —').split(' ');
+  const oo = it.oo && it.oo.length ? it.oo : null, labs = LABS(oo ? oo.length : 3);
+  const outs = oo ? `<div class="outs" style="--n:${oo.length}">${oo.map((o, j) => `<div class="out ${labs[j] === it.l ? 'on' : ''}"><small>${labs[j]}</small><b>${odds(o)}</b><em>${it.pp ? Math.round(it.pp[j] * 100) + '%' : ''}</em></div>`).join('')}</div>`
+    : `<div class="outs" style="--n:1"><div class="out on"><small>${it.l}</small><b>${odds(it.o)}</b><em>${Math.round(it.p * 100)}%</em></div></div>`;
+  return `<div class="mc ${mk}">
+    <div class="mtop">${isDay ? `<span class="chip star">${I.star}Матч дня</span>` : ''}${it.f ? '<span class="chip mine">Ваш выбор</span>' : ''}${lg ? `<span class="chip">${lg}</span>` : ''}<span class="chip acc r">${mn}</span></div>
+    <div class="teams">
+      <div class="tm ${it.l === 'П1' ? 'on' : ''}">${crest(h)}<b>${h}</b></div>
+      <div class="vsx"><i>VS</i><small>${tt || ''}</small><small style="margin-top:2px;font-size:11px;color:var(--mut)">${dd || ''}</small></div>
+      <div class="tm ${it.l === 'П2' ? 'on' : ''}">${crest(a || '—')}<b>${a || '—'}</b></div>
     </div>
-    <div class="row2" style="margin-top:0">
-      <div class="well"><div class="lbl">Шанс исхода</div><div class="num" style="font-size:22px;color:${pcol(it.p)}">${Math.round(it.p * 100)}%</div></div>
-      <div class="well"><div class="lbl">Выгода</div><div class="num g" style="font-size:22px">${pct(it.e)}</div><div class="edgebar"><i style="width:${Math.min(100, it.e / .25 * 100)}%"></i></div></div>
-    </div>
-    <div class="stats3" style="margin-top:8px">
-      <div class="well"><div class="lbl">Ставка</div><div class="num o">${rub(it.s)}</div></div>
-      <div class="well"><div class="lbl">Прибыль</div><div class="num g">${rub(it.s * (it.o - 1), 1)}</div></div>
-      <div class="well" style="background:rgba(43,217,107,.14)"><div class="lbl">Вернётся</div><div class="num">${rub(it.s * it.o)}</div></div>
-    </div></div>
+    ${outs}
+    <div class="gauges">${ring(it.p)}
+      <div class="val"><div class="top"><span class="lbl">Выгода</span><span class="num ${evc(it.e)}">${pct(it.e)}</span></div>${meter(it.e)}
+        <div class="cap"><span>−20%</span><span>0</span><span>+20%</span></div><div class="vtxt" style="margin-top:6px">${evtxt(it.e)}</div></div></div>
+    <div class="money"><div><div class="lbl">Ставка</div><div class="num o">${rub(it.s)}</div></div><div class="arr">→</div>
+      <div><div class="lbl">Вернётся</div><div class="num">${rub(it.s * it.o)}</div><div class="lbl ev-p" style="margin-top:2px">${rub(it.s * (it.o - 1), 1)} прибыли</div></div></div>
+  </div>
   ${it.k ? `<button class="btn go" onclick="addStat('${it.k}')">${I.check}Добавить в статистику</button>` : ''}`;
 }
 const NEED = {day: ['day', 'sel_day', 'all'], sel: ['sel', 'sel_day', 'all'], express: ['express', 'all']};
@@ -666,47 +801,62 @@ function locked(f, title) {
 }
 const none = txt => `<div class="panel empty">${txt}<br>Данные обновляются каждый час.</div>`;
 let sub = new URLSearchParams(location.hash.slice(1)).get('sub') || 'day';
+const KIND = {'Осторожный': 'safe', 'Умеренный': 'mid', 'Рискованный': 'bold'};
+function coupon(e) {
+  const k = KIND[e.t] || mode(e.o)[0];
+  return `<div class="cp ${k}">
+    <div class="cph"><div><h2><i></i>${e.t}</h2><div class="lbl">Экспресс из ${e.lg.length} матчей</div></div>
+      <div class="bigk"><small>общий кэф</small><b>${odds(e.o)}</b></div></div>
+    <div class="chain">${e.lg.map((l, j) => { const [h, a, lg] = split(l[0]);
+      return `<div class="lg2"><div class="nd"><span>${j + 1}</span></div>
+        <div class="tt"><b>${h}${a ? ' — ' + a : ''}</b><small><span>${l[3] || '—'}</span>${lg ? `<span>${lg}</span>` : ''}${l[4] ? `<span>шанс ${Math.round(l[4] * 100)}%</span>` : ''}${l[5] ? '<span class="mine">ваш выбор</span>' : ''}</small></div>
+        <div class="op"><small>${l[1]}</small><b>${odds(l[2])}</b></div></div>`; }).join('')}</div>
+    <div class="tear"><i></i><em></em></div>
+    <div class="formula">${e.lg.map(l => odds(l[2])).join(' × ')} = <b>${odds(e.o)}</b></div>
+    <div class="cpf">
+      <div><div class="lbl">Шанс</div><div class="num" style="color:${pcol(e.p)}">${(e.p * 100).toFixed(1).replace('.', ',')}%</div></div>
+      <div><div class="lbl">Выгода</div><div class="num ${evc(e.e)}">${pct(e.e)}</div></div>
+      <div><div class="lbl">Ставка</div><div class="num o">${rub(e.s)}</div></div>
+      <div><div class="lbl">Выигрыш</div><div class="num ev-p">${rub(e.s * (e.o - 1), 1)}</div></div></div></div>`;
+}
 function viewMatches() {
+  crestN = 0;
   const seg = `<h1>Матчи</h1><div class="lead">Данные на ${D.upd || '—'}</div><div class="seg">` +
     [['day', 'Матч дня', I.star], ['sel', 'Подборка', I.list], ['express', 'Экспрессы', I.link]].map(([k, t, i]) =>
       `<button class="${sub === k ? 'on' : ''}" onclick="sub='${k}';viewMatches()">${D.a[k] ? i : I.lock}${t}</button>`).join('') + '</div>';
   let h = '';
   if (sub === 'day') {
     if (!D.a.day) h = locked('day', 'Матч дня');
-    else { const b = D.m.find(x => x.b) || D.m[0]; h = b ? board(b) : none('Сегодня выгодного матча пока нет.'); }
+    else { const b = D.m.find(x => x.b) || D.m[0]; h = b ? board(b, false) : none('Сегодня матча дня пока нет.'); }
   } else if (sub === 'sel') {
     if (!D.a.sel) h = locked('sel', 'Подборка матчей');
-    else if (!D.m.length) h = none('Выгодных матчей сейчас нет.');
+    else if (!D.m.length) h = none('Матчей в подборке сейчас нет.');
     else {
       const tot = D.m.reduce((a, b) => a + b.s, 0);
-      h = `<div class="lead" style="margin-top:-6px">Бюджет ${rub(D.b || 0)}, в ставках ${rub(tot)}</div>` + D.m.map((it, i) => {
+      h = `<div class="total"><div><div class="lbl">Бюджет</div><div class="num">${rub(D.b || 0)}</div></div><div style="text-align:right"><div class="lbl">В ставках · ${D.m.length} ${D.m.length === 1 ? 'матч' : (D.m.length < 5 ? 'матча' : 'матчей')}</div><div class="num o">${rub(tot)}</div></div></div>` + D.m.map((it, i) => {
         const [hh, a, lg] = split(it.n), [mk, mn] = mode(it.o);
-        return `<div class="panel item" onclick="openItem(${i})"><div class="line"><div class="mname"><span class="idx">${i + 1}</span>${hh}${a ? ' — ' + a : ''}</div>
-        <span class="oddtag">${it.l} ${odds(it.o)}</span></div>
-        <div class="meta"><span>${I.clock}${it.t || '—'}</span><span class="m-${mk}">${mn}</span>${lg ? '<span>' + lg + '</span>' : ''}</div>
-        <div class="grid4"><div class="well"><div class="lbl">Ставка</div><div class="num o">${rub(it.s)}</div></div>
-        <div class="well"><div class="lbl">Шанс</div><div class="num" style="color:${pcol(it.p)}">${Math.round(it.p * 100)}%</div></div>
-        <div class="well"><div class="lbl">Выгода</div><div class="num g">${pct(it.e)}</div></div>
-        <div class="well"><div class="lbl">Прибыль</div><div class="num g">${rub(it.s * (it.o - 1), 1)}</div></div></div></div>`;
-      }).join('') + '<div class="foot">Нажмите на матч, чтобы открыть табло</div>';
+        return `<div class="mrow ${mk}" onclick="openItem(${i})">
+          <div class="mr1"><div class="pair">${crest(hh, '')}${crest(a || '—', '')}</div>
+            <div class="nm"><span>${hh}</span><span>${a || ''}</span></div>
+            <div class="opill"><small>${it.l}</small><b>${odds(it.o)}</b></div></div>
+          <div class="mr2"><span class="chip">${I.clock}${it.t || '—'}</span>${lg ? `<span class="chip">${lg}</span>` : ''}<span class="chip acc">${mn}</span>${it.b ? `<span class="chip star">${I.star}Матч дня</span>` : ''}${it.f ? '<span class="chip mine">Ваш выбор</span>' : ''}</div>
+          <div class="mr3"><div><div class="lbl">Ставка</div><div class="num o">${rub(it.s)}</div></div>
+            <div><div class="lbl">Шанс</div><div class="num" style="color:${pcol(it.p)}">${Math.round(it.p * 100)}%</div></div>
+            <div><div class="lbl">Выгода</div><div class="num ${evc(it.e)}">${pct(it.e)}</div></div>
+            <div><div class="lbl">Прибыль</div><div class="num ev-p">${rub(it.s * (it.o - 1), 1)}</div></div></div></div>`;
+      }).join('') + '<div class="foot">Нажмите на матч, чтобы открыть подробности</div>';
     }
   } else {
     if (!D.a.express) h = locked('express', 'Экспрессы');
-    else if (!D.x.length) h = none('Сейчас не из чего собрать выгодный экспресс.');
-    else h = D.x.map(e => `<div class="panel"><div class="line"><div><div class="lbl">Экспресс из ${e.lg.length} матчей</div><h2 style="margin-top:3px">${e.t}</h2></div>
-        <span class="oddtag">кэф ${odds(e.o)}</span></div>
-        <div class="legs">${e.lg.map(l => `<div class="leg"><div>${l[0]}<small>${l[3] || '—'}</small></div><b>${l[1]} ${odds(l[2])}</b></div>`).join('')}</div>
-        <div class="grid4">
-        <div class="well"><div class="lbl">Шанс</div><div class="num" style="color:${pcol(e.p)}">${(e.p * 100).toFixed(1).replace('.', ',')}%</div></div>
-        <div class="well"><div class="lbl">Выгода</div><div class="num g">${pct(e.e)}</div></div>
-        <div class="well"><div class="lbl">Ставка</div><div class="num o">${rub(e.s)}</div></div>
-        <div class="well"><div class="lbl">Прибыль</div><div class="num g">${rub(e.s * (e.o - 1), 1)}</div></div></div></div>`).join('') +
-      '<div class="foot">Экспресс выигрывает, только если сыграли все матчи. Шансы — наша оценка, не гарантия.</div>';
+    else if (!D.x.length) h = none('Сейчас не из чего собрать экспресс.');
+    else h = D.x.map(coupon).join('') + '<div class="foot">Экспресс выигрывает, только если сыграли все матчи. Шансы — наша оценка, не гарантия.</div>';
   }
   $('#view').innerHTML = seg + h;
+  typeof fitAll === 'function' && fitAll();
 }
 function openItem(i) {
-  $('#view').innerHTML = `<h1>Матч ${i + 1}</h1><div class="lead">Из подборки на ${D.upd || '—'}</div>` + board(D.m[i]) +
+  crestN = 0;
+  $('#view').innerHTML = `<h1>Матч ${i + 1}</h1><div class="lead">Из подборки на ${D.upd || '—'}</div>` + board(D.m[i], !!D.m[i].b) +
     `<button class="btn ghost" onclick="viewMatches()">${I.back}К подборке</button>`;
   scrollTo(0, 0);
 }
