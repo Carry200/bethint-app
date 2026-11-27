@@ -136,14 +136,20 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .pass .facts small{display:block;font-size:12px;opacity:.85}
 .pass .facts b{display:block;font-family:var(--disp);font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden}
 .rankrow{display:flex;align-items:center;gap:14px}
-.rankrow .gem{width:58px;height:58px;flex:none}
+.rankrow .gem{width:92px;height:84px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.rankcard{background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--rc) 22%,transparent),transparent 60%),var(--stand);
+  border-color:color-mix(in srgb,var(--rc) 30%,transparent)}
+.rankcard:after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;border:18px solid color-mix(in srgb,var(--rc) 10%,transparent);pointer-events:none}
 .rankrow .nm{font-family:var(--disp);font-size:22px;font-weight:800}
-.ladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:16px -6px 4px}
+.ladder{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:18px -6px 4px}
+.ladder:before{content:"";position:absolute;left:7%;right:7%;top:15px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--rc) var(--lp),rgba(255,255,255,.08) var(--lp))}
+.rung{position:relative}
 .rung{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;font-weight:600;color:var(--mut);letter-spacing:-.2px;white-space:nowrap;min-width:0}
 .rung svg{width:28px;height:28px}
 .rung.off svg{opacity:.22;filter:grayscale(1)}
 .rung.cur{color:var(--flood)}
-.prog{height:10px;border-radius:9px;background:var(--stand2);overflow:hidden;margin-top:12px}
+.prog{position:relative;height:12px;border-radius:9px;background:var(--stand2);overflow:hidden;margin-top:14px;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.prog:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 2px),rgba(0,0,0,.45) calc(100%/7 - 2px) calc(100%/7))}
 .prog i{display:block;height:100%;border-radius:9px}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-top:10px}
 .kv span{color:var(--mut);white-space:nowrap}.kv b{font-weight:700;text-align:right;white-space:nowrap}
@@ -154,6 +160,16 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
   -webkit-mask:radial-gradient(circle 11px at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
           mask:radial-gradient(circle 11px at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
 .ticket .main{position:relative;padding:16px 14px 14px 16px;overflow:hidden}
+.ticket .main:before{content:"";position:absolute;inset:6px 4px 6px 8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' fill='none' stroke='white' stroke-width='1.6'%3E%3Crect x='3' y='3' width='194' height='114' rx='3'/%3E%3Cpath d='M100 3v114'/%3E%3Ccircle cx='100' cy='60' r='19'/%3E%3Ccircle cx='100' cy='60' r='2' fill='white'/%3E%3Crect x='3' y='32' width='28' height='56'/%3E%3Crect x='3' y='46' width='10' height='28'/%3E%3Crect x='169' y='32' width='28' height='56'/%3E%3Crect x='187' y='46' width='10' height='28'/%3E%3Cpath d='M31 48a14 14 0 0 1 0 24M169 48a14 14 0 0 0 0 24'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.13;pointer-events:none}
+.ticket .main:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px) 0 0/9px 9px;
+  -webkit-mask:linear-gradient(115deg,transparent 35%,#000 100%);mask:linear-gradient(115deg,transparent 35%,#000 100%)}
+.ticket:before{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 38%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -14px 24px rgba(0,0,0,.12)}
+.ticket .main>*,.ticket .stub>*{position:relative;z-index:2}
+.ticket .code{width:76px;height:16px;margin-top:10px;border-radius:2px;opacity:.55;
+  background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 3px,#fff 3px 4px,transparent 4px 7px,#fff 7px 10px,transparent 10px 11px,#fff 11px 12px,transparent 12px 15px)}
+.ticket .serial{font-size:9.5px;letter-spacing:1.5px;opacity:.6;margin-top:3px;font-weight:700}
 .ticket .art{position:absolute;right:-6px;bottom:-14px;width:110px;height:110px;opacity:.18}
 .ticket .head{display:flex;align-items:center;gap:12px;position:relative}
 .ticket .pic{width:50px;height:50px;flex:none;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
@@ -169,7 +185,7 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .ticket .state i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
 .ticket .state.on i{background:#7dffb0;box-shadow:0 0 8px #7dffb0}
 .ticket .stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:38px 10px 14px;
-  background:rgba(0,0,0,.18);border-left:2px dashed rgba(255,255,255,.4)}
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px),rgba(0,0,0,.2);border-left:2px dashed rgba(255,255,255,.4)}
 .ticket .price{width:100%;text-align:center;white-space:nowrap;overflow:hidden;font-family:var(--disp);font-size:20px;font-weight:900;letter-spacing:-.6px;line-height:1}
 .ticket .per{font-size:11.5px;opacity:.85;margin-bottom:10px}
 .ticket .buy{width:100%;height:34px;padding:0 4px;border:none;border-radius:11px;background:#fff;color:#141414;font-weight:800;font-size:12.5px;cursor:pointer}
@@ -252,7 +268,7 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 <canvas id="confetti"></canvas>
 <script>
 const tg = window.Telegram && Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#0c0a09'); tg.setBackgroundColor('#0c0a09'); } catch (e) {} }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#1c0c0a'); tg.setBackgroundColor('#0c0a09'); } catch (e) {} }
 function decode() {
   try {
     const h = new URLSearchParams(location.hash.slice(1)).get('d');
@@ -343,7 +359,7 @@ const MARK = [
   'M11.5 8l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5zM20.5 8l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z',
   'M8.5 19.5l-1.5-9 5 4 4-6.5 4 6.5 5-4-1.5 9z'];
 let bid = 0;
-function rankSVG(i) {  // объёмный щит: металлический обод, поле из материала ранга, выпуклый знак
+function rankSVG(i, big) {  // объёмный щит: металлический обод, поле из материала ранга, выпуклый знак
   const [a, b, c] = MAT[i], u = 'rk' + (bid++);
   const outer = 'M32 2.5l26 8.6v19c0 15.8-10.8 27-26 31.9C16.8 57.1 6 45.9 6 30.1v-19z';
   const inner = 'M32 9l19.5 6.4v14.5c0 12-8 20.6-19.5 24.7C20.5 50.5 12.5 41.9 12.5 29.9V15.4z';
@@ -353,7 +369,7 @@ function rankSVG(i) {  // объёмный щит: металлический о
   const facets = i >= 5 ? `<g clip-path="url(#${u}c)" stroke="#fff" stroke-opacity=".22" stroke-width="1" fill="none">
       <path d="M32 9v46M12.5 15.4L32 32l19.5-16.6M12.5 40L32 32l19.5 8"/></g>` : '';
   const mark = MARK[i], filled = i >= 3;
-  return `<svg viewBox="0 0 64 64"><defs>
+  const svg = `<svg viewBox="0 0 64 64"><defs>
     <linearGradient id="${u}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".3" stop-color="${a}"/><stop offset=".65" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>
     <radialGradient id="${u}f" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>
     <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -367,7 +383,30 @@ function rankSVG(i) {  // объёмный щит: металлический о
       <path d="${mark}" fill="${filled ? a : 'none'}" stroke="${filled ? c : a}" stroke-width="${filled ? .7 : 2.2}" stroke-linecap="round" stroke-linejoin="round"/></g>
     <path d="${inner}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.4"/>
     <path d="M32 9l19.5 6.4v6C40 18 24 18 12.5 24v-8.6z" fill="url(#${u}s)" opacity=".7"/>
-    <path d="M32 4.6l23.8 7.9" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+    <path d="M32 4.6l23.8 7.9" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+    ${[[16, 14], [48, 14], [32, 57]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${a}" stroke="${c}" stroke-width=".6"/>`).join('')}</svg>`;
+  if (!big) return svg;
+  // лавровый венок вокруг щита: стебель по дуге и пары листьев
+  let leaves = '';
+  const P = th => [46 + 38 * Math.cos(th * Math.PI / 180), 44 - 38 * Math.sin(th * Math.PI / 180)];
+  for (const side of [1, -1]) {
+    const X = x => side > 0 ? x : 92 - x;
+    let stem = '';
+    for (let k = 0; k <= 10; k++) {
+      const th = 262 - k * 11, [x, y] = P(th), [x2, y2] = P(th - 1);
+      stem += (k ? 'L' : 'M') + X(x).toFixed(1) + ' ' + y.toFixed(1);
+      if (k === 0) continue;
+      const ang = Math.atan2(y2 - y, X(x2) - X(x)) * 180 / Math.PI;
+      for (const t of [-1, 1]) {
+        const sz = 1 - k * .035;
+        leaves += `<ellipse cx="${X(x).toFixed(1)}" cy="${y.toFixed(1)}" rx="${(6 * sz).toFixed(1)}" ry="${(2.4 * sz).toFixed(1)}"
+          transform="rotate(${(ang + t * 38 * side * -1).toFixed(0)} ${X(x).toFixed(1)} ${y.toFixed(1)}) translate(${(5 * sz).toFixed(1)} 0)" fill="url(#${u}r)" stroke="${c}" stroke-width=".5"/>`;
+      }
+    }
+    leaves = `<path d="${stem}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>` + leaves;
+  }
+  return `<svg viewBox="0 0 92 84"><defs><linearGradient id="${u}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".4" stop-color="${a}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
+    ${leaves}<g transform="translate(14 6)">${svg.replace('<svg viewBox="0 0 64 64">', '<svg viewBox="0 0 64 64" width="64" height="64" overflow="visible">')}</g></svg>`;
 }
 
 // ---------- правила, как в боте (subs.py) ----------
@@ -493,7 +532,8 @@ function ticket(p, u) {
       <div class="state ${until ? 'on' : ''}" style="color:#fff"><i></i>${until ? 'Действует до ' + until : 'Не подключена'}</div>
     </div>
     <div class="stub">${until ? '<span class="on">активна</span>' : ''}<div class="price fit">${sp(P.p)}${NB}₽</div><div class="per">за 7 дней</div>
-      ${u.tb ? `<button class="buy" onclick="openBot('buy_${p}')">${until ? 'Продлить' : 'Подключить'}</button>` : ''}</div></div>`;
+      ${u.tb ? `<button class="buy" onclick="openBot('buy_${p}')">${until ? 'Продлить' : 'Подключить'}</button>` : ''}
+      <div class="code"></div><div class="serial">BH·${String(P.p).padStart(4, '0')}·7D</div></div></div>`;
 }
 function viewMe(anchor) {
   const u = D.u;
@@ -511,9 +551,9 @@ function viewMe(anchor) {
     <div class="facts"><div><small>Ранг</small><b class="fit">${cur[0]}</b></div><div><small>Оплачено</small><b class="fit">${u.pd}${NB}дн.</b></div><div><small>Друзей</small><b class="fit">${u.rf || 0}</b></div></div></div>
 
   <div class="sect"><h2>Ранг</h2><span>по оплаченным дням</span></div>
-  <div class="panel"><div class="rankrow"><div class="gem">${rankSVG(u.ri)}</div>
+  <div class="panel rankcard" style="--rc:${cur[2]}"><div class="rankrow"><div class="gem">${rankSVG(u.ri, true)}</div>
       <div><div class="lbl">Ваш ранг</div><div class="nm" style="color:${cur[2]}">${cur[0]}</div></div></div>
-    <div class="ladder">${RANKS.map((r, i) => `<div class="rung ${i > u.ri ? 'off' : ''} ${i === u.ri ? 'cur' : ''}">${rankSVG(i)}${r[0]}</div>`).join('')}</div>
+    <div class="ladder" style="--lp:${Math.round(u.ri / 6 * 100)}%">${RANKS.map((r, i) => `<div class="rung ${i > u.ri ? 'off' : ''} ${i === u.ri ? 'cur' : ''}">${rankSVG(i)}${r[0]}</div>`).join('')}</div>
     <div class="prog"><i style="width:${Math.max(3, Math.round(frac * 100))}%;background:linear-gradient(90deg,${cur[2]},${nxt ? nxt[2] : cur[2]})"></i></div>
     <div class="kv"><span>${nxt ? `До ранга «${nxt[0]}»` : 'Высший ранг'}</span><b>${nxt ? `${nxt[1] - u.pd}${NB}${days(nxt[1] - u.pd)}` : '—'}</b></div>
     <div class="kv"><span>Монет за неделю</span><b>${u.ri ? RANK_COINS[u.ri] : 'с ранга «Медь»'}</b></div>
@@ -544,76 +584,102 @@ function shareRef(t) {
 // ---------- Колесо фортуны ----------
 const C = 180, RO = 172, RIN = 146, NBULB = 24;
 const rad = d => (d - 90) * Math.PI / 180, pt = (r, d) => [+(C + r * Math.cos(rad(d))).toFixed(2), +(C + r * Math.sin(rad(d))).toFixed(2)];
-function wheelSVG(w) {
-  const s = W[w].s, n = s.length, a = 360 / n;
+function wheelSVG(w) {  // колесо с серебряным ободом
+  const s = W[w].s, n = s.length, a = 360 / n, gold = w === 3;
   let defs = `
-    <linearGradient id="rimA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".25" stop-color="#ffc63d"/><stop offset=".5" stop-color="#a8650c"/><stop offset=".75" stop-color="#ffd257"/><stop offset="1" stop-color="#7a4306"/></linearGradient>
-    <linearGradient id="rimB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3a05"/><stop offset=".5" stop-color="#ffdf7a"/><stop offset="1" stop-color="#5a3004"/></linearGradient>
-    <radialGradient id="hub" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#f4b73a"/><stop offset="1" stop-color="#6e3a02"/></radialGradient>
-    <radialGradient id="vign" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
-    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="neck" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2206"/><stop offset=".5" stop-color="#d79a2a"/><stop offset="1" stop-color="#3a2206"/></linearGradient>
-    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2826"/><stop offset="1" stop-color="#151312"/></linearGradient>
+    <linearGradient id="agA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#d6dbe4"/><stop offset=".48" stop-color="#737b8c"/><stop offset=".72" stop-color="#f1f3f7"/><stop offset="1" stop-color="#4e5566"/></linearGradient>
+    <linearGradient id="agB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4554"/><stop offset=".5" stop-color="#f4f6f9"/><stop offset="1" stop-color="#383d4a"/></linearGradient>
+    <linearGradient id="agC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset="1" stop-color="#6b7283"/></linearGradient>
+    <radialGradient id="stud" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c5cbd5"/><stop offset="1" stop-color="#454b5a"/></radialGradient>
+    <radialGradient id="vign" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f3440"/><stop offset=".3" stop-color="#9aa2b2"/><stop offset=".5" stop-color="#f4f6f9"/><stop offset=".7" stop-color="#9aa2b2"/><stop offset="1" stop-color="#2f3440"/></linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2827"/><stop offset="1" stop-color="#121110"/></linearGradient>
     <linearGradient id="ptrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".5" stop-color="#ff2d4b"/><stop offset="1" stop-color="#8a0018"/></linearGradient>
+    <pattern id="pin" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="2" height="7" fill="#fff" opacity=".045"/></pattern>
     <clipPath id="disc"><circle cx="${C}" cy="${C}" r="${RIN}"/></clipPath>
-    <clipPath id="hubclip"><circle cx="${C}" cy="${C}" r="25"/></clipPath>
+    <clipPath id="hubclip"><circle cx="${C}" cy="${C}" r="23"/></clipPath>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>`;
+  const WGOLD = ['#fff1a6', '#f2b828', '#a06c00'];
   let sec = '', txt = '', pi = 0;
   s.forEach((x, i) => {
     const d0 = i * a, d1 = d0 + a, [x0, y0] = pt(RIN, d0), [x1, y1] = pt(RIN, d1), k = x[1], id = `s${w}_${i}`;
-    const empty = !k, col = empty ? WEMPTY : (pi++ % 2 ? WBLUE : WRED);
-    defs += `<radialGradient id="${id}" cx="${C}" cy="${C}" r="${RIN}" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="${col[2]}"/><stop offset=".55" stop-color="${col[1]}"/><stop offset="1" stop-color="${col[0]}"/></radialGradient>`;
+    const empty = !k, col = empty ? WEMPTY : (gold ? WGOLD : (pi++ % 2 ? WBLUE : WRED));
+    defs += `<radialGradient id="${id}" cx="${C}" cy="${C}" r="${RIN}" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="${col[2]}"/><stop offset=".6" stop-color="${col[1]}"/><stop offset="1" stop-color="${col[0]}"/></radialGradient>`;
     sec += `<path d="M${C} ${C}L${x0} ${y0}A${RIN} ${RIN} 0 0 1 ${x1} ${y1}Z" fill="url(#${id})"/>`;
-    const [e0x, e0y] = pt(RIN - 3, d0 + 1), [e1x, e1y] = pt(RIN - 3, d1 - 1);
-    sec += `<path d="M${e0x} ${e0y}A${RIN - 3} ${RIN - 3} 0 0 1 ${e1x} ${e1y}" stroke="#fff" stroke-opacity="${empty ? .06 : .3}" stroke-width="2.5" fill="none"/>`;
+    // светлая кромка у обода и тонкая внутренняя рамка сектора
+    const [e0x, e0y] = pt(RIN - 4, d0 + 1.2), [e1x, e1y] = pt(RIN - 4, d1 - 1.2);
+    sec += `<path d="M${e0x} ${e0y}A${RIN - 4} ${RIN - 4} 0 0 1 ${e1x} ${e1y}" stroke="#fff" stroke-opacity="${empty ? .07 : .4}" stroke-width="2" fill="none"/>`;
+    const [f0x, f0y] = pt(RIN - 14, d0 + 4), [f1x, f1y] = pt(RIN - 14, d1 - 4), [g0x, g0y] = pt(64, d0 + 9), [g1x, g1y] = pt(64, d1 - 9);
+    sec += `<path d="M${g0x} ${g0y}L${f0x} ${f0y}A${RIN - 14} ${RIN - 14} 0 0 1 ${f1x} ${f1y}L${g1x} ${g1y}" stroke="${gold && !empty ? '#5a3a00' : '#fff'}" stroke-opacity="${empty ? .05 : .16}" stroke-width="1" fill="none"/>`;
     const m = d0 + a / 2;
     if (!empty) {
       const big = x[0].match(/\+(\d+)/)[1], t = ABBR[k], pw = 12 + t.length * 8.6;
+      const numFill = gold ? '#3a2400' : '#fff', pill = gold ? '#2a1600' : '#f3f5f8', pillTxt = gold ? '#ffd257' : '#141a2e';
       txt += `<g transform="rotate(${m} ${C} ${C})" text-anchor="middle">
-        <text x="${C}" y="${C - RIN + 42}" fill="#fff" font-family="Unbounded,Onest,sans-serif" font-size="28" font-weight="900" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="4">+${big}</text>
-        <rect x="${C - pw / 2}" y="${C - RIN + 51}" width="${pw}" height="18" rx="9" fill="#ffd257"/>
-        <text x="${C}" y="${C - RIN + 64}" fill="#2a1600" font-family="Unbounded,Onest,sans-serif" font-size="10" font-weight="900">${t}</text></g>`;
+        <text x="${C}" y="${C - RIN + 44}" fill="${numFill}" font-family="Unbounded,Onest,sans-serif" font-size="28" font-weight="900" style="paint-order:stroke" stroke="${gold ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.28)'}" stroke-width="4">+${big}</text>
+        <rect x="${C - pw / 2}" y="${C - RIN + 53}" width="${pw}" height="18" rx="9" fill="${pill}" stroke="#000" stroke-opacity=".25"/>
+        <text x="${C}" y="${C - RIN + 66}" fill="${pillTxt}" font-family="Unbounded,Onest,sans-serif" font-size="10" font-weight="900">${t}</text></g>`;
     } else {
-      txt += `<g transform="rotate(${m} ${C} ${C})"><circle cx="${C}" cy="${C - RIN + 40}" r="12" fill="none" stroke="#c9a24a" stroke-opacity=".7" stroke-width="2"/>
-        <path d="M${C - 5} ${C - RIN + 35}l10 10M${C + 5} ${C - RIN + 35}l-10 10" stroke="#c9a24a" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      txt += `<g transform="rotate(${m} ${C} ${C})"><circle cx="${C}" cy="${C - RIN + 42}" r="12" fill="none" stroke="#aab1bf" stroke-opacity=".55" stroke-width="2"/>
+        <path d="M${C - 5} ${C - RIN + 37}l10 10M${C + 5} ${C - RIN + 37}l-10 10" stroke="#aab1bf" stroke-opacity=".7" stroke-width="2.4" stroke-linecap="round"/></g>`;
     }
   });
   let pegs = '', seps = '';
-  for (let i = 0; i < n; i++) {
-    const [x, y] = pt(RIN, i * a);
-    seps += `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="#ffe39a" stroke-opacity=".75" stroke-width="2"/>`;
-    const [px, py] = pt(RIN - 6, i * a);
-    pegs += `<circle cx="${px}" cy="${py + 1.2}" r="5" fill="#000" opacity=".35"/><circle cx="${px}" cy="${py}" r="5" fill="url(#hub)" stroke="#6e3a02" stroke-width="1"/>`;
+  for (let i = 0; i < n; i++) {  // серебряные перегородки и штырьки
+    const [x, y] = pt(RIN, i * a), [x2, y2] = pt(52, i * a);
+    seps += `<line x1="${x2}" y1="${y2}" x2="${x}" y2="${y}" stroke="#000" stroke-opacity=".45" stroke-width="4.5"/><line x1="${x2}" y1="${y2}" x2="${x}" y2="${y}" stroke="url(#agC)" stroke-width="2.6"/>`;
+    const [px, py] = pt(RIN - 7, i * a);
+    pegs += `<circle cx="${px}" cy="${py + 1.4}" r="5.4" fill="#000" opacity=".4"/><circle cx="${px}" cy="${py}" r="5.4" fill="url(#stud)" stroke="#3a3f4c" stroke-width=".8"/><circle cx="${px - 1.6}" cy="${py - 1.7}" r="1.5" fill="#fff" opacity=".85"/>`;
   }
-  let studs = '';
-  for (let i = 0; i < NBULB; i++) {
-    const [x, y] = pt((RO + RIN) / 2 + 1, i * 360 / NBULB + 7.5);
-    studs += `<circle cx="${x}" cy="${y + 1}" r="4.6" fill="#000" opacity=".35"/><circle cx="${x}" cy="${y}" r="4.4" fill="url(#hub)" stroke="#6e3a02" stroke-width=".8"/><circle cx="${x - 1.3}" cy="${y - 1.4}" r="1.3" fill="#fff" opacity=".8"/>`;
+  // внутреннее кольцо вокруг центра с заклёпками
+  let ring = `<circle cx="${C}" cy="${C}" r="54" fill="#0c0b0b" opacity=".55"/><circle cx="${C}" cy="${C}" r="54" fill="none" stroke="url(#agA)" stroke-width="3"/>`;
+  for (let i = 0; i < 12; i++) { const [x, y] = pt(46, i * 30 + 15); ring += `<circle cx="${x}" cy="${y}" r="2.6" fill="url(#stud)"/>`; }
+  let studs = '', ticks = '';
+  for (let i = 0; i < NBULB; i++) {  // винты на ободе
+    const [x, y] = pt((RO + RIN) / 2 + 2, i * 360 / NBULB + 7.5), r = i * 360 / NBULB + 52;
+    studs += `<circle cx="${x}" cy="${y + 1.2}" r="5" fill="#000" opacity=".4"/><circle cx="${x}" cy="${y}" r="5" fill="url(#stud)" stroke="#3a3f4c" stroke-width=".8"/>
+      <line x1="${x - 2.8}" y1="${y}" x2="${x + 2.8}" y2="${y}" stroke="#3a3f4c" stroke-width="1.2" transform="rotate(${r} ${x} ${y})"/>`;
+  }
+  for (let i = 0; i < 120; i++) {  // гравировка на внутреннем ободке
+    const [x1, y1] = pt(RIN + 3, i * 3), [x2, y2] = pt(RIN + (i % 5 ? 5 : 7), i * 3);
+    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2c303b" stroke-opacity=".55" stroke-width=".8"/>`;
   }
   return `<svg viewBox="0 0 360 452" role="img" aria-label="${W[w].name} колесо фортуны"><defs>${defs}</defs>
-    <ellipse cx="${C}" cy="440" rx="150" ry="12" fill="#000" opacity=".45" filter="url(#soft)"/>
-    <path d="M150 300 L210 300 L232 404 L128 404 Z" fill="url(#neck)"/>
-    <rect x="70" y="392" width="220" height="48" rx="14" fill="url(#plate)" stroke="#ffd257" stroke-opacity=".7" stroke-width="2"/>
-    <text x="${C}" y="414" text-anchor="middle" font-family="Unbounded,Onest,sans-serif" font-size="13" font-weight="800" fill="#ffd257">${W[w].name.toUpperCase()}</text>
-    <text x="${C}" y="430" text-anchor="middle" font-family="Onest,sans-serif" font-size="11" font-weight="600" fill="#b8b0aa">${W[w].ranks}</text>
-    <circle cx="${C}" cy="${C + 6}" r="${RO + 2}" fill="#000" opacity=".5" filter="url(#soft)"/>
-    <circle cx="${C}" cy="${C}" r="${RO}" fill="url(#rimA)"/>
-    <circle cx="${C}" cy="${C}" r="${RO - 5}" fill="url(#rimB)"/>
-    <circle cx="${C}" cy="${C}" r="${RIN + 6}" fill="url(#rimA)"/>
-    <circle cx="${C}" cy="${C}" r="${RIN + 1}" fill="#1a0d02"/>
+    <ellipse cx="${C}" cy="442" rx="150" ry="11" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <path d="M148 300 L212 300 L236 404 L124 404 Z" fill="url(#neck)"/>
+    <path d="M152 330 h56 M146 360 h68" stroke="#2f3440" stroke-opacity=".5" stroke-width="1.5"/>
+    <rect x="64" y="392" width="232" height="50" rx="15" fill="url(#plate)" stroke="url(#agA)" stroke-width="2.5"/>
+    <rect x="70" y="398" width="220" height="38" rx="11" fill="none" stroke="#fff" stroke-opacity=".06"/>
+    <circle cx="80" cy="417" r="3.2" fill="url(#stud)"/><circle cx="280" cy="417" r="3.2" fill="url(#stud)"/>
+    <text x="${C}" y="415" text-anchor="middle" font-family="Unbounded,Onest,sans-serif" font-size="13" font-weight="800" fill="${gold ? '#ffd257' : '#e9edf3'}" letter-spacing="1">${W[w].name.toUpperCase()}</text>
+    <text x="${C}" y="431" text-anchor="middle" font-family="Onest,sans-serif" font-size="11" font-weight="600" fill="#a9a29c">${W[w].ranks}</text>
+    <circle cx="${C}" cy="${C + 7}" r="${RO + 2}" fill="#000" opacity=".55" filter="url(#soft)"/>
+    <circle cx="${C}" cy="${C}" r="${RO}" fill="url(#agA)"/>
+    <circle cx="${C}" cy="${C}" r="${RO - 1.5}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>
+    <circle cx="${C}" cy="${C}" r="${RO - 5}" fill="url(#agB)"/>
+    <circle cx="${C}" cy="${C}" r="${RIN + 9}" fill="none" stroke="#2c303b" stroke-opacity=".5" stroke-width="1"/>
+    <circle cx="${C}" cy="${C}" r="${RIN + 8}" fill="url(#agA)"/>
+    ${ticks}
+    <circle cx="${C}" cy="${C}" r="${RIN + 1.5}" fill="#0b0a0a"/>
     ${studs}
-    <g id="rot" clip-path="url(#disc)">${sec}${seps}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#vign)"/>${txt}</g>
+    <g id="rot" clip-path="url(#disc)">${sec}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#pin)"/>${seps}<circle cx="${C}" cy="${C}" r="${RIN}" fill="url(#vign)"/>
+      <circle cx="${C}" cy="${C}" r="70" fill="url(#core)"/>${txt}${ring}</g>
     <g id="pegs">${pegs}</g>
-    <path d="M${C - RIN + 8} ${C - 20} A${RIN - 8} ${RIN - 8} 0 0 1 ${C + RIN - 8} ${C - 20} Q ${C} ${C - 54} ${C - RIN + 8} ${C - 20}Z" fill="url(#gloss)" pointer-events="none"/>
-    <circle cx="${C}" cy="${C + 2}" r="36" fill="#000" opacity=".4" filter="url(#soft)"/>
-    <circle cx="${C}" cy="${C}" r="34" fill="url(#hub)"/>
-    <circle cx="${C}" cy="${C}" r="28" fill="#0e0802"/>
-    <image href="${LOGO}" x="${C - 25}" y="${C - 25}" width="50" height="50" clip-path="url(#hubclip)"/>
-    <circle cx="${C}" cy="${C}" r="25.5" fill="none" stroke="#ffd257" stroke-width="1.5"/>
+    <path d="M${C - RIN + 8} ${C - 20} A${RIN - 8} ${RIN - 8} 0 0 1 ${C + RIN - 8} ${C - 20} Q ${C} ${C - 58} ${C - RIN + 8} ${C - 20}Z" fill="url(#gloss)" pointer-events="none"/>
+    <circle cx="${C}" cy="${C + 2}" r="36" fill="#000" opacity=".45" filter="url(#soft)"/>
+    <circle cx="${C}" cy="${C}" r="34" fill="url(#agA)"/>
+    <circle cx="${C}" cy="${C}" r="30" fill="url(#agB)"/>
+    <circle cx="${C}" cy="${C}" r="26" fill="#0e0d0c"/>
+    <image href="${LOGO}" x="${C - 23}" y="${C - 23}" width="46" height="46" clip-path="url(#hubclip)"/>
+    <circle cx="${C}" cy="${C}" r="23.5" fill="none" stroke="#e9edf3" stroke-width="1.4"/>
+    <path d="M${C - 22} 4 h44 a6 6 0 0 1 6 6 v8 h-56 v-8 a6 6 0 0 1 6 -6z" fill="url(#agA)" stroke="#3a3f4c" stroke-width=".8"/>
     <g id="ptr" transform="rotate(0 ${C} 14)">
-      <path d="M${C} 54 L${C - 15} 14 A15 15 0 1 1 ${C + 15} 14 Z" fill="#000" opacity=".35" transform="translate(0 3)"/>
-      <path d="M${C} 54 L${C - 15} 14 A15 15 0 1 1 ${C + 15} 14 Z" fill="url(#ptrG)" stroke="#5a0010" stroke-width="1.5"/>
-      <circle cx="${C}" cy="14" r="7" fill="url(#hub)" stroke="#5a0010"/><path d="M${C - 9} 6 Q ${C - 4} 0 ${C + 3} 2" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+      <path d="M${C} 56 L${C - 15} 14 A15 15 0 1 1 ${C + 15} 14 Z" fill="#000" opacity=".38" transform="translate(0 3)"/>
+      <path d="M${C} 56 L${C - 15} 14 A15 15 0 1 1 ${C + 15} 14 Z" fill="url(#ptrG)" stroke="#5a0010" stroke-width="1.5"/>
+      <path d="M${C} 50 L${C - 9} 20" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="${C}" cy="14" r="7.5" fill="url(#stud)" stroke="#3a3f4c"/><circle cx="${C - 2}" cy="12" r="2" fill="#fff" opacity=".9"/></g>
   </svg>`;
 }
 
@@ -665,7 +731,7 @@ function viewWheel() {
   ${have ? '' : `<div class="hint">${I.info}Монеты начисляются за каждую оплаченную неделю подписки. Подключить — во вкладке «Кабинет».</div>`}
   <div class="sect"><h2>Шансы</h2><span>${w.s.length} секторов</span></div>
   <div class="panel"><div class="odds">${rows.map((r, j) => {
-    const col = r[1] ? (j % 2 ? WBLUE : WRED) : WEMPTY;
+    const col = r[1] ? (wsel === 3 ? ['#ffe98f', '#e3a41c'] : (j % 2 ? WBLUE : WRED)) : WEMPTY;
     return `<div class="odd">${r[1] ? abbr(r[1]) : '<span class="ab ab-none">—</span>'}<span>${r[1] ? r[0].match(/^\+\d+ \S+/)[0] : r[0]}${r[4] ? ` <small>· ${r[4]} сектор${r[4] < 5 ? 'а' : 'ов'}</small>` : ''}</span>
       <div class="ob"><span style="width:${r[3] / maxp * 100}%;background:linear-gradient(90deg,${col[0]},${col[1]})"></span></div><b>${String(+r[3].toFixed(2)).replace('.', ',')}%</b></div>`;
   }).join('')}</div>
