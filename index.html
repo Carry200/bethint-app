@@ -1258,7 +1258,7 @@ function sumOf(list) {
     ps: pe.reduce((a, e) => a + e.s, 0)};
 }
 function betCard(e) {
-  const [rt, rc] = RES[e.r] || RES[''], [kt, ki] = SKIND[e.k] || SKIND.sel;
+  const [rt, rc] = RES[e.r] || RES[''], [kt, ki] = SKIND[e.k] || ['Без тарифа', I.clock];
   const res = e.r === 'w' ? `<div class="num ev-p">${rub(e.w, 1)}</div>` : e.r === 'l' ? `<div class="num ev-n">${rub(-e.s, 1)}</div>`
     : e.r === 'v' ? `<div class="num" style="color:var(--mut2)">0${NB}₽</div>` : `<div class="num" style="color:var(--mut2)">до ${rub(e.w, 1)}</div>`;
   let body;
@@ -1272,7 +1272,7 @@ function betCard(e) {
       <div class="opill"><small>${e.l}</small><b>${odds(e.o)}</b></div></div>`;
   }
   return `<div class="bet ${rc}">
-    <div class="bl-top"><span class="chip">${ki}${kt === 'Экспрессы' ? 'Экспресс «' + e.l + '»' : kt}</span><span class="st-${rc}">${rt}</span></div>
+    <div class="bl-top"><span class="chip">${ki}${e.k === 'exp' ? 'Экспресс «' + e.l + '»' : kt}</span><span class="st-${rc}">${rt}</span></div>
     ${body}
     <div class="bl-f"><div><div class="lbl">Ставка</div><div class="num o">${rub(e.s)}</div></div>
       <div><div class="lbl">Кэф</div><div class="num">${odds(e.o)}</div></div>
@@ -1315,6 +1315,8 @@ function viewStats() {
       <div><div class="lbl">Проиграли</div><div class="num ev-n">${s.l}</div></div>
       <div><div class="lbl">Возврат</div><div class="num">${s.v}</div></div>
       <div><div class="lbl">Ждут</div><div class="num" style="color:var(--gold)">${s.pe}</div></div></div></div>`;
+  const olds = all.filter(e => !SKIND[e.k]).length;
+  if (sflt === 'all' && olds) h += `<div class="hint" style="margin:-2px 0 10px">${I.info}<span>${olds === 1 ? '1 ставка добавлена' : olds + ' ставки добавлены'} до разделения по тарифам — ${olds === 1 ? 'она учитывается' : 'они учитываются'} только в общей статистике.</span></div>`;
   if (sflt === 'all' && all.length) {
     h += `<div class="sect"><h2>По тарифам</h2></div><div class="kinds">${Object.entries(SKIND).map(([k, [t, ic]]) => { const q = sumOf(all.filter(e => e.k === k));
       return `<div class="kd" onclick="sflt='${k}';viewStats();scrollTo(0,0)"><div class="kh">${ic}${t}</div><div class="num ${q.pr > 0 ? 'ev-p' : (q.pr < 0 ? 'ev-n' : '')}">${rub(q.pr, q.pr !== 0)}</div>
