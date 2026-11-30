@@ -936,8 +936,39 @@ const BEDIT = {};  // суммы, изменённые на страницах (
 const bud = k => BEDIT[k] || (D.bg || {})[k] || D.b || 1000;
 const r10 = v => Math.max(10, Math.round(v / 10) * 10);
 const dayItem = () => { const b = D.m.find(x => x.b) || D.m[0]; return b ? Object.assign({}, b, {s: bud('day')}) : null; };
-const selItems = () => D.m.map(it => Object.assign({}, it, {s: it.q ? r10(it.q * bud('sel')) : it.s}));
-const expItems = () => D.x.map(e => Object.assign({}, e, {s: e.q ? r10(e.q * bud('exp')) : e.s}));
+// Распределение как в приложении «Поиск выгодных коэффициентов»: по режимам 50 / 40 / 10
+// (без одного из режимов — 80/20, 60/40, 90/10), внутри режима — по выгоде; остаток — самой крупной ставке.
+function modeShares(set) {
+  const has = m => set.has(m);
+  if (has('safe') && has('mid') && has('bold')) return {safe: .5, mid: .4, bold: .1};
+  if (has('mid') && has('bold')) return {mid: .8, bold: .2};
+  if (has('safe') && has('mid')) return {safe: .6, mid: .4};
+  if (has('safe') && has('bold')) return {safe: .9, bold: .1};
+  const o = {}; set.forEach(m => o[m] = 1 / set.size); return o;
+}
+const topUp = (xs, B) => { const left = B - xs.reduce((a, e) => a + e.s, 0); if (left > 0 && xs.length) xs.reduce((a, b) => b.s > a.s ? b : a).s += left; };
+const selItems = () => {
+  const B = bud('sel'), xs = D.m.map(it => Object.assign({}, it));
+  if (!xs.length || !xs.every(x => x.md && x.kk)) { xs.forEach(x => x.s = x.q ? Math.floor(x.q * B) : x.s); topUp(xs, B); return xs; }
+  const modes = new Set(xs.map(x => x.md)), sh = modes.has('one') ? {one: 1} : modeShares(modes);
+  Object.keys(sh).forEach(m => {  // та же формула, что и в боте: доля режима, внутри — по весу ставки
+    const part = Math.floor(sh[m] * B), g = xs.filter(x => x.md === m), sf = g.reduce((a, x) => a + x.kk, 0);
+    g.forEach(x => x.s = Math.floor(x.kk / sf * part)); topUp(g, part);
+  });
+  topUp(xs, B);  // копейки от округления долей — самой крупной ставке, как в боте
+  return xs;
+};
+const KM = {'Осторожный': 'safe', 'Умеренный': 'mid', 'Рискованный': 'bold'};
+const expItems = () => {
+  const B = bud('exp'), xs = D.x.map(e => Object.assign({}, e));
+  if (!xs.length) return xs;
+  const sh = modeShares(new Set(xs.map(e => KM[e.t] || 'mid')));
+  xs.forEach(e => e.s = Math.floor(B * (sh[KM[e.t] || 'mid'] || 0)));
+  const bold = xs.filter(e => KM[e.t] === 'bold'), oth = xs.filter(e => KM[e.t] !== 'bold');
+  if (bold.length && oth.length && bold[0].s > 500) bold[0].s = 500;  // на рискованный — не больше 500 ₽
+  topUp(oth.length ? oth : xs, B - (oth.length ? bold.reduce((a, e) => a + e.s, 0) : 0));
+  return xs;
+};
 const numIn = v => parseInt(String(v).replace(/\D/g, ''), 10) || 0;
 function budSave(k) {
   const def = (D.bg || {})[k], v = bud(k);
@@ -989,12 +1020,12 @@ async function saveBuds(btn) {
 }
 function budsBlock() {
   const b = Object.assign({day: D.b || 1000, sel: D.b || 1000, exp: D.b || 1000}, D.bg || {});
-  const rows = [['day', 'Матч дня', 'вся сумма на 1 матч', I.star], ['sel', 'Подборка', 'делится на матчи', I.list], ['exp', 'Экспрессы', 'на 3 экспресса', I.link]];
+  const rows = [['day', 'Матч дня', 'вся сумма на 1 матч', I.star], ['sel', 'Подборка', 'по режимам 50 / 40 / 10', I.list], ['exp', 'Экспрессы', 'по типам 50 / 40 / 10', I.link]];
   return `<div class="sect"><h2>Бюджеты</h2><span>подставляются сами</span></div>
   <div class="panel buds">${rows.map(([k, t, d, ic]) => `<div class="br"><div class="ic">${ic}</div><div><b>${t}</b><small>${d}</small></div>
     <label class="bi"><input id="b_${k}" inputmode="numeric" autocomplete="off" value="${sp(b[k])}" onfocus="this.select()"><span>₽</span></label></div>`).join('')}
     <button class="btn go" onclick="saveBuds(this)">${I.check}Сохранить бюджеты</button>
-    <div class="hint">${I.info}На странице каждого тарифа сумму можно поменять — на один раз или сделать постоянной.</div></div>`;
+    <div class="hint">${I.info}Подборка и экспрессы делятся как в приложении: осторожные 50%, умеренные 40%, рискованные 10% (если какого-то нет — 80/20, 60/40 или 90/10; на рискованный экспресс — не больше 500 ₽). На странице каждого тарифа сумму можно поменять — на один раз или сделать постоянной.</div></div>`;
 }
 
 function viewMatches() {
