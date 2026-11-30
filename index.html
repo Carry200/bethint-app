@@ -442,6 +442,23 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .bl-legs .lr-l .n{border-color:var(--red);color:var(--red);background:rgba(255,77,94,.12)}
 .bl-legs .lr-v .n{border-color:var(--mut);color:var(--mut2)}
 .bl-legs .lr-l b{color:var(--mut2);text-decoration:line-through;text-decoration-color:rgba(255,77,94,.6)}
+
+/* ---------- бюджеты ---------- */
+.budbar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:12px 14px;margin:0 0 14px;border-radius:18px;
+  background:linear-gradient(90deg,rgba(255,138,31,.14),rgba(255,138,31,.04));border:1px solid rgba(255,138,31,.35)}
+.budbar .bl{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--mut2)}
+.budbar .bl svg{width:18px;height:18px;color:var(--or)}
+.bi{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:13px;background:#0c0a09;border:1px solid rgba(255,255,255,.12)}
+.bi:focus-within{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,138,31,.2)}
+.bi input{width:110px;background:none;border:none;outline:none;color:#fff;font:800 18px var(--disp);text-align:right;padding:0}
+.bi span{color:var(--or2);font:800 16px var(--disp)}
+.budbar .bs{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);font-weight:600}
+.budbar .bs button{height:30px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,138,31,.5);background:rgba(255,138,31,.14);color:var(--or2);font:700 12.5px var(--body);cursor:pointer}
+.buds .br{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 0}
+.buds .br+.br{border-top:1px solid var(--edge)}
+.buds .br .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--or2)}
+.buds .br .ic svg{width:18px;height:18px}
+.buds .br b{font-size:14.5px}.buds .br small{display:block;color:var(--mut);font-size:11.5px;font-weight:600;margin-top:2px}
 </style>
 </head>
 <body>
@@ -495,6 +512,7 @@ const pcol = p => p >= .5 ? 'var(--pitch)' : (p >= .33 ? 'var(--gold)' : 'var(--
 // ---------- иконки ----------
 const ic = (d, sw = 2) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I = {
+  wallet: ic('<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V18a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 5.5"/><circle cx="16.5" cy="14" r="1.3"/>'),
   ball: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M20.6 9.8l-4.6.6M3.4 9.8l4.6.6M6.8 19.3l2.7-4.3M17.2 19.3l-2.7-4.3"/>'),
   user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
   wheel: ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/>'),
@@ -804,13 +822,13 @@ function applyD(d) {  // свежие данные от бота
   D.m = D.m || []; D.x = D.x || []; D.a = D.a || {};
 }
 const netErr = e => e && (e.name === 'AbortError' || e instanceof TypeError) ? 'Бот не отвечает. Попробуйте ещё раз через минуту.' : ((e && e.message) || 'Ошибка');
-async function addStat(k, btn, kind) {  // добавляем в статистику через бота в фоне, приложение не закрывается
+async function addStat(k, btn, kind, s) {  // добавляем в статистику через бота в фоне, приложение не закрывается
   if (btn && btn.disabled) return;
   if (!apiOk()) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
   const html = btn ? btn.innerHTML : '';
   if (btn) { btn.disabled = true; btn.innerHTML = 'Добавляю…'; }
   try {
-    const r = await api('/api/stat', {k, kind});
+    const r = await api('/api/stat', {k, kind, s});
     if (!r.ok) throw new Error(r.error || 'Не удалось добавить');
     applyD(r.d);
     const it = D.m.find(x => x.k === k) || D.x.find(x => x.k === k); if (it) it.ad = 1;
@@ -879,7 +897,7 @@ function board(it, isDay, kind = 'sel') {
       <div><div class="lbl">Вернётся</div><div class="num">${rub(it.s * it.o)}</div><div class="lbl ev-p" style="margin-top:2px">${rub(it.s * (it.o - 1), 1)} прибыли</div></div></div>
   </div>
   ${it.k ? (it.ad ? `<button class="btn go done" disabled>${I.check}В статистике</button>`
-    : `<button class="btn go" onclick="addStat('${it.k}', this, '${kind}')">${I.check}Добавить в статистику</button>`) : ''}`;
+    : `<button class="btn go" onclick="addStat('${it.k}', this, '${kind}', ${it.s})">${I.check}Добавить в статистику</button>`) : ''}`;
 }
 const NEED = {day: ['day', 'sel_day', 'all'], sel: ['sel', 'sel_day', 'all'], express: ['express', 'all']};
 function locked(f, title) {
@@ -909,23 +927,98 @@ function coupon(e) {
       <div><div class="lbl">Ставка</div><div class="num o">${rub(e.s)}</div></div>
       <div><div class="lbl">Выигрыш</div><div class="num ev-p">${rub(e.s * (e.o - 1), 1)}</div></div></div>
     ${e.k ? `<div style="padding:0 12px 14px">${e.ad ? `<button class="btn go done" disabled style="margin:0">${I.check}В статистике</button>`
-      : `<button class="btn go" style="margin:0" onclick="addStat('${e.k}', this, 'exp')">${I.check}Добавить в статистику</button>`}</div>` : ''}</div>`;
+      : `<button class="btn go" style="margin:0" onclick="addStat('${e.k}', this, 'exp', ${e.s})">${I.check}Добавить в статистику</button>`}</div>` : ''}</div>`;
 }
+// ---------- бюджеты ----------
+// Постоянные бюджеты приходят от бота (D.bg); на странице тарифа сумму можно поменять — ставки пересчитываются сразу.
+const BNAME = {day: 'Матч дня', sel: 'Подборку', exp: 'Экспрессы'}, SUBK = {day: 'day', sel: 'sel', express: 'exp'};
+const BEDIT = {};  // суммы, изменённые на страницах (ещё не постоянные)
+const bud = k => BEDIT[k] || (D.bg || {})[k] || D.b || 1000;
+const r10 = v => Math.max(10, Math.round(v / 10) * 10);
+const dayItem = () => { const b = D.m.find(x => x.b) || D.m[0]; return b ? Object.assign({}, b, {s: bud('day')}) : null; };
+const selItems = () => D.m.map(it => Object.assign({}, it, {s: it.q ? r10(it.q * bud('sel')) : it.s}));
+const expItems = () => D.x.map(e => Object.assign({}, e, {s: e.q ? r10(e.q * bud('exp')) : e.s}));
+const numIn = v => parseInt(String(v).replace(/\D/g, ''), 10) || 0;
+function budSave(k) {
+  const def = (D.bg || {})[k], v = bud(k);
+  return BEDIT[k] && BEDIT[k] !== def
+    ? `<span>Постоянный: ${rub(def || 0)}</span><button onclick="saveBud('${k}', this)">Сделать постоянным</button>`
+    : `<span>Постоянный бюджет — меняется в кабинете или здесь</span>`;
+}
+function budBar(k) {
+  return `<div class="budbar"><div class="bl">${I.wallet}Бюджет на ${BNAME[k]}</div>
+    <label class="bi"><input id="budin" inputmode="numeric" autocomplete="off" value="${sp(bud(k))}" onfocus="this.select()"
+      oninput="budInput('${k}', this)" onblur="this.value = sp(bud('${k}'))"><span>₽</span></label>
+    <div class="bs" id="budsave">${budSave(k)}</div></div>`;
+}
+let budT = 0;
+function budInput(k, el) {
+  const v = numIn(el.value);
+  clearTimeout(budT);
+  budT = setTimeout(() => {
+    if (v < 100 || v > 1e8) return;
+    BEDIT[k] = v;
+    renderMList();
+    const bs = document.getElementById('budsave'); if (bs) bs.innerHTML = budSave(k);
+  }, 250);
+}
+async function saveBud(k, btn) {
+  if (!apiOk()) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
+  btn.disabled = true;
+  try {
+    const r = await api('/api/budget', {[k]: bud(k)});
+    if (!r.ok) throw new Error(r.error || 'Не удалось сохранить');
+    applyD(r.d); delete BEDIT[k];
+    haptic('notificationOccurred', 'success'); toastMsg('Бюджет на ' + BNAME[k] + ' сохранён: ' + rub(bud(k)));
+    const bs = document.getElementById('budsave'); if (bs) bs.innerHTML = budSave(k);
+  } catch (e) { toastMsg(netErr(e), 1); btn.disabled = false; }
+}
+async function saveBuds(btn) {
+  if (!apiOk()) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
+  const v = {}; let bad = '';
+  for (const k of ['day', 'sel', 'exp']) { v[k] = numIn($('#b_' + k).value); if (v[k] < 100 || v[k] > 1e8) bad = BNAME[k]; }
+  if (bad) { toastMsg('Бюджет на ' + bad + ' — от 100 до 100 000 000 ₽', 1); return; }
+  const html = btn.innerHTML; btn.disabled = true; btn.textContent = 'Сохраняю…';
+  try {
+    const r = await api('/api/budget', v);
+    if (!r.ok) throw new Error(r.error || 'Не удалось сохранить');
+    applyD(r.d); for (const k in BEDIT) delete BEDIT[k];
+    haptic('notificationOccurred', 'success'); toastMsg('Бюджеты сохранены — они подставятся во все тарифы');
+  } catch (e) { toastMsg(netErr(e), 1); }
+  btn.disabled = false; btn.innerHTML = html;
+}
+function budsBlock() {
+  const b = Object.assign({day: D.b || 1000, sel: D.b || 1000, exp: D.b || 1000}, D.bg || {});
+  const rows = [['day', 'Матч дня', 'вся сумма на 1 матч', I.star], ['sel', 'Подборка', 'делится на матчи', I.list], ['exp', 'Экспрессы', 'на 3 экспресса', I.link]];
+  return `<div class="sect"><h2>Бюджеты</h2><span>подставляются сами</span></div>
+  <div class="panel buds">${rows.map(([k, t, d, ic]) => `<div class="br"><div class="ic">${ic}</div><div><b>${t}</b><small>${d}</small></div>
+    <label class="bi"><input id="b_${k}" inputmode="numeric" autocomplete="off" value="${sp(b[k])}" onfocus="this.select()"><span>₽</span></label></div>`).join('')}
+    <button class="btn go" onclick="saveBuds(this)">${I.check}Сохранить бюджеты</button>
+    <div class="hint">${I.info}На странице каждого тарифа сумму можно поменять — на один раз или сделать постоянной.</div></div>`;
+}
+
 function viewMatches() {
   crestN = 0;
   const seg = `<h1>Матчи</h1><div class="lead">Данные на ${D.upd || '—'}</div><div class="seg">` +
     [['day', 'Матч дня', I.star], ['sel', 'Подборка', I.list], ['express', 'Экспрессы', I.link]].map(([k, t, i]) =>
       `<button class="${sub === k ? 'on' : ''}" onclick="sub='${k}';viewMatches()">${D.a[k] ? i : I.lock}${t}</button>`).join('') + '</div>';
+  const k = SUBK[sub], open = sub === 'day' ? D.a.day : (sub === 'sel' ? D.a.sel : D.a.express);
+  $('#view').innerHTML = seg + (open ? budBar(k) : '') + '<div id="mlist"></div>';
+  renderMList();
+}
+function renderMList() {
+  const box = document.getElementById('mlist'); if (!box) return;
+  crestN = 0;
   let h = '';
   if (sub === 'day') {
     if (!D.a.day) h = locked('day', 'Матч дня');
-    else { const b = D.m.find(x => x.b) || D.m[0]; h = b ? board(b, false, 'day') : none('Сегодня матча дня пока нет.'); }
+    else { const b = dayItem(); h = b ? board(b, false, 'day') : none('Сегодня матча дня пока нет.'); }
   } else if (sub === 'sel') {
     if (!D.a.sel) h = locked('sel', 'Подборка матчей');
     else if (!D.m.length) h = none('Матчей в подборке сейчас нет.');
     else {
-      const tot = D.m.reduce((a, b) => a + b.s, 0);
-      h = `<div class="total"><div><div class="lbl">Бюджет</div><div class="num">${rub(D.b || 0)}</div></div><div style="text-align:right"><div class="lbl">В ставках · ${D.m.length} ${D.m.length === 1 ? 'матч' : (D.m.length < 5 ? 'матча' : 'матчей')}</div><div class="num o">${rub(tot)}</div></div></div>` + D.m.map((it, i) => {
+      const items = selItems(), tot = items.reduce((a, b) => a + b.s, 0);
+      h = `<div class="total"><div><div class="lbl">Бюджет</div><div class="num">${rub(bud('sel'))}</div></div><div style="text-align:right"><div class="lbl">В ставках · ${items.length} ${items.length === 1 ? 'матч' : (items.length < 5 ? 'матча' : 'матчей')}</div><div class="num o">${rub(tot)}</div></div></div>` + items.map((it, i) => {
         const [hh, a, lg] = split(it.n), [mk, mn] = mode(it.o);
         return `<div class="mrow ${mk}" onclick="openItem(${i})">
           <div class="mr1"><div class="pair">${crest(hh, '')}${crest(a || '—', '')}</div>
@@ -941,14 +1034,15 @@ function viewMatches() {
   } else {
     if (!D.a.express) h = locked('express', 'Экспрессы');
     else if (!D.x.length) h = none('Сейчас не из чего собрать экспресс.');
-    else h = D.x.map(coupon).join('') + '<div class="foot">Экспресс выигрывает, только если сыграли все матчи. Шансы — наша оценка, не гарантия.</div>';
+    else h = expItems().map(coupon).join('') + '<div class="foot">Экспресс выигрывает, только если сыграли все матчи. Шансы — наша оценка, не гарантия.</div>';
   }
-  $('#view').innerHTML = seg + h;
+  box.innerHTML = h;
   typeof fitAll === 'function' && fitAll();
 }
 function openItem(i) {
   crestN = 0;
-  $('#view').innerHTML = `<h1>Матч ${i + 1}</h1><div class="lead">Из подборки на ${D.upd || '—'}</div>` + board(D.m[i], !!D.m[i].b) +
+  const it = selItems()[i];
+  $('#view').innerHTML = `<h1>Матч ${i + 1}</h1><div class="lead">Из подборки на ${D.upd || '—'} · бюджет ${rub(bud('sel'))}</div>` + board(it, !!it.b, 'sel') +
     `<button class="btn ghost" onclick="viewMatches()">${I.back}К подборке</button>`;
   scrollTo(0, 0);
 }
@@ -1005,12 +1099,13 @@ function viewMe(anchor) {
   const engr = dark ? '0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.18)'
     : (gemCard ? '0 1px 2px rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.25)' : '0 1px 1px rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.14)');
   const frame = dark ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.4)', frame2 = dark ? 'rgba(255,255,255,.65)' : 'rgba(0,0,0,.25)';
-  $('#view').innerHTML = `<h1>Кабинет</h1><div class="lead">Подписка, ранг, тарифы и реферальная система</div>
+  $('#view').innerHTML = `<h1>Кабинет</h1><div class="lead">Подписка, бюджеты, ранг, тарифы и реферальная система</div>
   <div class="sect first"><h2>Подписка</h2><span>ваш ID</span></div>
   <div class="pass" style="--pbg:${pm[0]};--pf:${pm[1]};--pchip:${pm[2]};--shine:${pm[3]};--ptsh:${engr};--pframe:${frame};--pframe2:${frame2}">${gemCard ? '' : '<i class="frame"></i>'}
     <div class="top2"><div class="who">ID в BetHint</div><span class="role">${I.shield}${roles[u.r] || roles.client}</span></div>
     <div class="id fit">${String(u.id).replace(/\B(?=(\d{3})+(?!\d))/g, NB)}</div>
     <div class="facts"><div><small>Ранг</small><b class="fit">${cur[0]}</b></div><div><small>Очки</small><b class="fit">${u.pd}</b></div></div></div>
+  ${budsBlock()}
 
   <div class="sect"><h2>Ранг</h2><span>по очкам</span></div>
   <div class="panel rankcard" style="--rc:${cur[2]}"><div class="rankrow"><div class="gem">${rankSVG(u.ri, true)}</div>
