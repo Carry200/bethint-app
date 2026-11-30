@@ -462,42 +462,51 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 
 /* ---------- анимации первого показа ---------- */
 .fx-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none}
-.cannon{position:fixed;z-index:61;width:46px;height:62px;margin-left:-23px;pointer-events:none;transform-origin:50% 100%;
+.cannon{position:fixed;z-index:61;width:54px;height:66px;margin-left:-27px;pointer-events:none;transform-origin:50% 100%;
   animation:cannonIn .28s cubic-bezier(.2,1.6,.4,1) both}
 .cannon svg{width:100%;height:100%;display:block;animation:kick .07s ease-in-out .25s 16 alternate}
 .cannon.out{animation:cannonOut .35s ease-in forwards}
 @keyframes cannonIn{from{transform:translateY(46px) scale(.5);opacity:0}to{transform:none;opacity:1}}
 @keyframes cannonOut{to{transform:translateY(40px) scale(.6);opacity:0}}
-@keyframes kick{from{transform:translateY(0)}to{transform:translateY(3px) scaleY(.96)}}
+@keyframes kick{from{transform:translateY(0) scale(1,1)}to{transform:translateY(5px) scale(1.12,.84)}}
 .mc.blaze{animation:blaze 1.9s ease-out}
 @keyframes blaze{0%{box-shadow:0 0 0 0 rgba(255,120,30,0)}20%,70%{box-shadow:0 0 0 1px rgba(255,160,60,.75),0 0 46px rgba(255,90,20,.55),inset 0 0 40px rgba(255,120,30,.18)}100%{box-shadow:0 0 0 0 rgba(255,120,30,0)}}
-.mrow.drop,.total.drop{animation:dropIn .62s both}
-@keyframes dropIn{
-  0%{transform:translateY(-115vh) rotate(-2.5deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
-  64%{transform:translateY(0) rotate(0);animation-timing-function:ease-out}
-  76%{transform:translateY(-16px) rotate(.6deg);animation-timing-function:ease-in}
-  88%{transform:translateY(0);animation-timing-function:ease-out}
-  94%{transform:translateY(-4px)}100%{transform:none}}
+.mrow.drop,.total.drop{animation:dropIn .7s both;transform-origin:50% 100%}
+@keyframes dropIn{  /* мультяшно: в полёте вытягивается, при ударе сплющивается и пружинит */
+  0%{transform:translateY(-115vh) scale(.88,1.22) rotate(-4deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  56%{transform:translateY(0) scale(.9,1.18) rotate(0);animation-timing-function:ease-out}
+  64%{transform:translateY(0) scale(1.16,.74)}
+  76%{transform:translateY(-26px) scale(.94,1.08);animation-timing-function:ease-in}
+  86%{transform:translateY(0) scale(1.06,.92)}
+  94%{transform:translateY(-5px) scale(.99,1.02)}100%{transform:none}}
 .quake #view,.quake .aura{animation:quake .55s linear}
 @keyframes quake{0%,100%{transform:none}8%{transform:translate(-9px,5px) rotate(-.5deg)}18%{transform:translate(8px,-6px) rotate(.4deg)}
   30%{transform:translate(-7px,-4px)}42%{transform:translate(6px,5px) rotate(-.3deg)}56%{transform:translate(-4px,3px)}70%{transform:translate(3px,-2px)}84%{transform:translate(-1px,1px)}}
-.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,140,50,.9))}
+.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cracks path{fill:none;stroke-linecap:round;stroke-linejoin:round;animation:crackDraw .22s ease-out both}
 .cracks.fade{transition:opacity .7s ease-in;opacity:0}
 @keyframes crackDraw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
 .cp.hid{opacity:0;transform:scale(.9)}
-.cp.zap{animation:zapIn .55s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes zapIn{0%{opacity:0;transform:scale(.86);filter:brightness(3) saturate(.4)}25%{opacity:1;box-shadow:0 0 0 2px #bfe3ff,0 0 50px rgba(110,180,255,.8)}
-  60%{filter:brightness(1.3)}100%{opacity:1;transform:none;filter:none}}
-.bolt{position:fixed;inset:0;width:100vw;height:100vh;z-index:62;pointer-events:none;filter:drop-shadow(0 0 6px #9fd2ff) drop-shadow(0 0 18px #4d9dff);
-  animation:boltFlick .42s linear forwards}
-@keyframes boltFlick{0%{opacity:1}12%{opacity:.25}22%{opacity:1}40%{opacity:.85}100%{opacity:0}}
+.cp.zap{animation:zapIn .6s both}
+@keyframes zapIn{  /* выскакивает с перебором и пружинкой */
+  0%{opacity:0;transform:scale(.2,.2) rotate(-6deg)}
+  35%{opacity:1;transform:scale(1.12,.9) rotate(2deg);box-shadow:0 0 0 4px #ffe14a,0 0 0 8px #111}
+  55%{transform:scale(.94,1.08) rotate(-1deg)}
+  75%{transform:scale(1.03,.97)}100%{opacity:1;transform:none}}
+.bolt{position:fixed;inset:0;width:100vw;height:100vh;z-index:62;pointer-events:none;animation:boltFlick .46s steps(1,end) forwards}
+@keyframes boltFlick{0%{opacity:1}15%{opacity:0}25%{opacity:1}75%{opacity:1}100%{opacity:0}}
 .flash{position:fixed;inset:0;z-index:59;pointer-events:none;background:radial-gradient(circle at var(--fx) var(--fy),rgba(200,230,255,.55),rgba(120,170,255,.12) 45%,transparent 70%);
   animation:flash .35s ease-out forwards}
 @keyframes flash{from{opacity:1}to{opacity:0}}
-.spark{position:fixed;z-index:63;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#e8f6ff;box-shadow:0 0 8px #8fcaff,0 0 14px #4d9dff;pointer-events:none;
-  animation:spark .45s ease-out forwards}
-@keyframes spark{to{transform:translate(var(--sx),var(--sy)) scale(.2);opacity:0}}
+.spark{position:fixed;z-index:63;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;animation:spark .6s cubic-bezier(.2,.8,.4,1) forwards}
+.spark svg{width:100%;height:100%;display:block}
+@keyframes spark{0%{transform:translate(0,0) scale(.3) rotate(0)}60%{opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(1) rotate(180deg);opacity:0}}
+.puff{position:fixed;z-index:58;pointer-events:none;border-radius:50%;background:#f3eee8;border:3px solid #1a1410;animation:puff .6s ease-out forwards}
+@keyframes puff{0%{transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}100%{transform:translate(calc(-50% + var(--px)),calc(-50% + var(--py))) scale(1.25);opacity:0}}
+.pow{position:fixed;z-index:64;pointer-events:none;width:170px;height:110px;margin:-55px 0 0 -85px;display:grid;place-items:center;animation:pow .85s cubic-bezier(.2,1.5,.4,1) forwards}
+.pow svg{position:absolute;inset:0;width:100%;height:100%}
+.pow b{position:relative;font:900 25px/1 Unbounded,Onest,sans-serif;color:#fff;letter-spacing:.5px;-webkit-text-stroke:5px #111;paint-order:stroke fill;transform:rotate(-6deg)}
+@keyframes pow{0%{transform:scale(0) rotate(-20deg)}30%{transform:scale(1.18) rotate(4deg)}45%{transform:scale(.95) rotate(-2deg)}55%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.05);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mrow.drop,.total.drop,.cp.zap,.mc.blaze{animation:none}.cp.hid{opacity:1;transform:none}}
 </style>
 </head>
@@ -1136,57 +1145,92 @@ function firstView() {
   }
 }
 
-// --- огонь: две пушки по краям карточки, обильные струи пламени вверх ---
-let fireSprite = null;
-function fireSpr() {
-  if (fireSprite) return fireSprite;
-  const c = document.createElement('canvas'); c.width = c.height = 64;
-  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0, 'rgba(255,255,225,1)'); gr.addColorStop(.18, 'rgba(255,226,120,.95)'); gr.addColorStop(.42, 'rgba(255,128,24,.7)');
-  gr.addColorStop(.7, 'rgba(214,40,6,.32)'); gr.addColorStop(1, 'rgba(120,10,0,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
-  return (fireSprite = c);
+// --- общие мультяшные детали: надпись во взрывной звезде, клубы пыли, звёздочки ---
+function pow(x, y, text, fill) {
+  const d = document.createElement('div'); d.className = 'pow';
+  d.style.left = Math.max(90, Math.min(innerWidth - 90, x)) + 'px'; d.style.top = Math.max(70, y) + 'px';
+  let pts = '';
+  for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, r = i % 2 ? 34 : 54; pts += `${(85 + Math.cos(a) * r * 1.5).toFixed(1)},${(55 + Math.sin(a) * r).toFixed(1)} `; }
+  d.innerHTML = `<svg viewBox="0 0 170 110"><polygon points="${pts}" fill="#111" transform="translate(3 4)"/><polygon points="${pts}" fill="${fill}" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg><b>${text}</b>`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 900);
 }
-const CANNON = `<svg viewBox="0 0 46 62"><defs><linearGradient id="cnM" x1="0" x2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset=".35" stop-color="#cfd5df"/><stop offset=".55" stop-color="#8a92a1"/><stop offset="1" stop-color="#2a2e36"/></linearGradient>
-  <radialGradient id="cnF" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#ff8a1f"/><stop offset="1" stop-color="#7a1400"/></radialGradient></defs>
-  <rect x="6" y="46" width="34" height="14" rx="4" fill="#1b1d22" stroke="#555c68"/><rect x="11" y="10" width="24" height="40" rx="4" fill="url(#cnM)" stroke="#20232a"/>
-  <rect x="8" y="6" width="30" height="9" rx="3" fill="url(#cnM)" stroke="#20232a"/><ellipse cx="23" cy="7" rx="11" ry="3" fill="url(#cnF)"/>
-  <rect x="11" y="24" width="24" height="3" fill="#ff8a1f" opacity=".7"/><rect x="11" y="34" width="24" height="2" fill="#000" opacity=".3"/></svg>`;
+function puffs(x, y, n, spread) {
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i'), sz = 30 + Math.random() * 28, side = i % 2 ? 1 : -1;
+    p.className = 'puff'; p.style.width = p.style.height = sz + 'px'; p.style.left = (x + side * (spread * .5)) + 'px'; p.style.top = y + 'px';
+    p.style.setProperty('--px', (side * (20 + Math.random() * 50)).toFixed(0) + 'px'); p.style.setProperty('--py', (-10 - Math.random() * 30).toFixed(0) + 'px');
+    p.style.animationDelay = (Math.random() * 80).toFixed(0) + 'ms';
+    document.body.appendChild(p); setTimeout(() => p.remove(), 750);
+  }
+}
+const STAR = c => `<svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.3l-6.3 3.6 1.5-7.1L1.8 8.9 9 8.1z" fill="${c}" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>`;
+function stars(x, y, n) {
+  const cols = ['#ffe14a', '#ffffff', '#7fd8ff', '#ff8ad0'];
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70, sp = document.createElement('i'); sp.className = 'spark';
+    sp.innerHTML = STAR(cols[i % cols.length]); sp.style.left = x + 'px'; sp.style.top = y + 'px';
+    sp.style.setProperty('--sx', (Math.cos(a) * d).toFixed(0) + 'px'); sp.style.setProperty('--sy', (Math.sin(a) * d).toFixed(0) + 'px');
+    document.body.appendChild(sp); setTimeout(() => sp.remove(), 650);
+  }
+}
+
+// --- огонь: две мультяшные пушки по краям карточки, пухлые языки пламени с контуром ---
+const CANNON = `<svg viewBox="0 0 54 66" overflow="visible"><g stroke="#111" stroke-width="3" stroke-linejoin="round">
+  <path d="M8 50h38l4 13H4z" fill="#3b3f4a"/><rect x="13" y="14" width="28" height="38" rx="6" fill="#e8362a"/>
+  <rect x="13" y="24" width="28" height="7" fill="#ffd93a"/><rect x="13" y="38" width="28" height="5" fill="#ffd93a"/>
+  <rect x="9" y="6" width="36" height="12" rx="5" fill="#ff5a3c"/></g>
+  <ellipse cx="27" cy="8" rx="13" ry="3.5" fill="#111"/><path d="M17 17v30" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <circle cx="20" cy="57" r="2" fill="#ffd93a"/><circle cx="34" cy="57" r="2" fill="#ffd93a"/></svg>`;
+// слои пламени снизу вверх: контур, красный, оранжевый, жёлтый, белая сердцевина (у старых языков внутренние слои пропадают)
+const FLAME = [['#1a0a04', 1, 3.5, 1], ['#e8301c', 1, 0, 1], ['#ff8a1a', .74, 0, .72], ['#ffd93a', .5, 0, .5], ['#fff8d0', .26, 0, .3]];
 function fireShow(card) {
   if (!card.isConnected) return;
   const r = card.getBoundingClientRect(), H = innerHeight, W = innerWidth, dpr = Math.min(2, devicePixelRatio || 1);
-  const by = Math.min(r.bottom - 6, H - 96), noz = [r.left + 26, r.right - 26].map(x => ({x, y: by - 52}));
+  const by = Math.min(r.bottom - 6, H - 96), noz = [r.left + 30, r.right - 30].map(x => ({x, y: by - 58}));
   const cv = document.createElement('canvas'); cv.className = 'fx-canvas'; cv.width = W * dpr; cv.height = H * dpr;
-  const cans = noz.map(n => { const d = document.createElement('div'); d.className = 'cannon'; d.style.left = n.x + 'px'; d.style.top = (n.y - 4) + 'px'; d.innerHTML = CANNON; return d; });
+  const cans = noz.map(n => { const d = document.createElement('div'); d.className = 'cannon'; d.style.left = n.x + 'px'; d.style.top = (n.y - 2) + 'px'; d.innerHTML = CANNON; return d; });
   document.body.append(cv, ...cans);
   card.classList.add('blaze');
-  const g = cv.getContext('2d'), spr = fireSpr(), P = [], EMIT = 1450, END = 2100, t0 = performance.now();
+  setTimeout(() => pow((r.left + r.right) / 2, Math.max(r.top + 40, 120), 'ПЫЩ-ПЫЩ!', '#ffd93a'), 260);
+  const g = cv.getContext('2d'), P = [], EMIT = 1450, END = 2150, t0 = performance.now();
   let last = t0, hk = 0;
   haptic('impactOccurred', 'heavy');
   function frame(now) {
     const t = now - t0, dt = Math.min(40, now - last) / 16.7; last = now;
-    if (t < EMIT) {
-      const burst = t < 900 ? 1 : 1 - (t - 900) / (EMIT - 900);
+    if (t > 230 && t < EMIT) {
+      const burst = t < 950 ? 1 : 1 - (t - 950) / (EMIT - 950);
       noz.forEach((n, side) => {
-        for (let i = 0; i < Math.round(11 * burst * dt + 1); i++) {
-          const sp = 11 + Math.random() * 7, ang = -Math.PI / 2 + (Math.random() - .5) * .32 + (side ? -.06 : .06);
-          P.push({x: n.x + (Math.random() - .5) * 10, y: n.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0, max: 30 + Math.random() * 22, s: 14 + Math.random() * 10});
+        for (let i = 0; i < Math.round(4 * burst * dt + .5); i++) {
+          const sp = 9 + Math.random() * 5, ang = -Math.PI / 2 + (Math.random() - .5) * .38 + (side ? -.05 : .05);
+          P.push({x: n.x + (Math.random() - .5) * 8, y: n.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0, max: 34 + Math.random() * 18, s: 13 + Math.random() * 9});
         }
       });
-      if (now - hk > 160) { hk = now; haptic('impactOccurred', 'medium'); }
+      if (now - hk > 150) { hk = now; haptic('impactOccurred', 'medium'); }
     }
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
     for (let i = P.length - 1; i >= 0; i--) {
       const p = P[i]; p.life += dt;
       if (p.life >= p.max) { P.splice(i, 1); continue; }
-      p.vx *= Math.pow(.965, dt); p.vy = p.vy * Math.pow(.955, dt) - .16 * dt; p.vx += (Math.random() - .5) * .6 * dt;
+      p.vx *= Math.pow(.96, dt); p.vy = p.vy * Math.pow(.95, dt) - .1 * dt; p.vx += Math.sin((p.life + i) * .5) * .35 * dt;
       p.x += p.vx * dt; p.y += p.vy * dt;
-      const k = p.life / p.max, sz = p.s * (1 + k * 2.6);
-      g.globalAlpha = (1 - k) * (k < .08 ? k / .08 : 1) * .9;
-      g.drawImage(spr, p.x - sz / 2, p.y - sz / 2, sz, sz);
     }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const rad = p => { const k = p.life / p.max; return p.s * (k < .12 ? .5 + k / .12 * .5 : 1 + (k - .12) * .9); };
+    // дым: старые языки — серые клубы с контуром
+    [['#1a0a04', 3.5], ['#6d6670', 0], ['#9a939c', -4]].forEach(([c, add]) => {
+      g.fillStyle = c; g.beginPath();
+      P.forEach(p => { if (p.life / p.max > .78) { const rr = Math.max(1, rad(p) + add); g.moveTo(p.x + rr, p.y); g.arc(p.x, p.y, rr, 0, 7); } });
+      g.fill();
+    });
+    FLAME.forEach(([c, mul, add, until]) => {
+      g.fillStyle = c; g.beginPath();
+      P.forEach(p => {
+        const k = p.life / p.max; if (k > .78 || k > until + .3) return;
+        const rr = Math.max(1, rad(p) * mul * (1 - Math.max(0, k - until) * 2.2) + add); g.moveTo(p.x + rr, p.y); g.arc(p.x, p.y, rr, 0, 7);
+      });
+      g.fill();
+    });
     if (t < END || P.length) requestAnimationFrame(frame);
-    else { cv.remove(); }
+    else cv.remove();
     if (t > EMIT && !cans[0].classList.contains('out')) { cans.forEach(c => c.classList.add('out')); setTimeout(() => cans.forEach(c => c.remove()), 400); }
   }
   requestAnimationFrame(frame);
@@ -1197,13 +1241,19 @@ function dropShow() {
   const els = [...document.querySelectorAll('#mlist .total, #mlist .mrow')];
   if (!els.length) return;
   els.forEach((el, i) => { el.style.animationDelay = Math.min(i, 8) * 85 + 'ms'; el.classList.add('drop'); });
-  const land = i => Math.min(i, 8) * 85 + 62 * 6.4;  // момент удара: 64% от 620 мс
+  const land = i => Math.min(i, 8) * 85 + 70 * 5.6;  // момент удара: 56% от 700 мс
   setTimeout(() => {
     document.body.classList.add('quake'); haptic('impactOccurred', 'heavy');
+    const r0 = els[0].getBoundingClientRect();
     crackAt(els.slice(0, 3).map(el => el.getBoundingClientRect()));
+    pow(innerWidth / 2, r0.top - 10, 'БАБАХ!', '#ff8a1a');
     setTimeout(() => document.body.classList.remove('quake'), 560);
   }, land(0));
-  els.slice(1, 6).forEach((el, i) => setTimeout(() => haptic('impactOccurred', 'light'), land(i + 1)));
+  els.slice(0, 6).forEach((el, i) => setTimeout(() => {
+    const r = el.getBoundingClientRect();
+    if (i) haptic('impactOccurred', 'light');
+    if (r.bottom < innerHeight) puffs(r.left + r.width / 2, r.bottom - 4, i ? 4 : 8, r.width * .9);
+  }, land(i)));
   setTimeout(() => els.forEach(el => { el.classList.remove('drop'); el.style.animationDelay = ''; }), land(els.length) + 400);
 }
 function crackAt(rects) {
@@ -1218,8 +1268,8 @@ function crackAt(rects) {
       d += ` L${px.toFixed(1)} ${py.toFixed(1)}`;
       if (depth && Math.random() < .3) ray(px, py, a + (Math.random() < .5 ? -1 : 1) * (.5 + Math.random() * .5), len * .4, w * .6, depth - 1);
     }
-    paths += `<path d="${d}" stroke="#2a0d02" stroke-width="${(w + 2.5).toFixed(1)}" stroke-opacity=".8" stroke-dasharray="${tot.toFixed(0)}" style="--len:${tot.toFixed(0)}"/>` +
-      `<path d="${d}" stroke="#ffb35c" stroke-width="${w.toFixed(1)}" stroke-dasharray="${tot.toFixed(0)}" style="--len:${tot.toFixed(0)}"/>`;
+    paths += `<path d="${d}" stroke="#ffe0b0" stroke-width="${(w * 2.4 + 3).toFixed(1)}" stroke-opacity=".55" stroke-dasharray="${tot.toFixed(0)}" style="--len:${tot.toFixed(0)}"/>` +
+      `<path d="${d}" stroke="#0b0806" stroke-width="${(w * 2.4).toFixed(1)}" stroke-dasharray="${tot.toFixed(0)}" style="--len:${tot.toFixed(0)}"/>`;
   };
   rects.forEach((r, j) => {
     const cx = r.left + r.width * (.3 + Math.random() * .4), cy = Math.min(H - 60, r.bottom), n = j ? 5 : 8;
@@ -1244,32 +1294,22 @@ function boltShow() {
 }
 function strike(tx, ty) {
   const W = innerWidth, H = innerHeight, NS = 'http://www.w3.org/2000/svg';
-  const sx = Math.max(20, Math.min(W - 20, tx + (Math.random() - .5) * 160));
-  const mid = (a, b, d, out) => {  // ломаная молнии: смещение середины
-    if (d === 0) { out.push(b); return; }
-    const mx = (a[0] + b[0]) / 2 + (Math.random() - .5) * Math.hypot(b[0] - a[0], b[1] - a[1]) * .32, my = (a[1] + b[1]) / 2;
-    mid(a, [mx, my], d - 1, out); mid([mx, my], b, d - 1, out);
-  };
-  const pts = [[sx, -10]]; mid([sx, -10], [tx, ty], 5, pts);
-  const path = p => 'M' + p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L');
-  let br = '';
-  for (let k = 0; k < 2; k++) {
-    const s0 = pts[8 + Math.floor(Math.random() * (pts.length - 16))], bp = [s0];
-    mid(s0, [s0[0] + (Math.random() - .5) * 140, s0[1] + 60 + Math.random() * 90], 3, bp);
-    br += `<path d="${path(bp)}" stroke="#d8eeff" stroke-width="1.4" fill="none" opacity=".8"/>`;
+  // классическая мультяшная молния: широкий зигзаг-лента от верха экрана к экспрессу, жёлтая с чёрной обводкой
+  const sx = Math.max(30, Math.min(W - 30, tx + (Math.random() - .5) * 120)), n = 6, L = [], R = [];
+  for (let i = 0; i <= n; i++) {
+    const k = i / n, x = sx + (tx - sx) * k + (i % 2 ? 1 : -1) * (i && i < n ? 26 : 0), y = -20 + (ty + 20) * k, w = 15 * (1 - k * .8);
+    L.push([x - w, y]); R.push([x + w, y]);
   }
+  const poly = L.concat(R.reverse(), [[tx, ty + 18]]).map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
   const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'bolt'); sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  sv.innerHTML = `<path d="${path(pts)}" stroke="#7fbfff" stroke-width="7" stroke-opacity=".45" fill="none" stroke-linejoin="round"/>
-    <path d="${path(pts)}" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linejoin="round"/>${br}`;
+  sv.innerHTML = `<polygon points="${poly}" fill="#111" transform="translate(4 5)"/><polygon points="${poly}" fill="#ffe14a" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="${poly}" fill="none" stroke="#fffbe0" stroke-width="2" stroke-linejoin="round" transform="translate(-3 0)" opacity=".8"/>`;
   const fl = document.createElement('div'); fl.className = 'flash'; fl.style.setProperty('--fx', tx + 'px'); fl.style.setProperty('--fy', ty + 'px');
   document.body.append(fl, sv);
-  for (let i = 0; i < 12; i++) {
-    const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 60, sp = document.createElement('i'); sp.className = 'spark';
-    sp.style.left = tx + 'px'; sp.style.top = ty + 'px'; sp.style.setProperty('--sx', (Math.cos(a) * d).toFixed(0) + 'px'); sp.style.setProperty('--sy', (Math.sin(a) * d).toFixed(0) + 'px');
-    document.body.appendChild(sp); setTimeout(() => sp.remove(), 500);
-  }
+  stars(tx, ty + 10, 9);
+  pow(tx, ty - 34, 'БДЫЩ!', '#7fd8ff');
   haptic('impactOccurred', 'heavy');
-  setTimeout(() => { sv.remove(); fl.remove(); }, 450);
+  setTimeout(() => { sv.remove(); fl.remove(); }, 470);
 }
 
 function openItem(i) {
