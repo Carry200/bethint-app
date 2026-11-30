@@ -1080,7 +1080,7 @@ function viewMatches() {
   crestN = 0;
   const seg = `<h1>Матчи</h1><div class="lead">Данные на ${D.upd || '—'}</div><div class="seg">` +
     [['day', 'Матч дня', I.star], ['sel', 'Подборка', I.list], ['express', 'Экспрессы', I.link]].map(([k, t, i]) =>
-      `<button class="${sub === k ? 'on' : ''}" onclick="sub='${k}';viewMatches()">${D.a[k] ? i : I.lock}${t}</button>`).join('') + '</div>';
+      `<button class="${sub === k ? 'on' : ''}" onclick="sub='${k}';fxGo=1;viewMatches()">${D.a[k] ? i : I.lock}${t}</button>`).join('') + '</div>';
   const k = SUBK[sub], open = sub === 'day' ? D.a.day : (sub === 'sel' ? D.a.sel : D.a.express);
   $('#view').innerHTML = seg + (open ? budBar(k) : '') + '<div id="mlist"></div>';
   renderMList();
@@ -1132,15 +1132,20 @@ function fxSeen(kind, sig) {  // true — этот набор клиент уж�
   return false;
 }
 const reduceMotion = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+let fxGo = 1;  // анимация разрешена: при заходе на вкладку «Матчи» или переключении Матч дня / Подборка / Экспрессы
 function firstView() {
+  if (!fxGo) return;  // перерисовка из-за бюджета или фонового обновления — без анимации
+  fxGo = 0;
   if (reduceMotion()) return;
+  const admin = D.u && D.u.r === 'admin';  // админу — всегда, клиентам — только при первом показе нового набора
+  const seen = (kind, sig) => !admin && fxSeen(kind, sig);
   if (sub === 'day' && D.a.day) {
     const b = D.m.find(x => x.b) || D.m[0], el = document.querySelector('#mlist .mc');
-    if (b && el && !fxSeen('day', b.n + '|' + b.l)) setTimeout(() => fireShow(el), 120);
+    if (b && el && !seen('day', b.n + '|' + b.l)) setTimeout(() => fireShow(el), 120);
   } else if (sub === 'sel' && D.a.sel && D.m.length) {
-    if (!fxSeen('sel', D.m.map(x => x.n + x.l).join('|'))) dropShow();
+    if (!seen('sel', D.m.map(x => x.n + x.l).join('|'))) dropShow();
   } else if (sub === 'express' && D.a.express && D.x.length) {
-    if (!fxSeen('exp', D.x.map(x => x.t + ':' + x.lg.map(l => l[0] + l[1]).join(',')).join('|'))) boltShow();
+    if (!seen('exp', D.x.map(x => x.t + ':' + x.lg.map(l => l[0] + l[1]).join(',')).join('|'))) boltShow();
   }
 }
 
@@ -1858,6 +1863,7 @@ function show(t, anchor) {
   if (spinning) return;
   cancelAnimationFrame(raf);
   document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.dataset.t === t));
+  if (t === 'matches') fxGo = 1;
   ({matches: viewMatches, me: () => viewMe(anchor), wheel: viewWheel, stats: viewStats})[t]();
   if (!anchor) scrollTo(0, 0);
   haptic('selectionChanged');
