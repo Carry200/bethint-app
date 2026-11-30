@@ -503,10 +503,6 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 @keyframes spark{0%{transform:translate(0,0) scale(.3) rotate(0)}60%{opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(1) rotate(180deg);opacity:0}}
 .puff{position:fixed;z-index:58;pointer-events:none;border-radius:50%;background:#f3eee8;border:3px solid #1a1410;animation:puff .6s ease-out forwards}
 @keyframes puff{0%{transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}100%{transform:translate(calc(-50% + var(--px)),calc(-50% + var(--py))) scale(1.25);opacity:0}}
-.pow{position:fixed;z-index:64;pointer-events:none;width:170px;height:110px;margin:-55px 0 0 -85px;display:grid;place-items:center;animation:pow .85s cubic-bezier(.2,1.5,.4,1) forwards}
-.pow svg{position:absolute;inset:0;width:100%;height:100%}
-.pow b{position:relative;font:900 25px/1 Unbounded,Onest,sans-serif;color:#fff;letter-spacing:.5px;-webkit-text-stroke:5px #111;paint-order:stroke fill;transform:rotate(-6deg)}
-@keyframes pow{0%{transform:scale(0) rotate(-20deg)}30%{transform:scale(1.18) rotate(4deg)}45%{transform:scale(.95) rotate(-2deg)}55%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.05);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mrow.drop,.total.drop,.cp.zap,.mc.blaze{animation:none}.cp.hid{opacity:1;transform:none}}
 </style>
 </head>
@@ -1122,7 +1118,7 @@ function renderMList() {
 }
 
 // ---------- анимации первого показа: огонь (Матч дня), падение с землетрясением (Подборка), молнии (Экспрессы) ----------
-const FXK = 'bh_fx_seen_v2';  // v2 — мультяшные анимации: показываем ещё раз всем
+const FXK = 'bh_fx_seen_v3';  // v3 — огонь как на факеле: показываем ещё раз всем
 let fxMem = {};
 function fxSeen(kind, sig) {  // true — этот набор клиент уже видел; иначе запоминаем и показываем анимацию
   let st = fxMem;
@@ -1146,14 +1142,6 @@ function firstView() {
 }
 
 // --- общие мультяшные детали: надпись во взрывной звезде, клубы пыли, звёздочки ---
-function pow(x, y, text, fill) {
-  const d = document.createElement('div'); d.className = 'pow';
-  d.style.left = Math.max(90, Math.min(innerWidth - 90, x)) + 'px'; d.style.top = Math.max(70, y) + 'px';
-  let pts = '';
-  for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, r = i % 2 ? 34 : 54; pts += `${(85 + Math.cos(a) * r * 1.5).toFixed(1)},${(55 + Math.sin(a) * r).toFixed(1)} `; }
-  d.innerHTML = `<svg viewBox="0 0 170 110"><polygon points="${pts}" fill="#111" transform="translate(3 4)"/><polygon points="${pts}" fill="${fill}" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg><b>${text}</b>`;
-  document.body.appendChild(d); setTimeout(() => d.remove(), 900);
-}
 function puffs(x, y, n, spread) {
   for (let i = 0; i < n; i++) {
     const p = document.createElement('i'), sz = 30 + Math.random() * 28, side = i % 2 ? 1 : -1;
@@ -1181,8 +1169,43 @@ const CANNON = `<svg viewBox="0 0 54 66" overflow="visible"><g stroke="#111" str
   <rect x="9" y="6" width="36" height="12" rx="5" fill="#ff5a3c"/></g>
   <ellipse cx="27" cy="8" rx="13" ry="3.5" fill="#111"/><path d="M17 17v30" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
   <circle cx="20" cy="57" r="2" fill="#ffd93a"/><circle cx="34" cy="57" r="2" fill="#ffd93a"/></svg>`;
-// слои пламени снизу вверх: контур, красный, оранжевый, жёлтый, белая сердцевина (у старых языков внутренние слои пропадают)
-const FLAME = [['#1a0a04', 1, 3.5, 1], ['#e8301c', 1, 0, 1], ['#ff8a1a', .74, 0, .72], ['#ffd93a', .5, 0, .5], ['#fff8d0', .26, 0, .3]];
+// Пламя как на рисованном факеле: вложенные слои (тёмно-красная кайма → красный → оранжевый → светло-оранжевый → жёлтый),
+// языки — капли с острыми изогнутыми кончиками, белые блики и отлетающие огненные капли.
+const FL_LAYERS = [['#8f0f07', 1.08], ['#d92a17', .94], ['#f26a1b', .78], ['#f9a32c', .6], ['#ffd23a', .44], ['#fff27a', .27]];
+const FL_TONGUES = [[0, 1, .42, 0], [-.5, .74, .34, 1.7], [.48, .8, .34, 3.1], [-.22, .92, .38, 4.4], [.26, .88, .36, 5.6], [-.82, .5, .26, 2.3], [.8, .56, .26, .9], [0, .62, .5, 6.3]];
+function tongue(g, x, by, bw, hh, bend) {  // язык пламени: широкое основание, острый кончик, загнутый в сторону
+  const tx = x + bend, ty = by - hh;
+  g.moveTo(x - bw, by);
+  g.bezierCurveTo(x - bw * 1.7, by - hh * .42, tx - bw * .7 + bend * .2, ty + hh * .34, tx, ty);
+  g.bezierCurveTo(tx + bw * .45, ty + hh * .36, x + bw * 1.7, by - hh * .36, x + bw, by);
+  g.quadraticCurveTo(x, by + bw * 1.1, x - bw, by);
+}
+function drawFlame(g, cx, by, w, h, t, seed) {
+  if (h < 4) return;
+  FL_LAYERS.forEach(([col, sc], li) => {
+    g.fillStyle = col; g.beginPath();
+    FL_TONGUES.forEach(([dx, hf, wf, ph]) => {
+      const fl = 1 + Math.sin(t * 9 + ph * 2.3 + seed) * .08 + Math.sin(t * 15.7 + ph + seed) * .05;
+      const hh = h * hf * sc * fl, bw = w * wf * (.55 + sc * .45);
+      const bend = (Math.sin(t * 5.3 + ph + seed) * .45 + Math.sin(t * 2.1 + seed) * .2) * w * .55 * (1.1 - sc * .4);
+      tongue(g, cx + dx * w * .7 * sc, by - (1 - sc) * h * .05, bw, hh, bend);
+    });
+    g.fill();
+    if (li === 0) { g.strokeStyle = '#5a0803'; g.lineWidth = 2.5; g.stroke(); }
+  });
+  g.fillStyle = 'rgba(255,255,255,.78)';  // блики, как на рисунке
+  [[-.3, .55, 7, 4.5, 1], [.28, .38, 6, 3.5, 2.2], [-.08, .78, 4.5, 3, 3.7]].forEach(([dx, hy, rx, ry, ph]) => {
+    const x = cx + dx * w + Math.sin(t * 5.3 + ph + seed) * w * .12, y = by - h * hy;
+    g.beginPath(); g.ellipse(x, y, rx * (w / 40), ry * (w / 40), -.5, 0, 7); g.fill();
+  });
+}
+function drop(g, x, y, sz, ang, a) {  // отлетающая огненная капля
+  g.save(); g.translate(x, y); g.rotate(ang); g.globalAlpha = a;
+  g.beginPath(); g.moveTo(0, -sz * 1.6); g.bezierCurveTo(sz * .9, -sz * .4, sz * .8, sz * .8, 0, sz * .9); g.bezierCurveTo(-sz * .8, sz * .8, -sz * .9, -sz * .4, 0, -sz * 1.6);
+  g.fillStyle = '#e8361d'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#7a0b04'; g.stroke();
+  g.beginPath(); g.ellipse(-sz * .15, sz * .1, sz * .35, sz * .5, 0, 0, 7); g.fillStyle = '#ff9a2a'; g.fill();
+  g.restore();
+}
 function fireShow(card) {
   if (!card.isConnected) return;
   const r = card.getBoundingClientRect(), H = innerHeight, W = innerWidth, dpr = Math.min(2, devicePixelRatio || 1);
@@ -1191,47 +1214,28 @@ function fireShow(card) {
   const cans = noz.map(n => { const d = document.createElement('div'); d.className = 'cannon'; d.style.left = n.x + 'px'; d.style.top = (n.y - 2) + 'px'; d.innerHTML = CANNON; return d; });
   document.body.append(cv, ...cans);
   card.classList.add('blaze');
-  setTimeout(() => pow((r.left + r.right) / 2, Math.max(r.top + 40, 120), 'ПЫЩ-ПЫЩ!', '#ffd93a'), 260);
-  const g = cv.getContext('2d'), P = [], EMIT = 1450, END = 2150, t0 = performance.now();
+  const g = cv.getContext('2d'), D0 = [], t0 = performance.now(), ON = 230, FULL = 520, OFF = 1500, END = 1950;
+  const HMAX = Math.min(250, noz[0].y - 70);
   let last = t0, hk = 0;
   haptic('impactOccurred', 'heavy');
   function frame(now) {
-    const t = now - t0, dt = Math.min(40, now - last) / 16.7; last = now;
-    if (t > 230 && t < EMIT) {
-      const burst = t < 950 ? 1 : 1 - (t - 950) / (EMIT - 950);
-      noz.forEach((n, side) => {
-        for (let i = 0; i < Math.round(4 * burst * dt + .5); i++) {
-          const sp = 9 + Math.random() * 5, ang = -Math.PI / 2 + (Math.random() - .5) * .38 + (side ? -.05 : .05);
-          P.push({x: n.x + (Math.random() - .5) * 8, y: n.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0, max: 34 + Math.random() * 18, s: 13 + Math.random() * 9});
-        }
-      });
-      if (now - hk > 150) { hk = now; haptic('impactOccurred', 'medium'); }
-    }
-    for (let i = P.length - 1; i >= 0; i--) {
-      const p = P[i]; p.life += dt;
-      if (p.life >= p.max) { P.splice(i, 1); continue; }
-      p.vx *= Math.pow(.96, dt); p.vy = p.vy * Math.pow(.95, dt) - .1 * dt; p.vx += Math.sin((p.life + i) * .5) * .35 * dt;
-      p.x += p.vx * dt; p.y += p.vy * dt;
-    }
+    const t = now - t0, dt = Math.min(40, now - last) / 16.7, ts = t / 1000; last = now;
+    // высота струи: быстро вырастает, держится, опадает
+    const k = t < ON ? 0 : t < FULL ? (t - ON) / (FULL - ON) : t < OFF ? 1 : Math.max(0, 1 - (t - OFF) / (END - OFF - 100));
+    const ease = 1 - Math.pow(1 - k, 3), h = HMAX * ease * (t < FULL ? 1 + Math.sin(ts * 30) * .04 : 1), w = 46 + 20 * ease;
+    if (k > .3 && Math.random() < .55 * dt) noz.forEach((n, side) => D0.push({x: n.x + (Math.random() - .5) * w, y: n.y - h * (.35 + Math.random() * .55),
+      vx: (side ? -1 : 1) * (.5 + Math.random() * 2.2) * (Math.random() < .5 ? -1 : 1), vy: -2 - Math.random() * 3, s: 3 + Math.random() * 4, life: 0, max: 26 + Math.random() * 20, a: Math.random() * 6}));
+    if (k > .5 && now - hk > 160) { hk = now; haptic('impactOccurred', 'medium'); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const rad = p => { const k = p.life / p.max; return p.s * (k < .12 ? .5 + k / .12 * .5 : 1 + (k - .12) * .9); };
-    // дым: старые языки — серые клубы с контуром
-    [['#1a0a04', 3.5], ['#6d6670', 0], ['#9a939c', -4]].forEach(([c, add]) => {
-      g.fillStyle = c; g.beginPath();
-      P.forEach(p => { if (p.life / p.max > .78) { const rr = Math.max(1, rad(p) + add); g.moveTo(p.x + rr, p.y); g.arc(p.x, p.y, rr, 0, 7); } });
-      g.fill();
-    });
-    FLAME.forEach(([c, mul, add, until]) => {
-      g.fillStyle = c; g.beginPath();
-      P.forEach(p => {
-        const k = p.life / p.max; if (k > .78 || k > until + .3) return;
-        const rr = Math.max(1, rad(p) * mul * (1 - Math.max(0, k - until) * 2.2) + add); g.moveTo(p.x + rr, p.y); g.arc(p.x, p.y, rr, 0, 7);
-      });
-      g.fill();
-    });
-    if (t < END || P.length) requestAnimationFrame(frame);
+    noz.forEach((n, i) => drawFlame(g, n.x, n.y + 4, w, h, ts, i * 2.7));
+    for (let i = D0.length - 1; i >= 0; i--) {
+      const p = D0[i]; p.life += dt; if (p.life >= p.max) { D0.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy *= Math.pow(.97, dt); p.a += .08 * dt;
+      drop(g, p.x, p.y, p.s * (1 - p.life / p.max * .5), Math.sin(p.a) * .5 + (p.vx > 0 ? .3 : -.3), 1 - p.life / p.max);
+    }
+    if (t < END || D0.length) requestAnimationFrame(frame);
     else cv.remove();
-    if (t > EMIT && !cans[0].classList.contains('out')) { cans.forEach(c => c.classList.add('out')); setTimeout(() => cans.forEach(c => c.remove()), 400); }
+    if (t > OFF + 250 && !cans[0].classList.contains('out')) { cans.forEach(c => c.classList.add('out')); setTimeout(() => cans.forEach(c => c.remove()), 400); }
   }
   requestAnimationFrame(frame);
 }
@@ -1244,9 +1248,7 @@ function dropShow() {
   const land = i => Math.min(i, 8) * 85 + 70 * 5.6;  // момент удара: 56% от 700 мс
   setTimeout(() => {
     document.body.classList.add('quake'); haptic('impactOccurred', 'heavy');
-    const r0 = els[0].getBoundingClientRect();
     crackAt(els.slice(0, 3).map(el => el.getBoundingClientRect()));
-    pow(innerWidth / 2, r0.top - 10, 'БАБАХ!', '#ff8a1a');
     setTimeout(() => document.body.classList.remove('quake'), 560);
   }, land(0));
   els.slice(0, 6).forEach((el, i) => setTimeout(() => {
@@ -1307,7 +1309,6 @@ function strike(tx, ty) {
   const fl = document.createElement('div'); fl.className = 'flash'; fl.style.setProperty('--fx', tx + 'px'); fl.style.setProperty('--fy', ty + 'px');
   document.body.append(fl, sv);
   stars(tx, ty + 10, 9);
-  pow(tx, ty - 34, 'БДЫЩ!', '#7fd8ff');
   haptic('impactOccurred', 'heavy');
   setTimeout(() => { sv.remove(); fl.remove(); }, 470);
 }
