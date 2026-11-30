@@ -766,13 +766,14 @@ const FEAT = {day: 'Матч дня', sel: 'Подборка', express: 'Экс�
 const RANKS = [['Дерево', 0, '#b07a45'], ['Медь', 3, '#e8893a'], ['Серебро', 8, '#dfe5ef'], ['Золото', 15, '#ffcf3a'],
   ['Платина', 25, '#93e6f7'], ['Изумруд', 40, '#2bd96b'], ['Рубин', 60, '#ff3d6e']];
 const RANK_COINS = ['', '1 бронзовая', '2 бронзовые', '1 серебряная', '2 серебряные', '1 золотая', '2 золотые'];
-const W = {
-  1: {coin: 'b', name: 'Бронзовое', ranks: 'Дерево, Медь, Серебро', s: [['Пусто', '', 0, 12], ['+1 день Экспрессов', 'express', 1, 15], ['+2 дня Матча дня', 'day', 2, 12], ['Пусто', '', 0, 12],
-      ['+1 день Подборки', 'sel', 1, 13], ['+1 день Экспрессов', 'express', 1, 15], ['Пусто', '', 0, 12], ['+3 дня Матча дня', 'day', 3, 9]]},
-  2: {coin: 's', name: 'Серебряное', ranks: 'Золото, Платина', s: [['Пусто', '', 0, 8.75], ['+2 дня Подборки', 'sel', 2, 10], ['Пусто', '', 0, 8.75], ['+1 день Подборки + МД', 'sel_day', 1, 8],
-      ['+1 день «Все»', 'all', 1, 5], ['Пусто', '', 0, 8.75], ['+2 дня Экспрессов', 'express', 2, 13], ['+3 дня Матча дня', 'day', 3, 11], ['Пусто', '', 0, 8.75], ['+1 день Экспрессов', 'express', 1, 18]]},
-  3: {coin: 'g', name: 'Золотое', ranks: 'Изумруд, Рубин', s: [['+3 дня «Все»', 'all', 3, 7], ['Пусто', '', 0, 13], ['+3 дня «Все»', 'all', 3, 7], ['Пусто', '', 0, 13], ['+3 дня «Все»', 'all', 3, 7],
-      ['Пусто', '', 0, 13], ['+3 дня «Все»', 'all', 3, 7], ['Пусто', '', 0, 13], ['+3 дня «Все»', 'all', 3, 7], ['Пусто', '', 0, 13]]}};
+const W = {  // веса — проценты; шанс на приз: бронзовое 52%, серебряное 50%, золотое 25%
+  1: {coin: 'b', name: 'Бронзовое', ranks: 'Дерево, Медь, Серебро', s: [['Пусто', '', 0, 16], ['+1 день Экспрессов', 'express', 1, 12], ['+2 дня Матча дня', 'day', 2, 10], ['Пусто', '', 0, 16],
+      ['+1 день Подборки', 'sel', 1, 11], ['+1 день Экспрессов', 'express', 1, 12], ['Пусто', '', 0, 16], ['+3 дня Матча дня', 'day', 3, 7]]},
+  2: {coin: 's', name: 'Серебряное', ranks: 'Золото, Платина', s: [['Пусто', '', 0, 12.5], ['+2 дня Подборки', 'sel', 2, 7.5], ['Пусто', '', 0, 12.5], ['+1 день Подборки + МД', 'sel_day', 1, 6],
+      ['+1 день «Все»', 'all', 1, 4], ['Пусто', '', 0, 12.5], ['+2 дня Экспрессов', 'express', 2, 10], ['+3 дня Матча дня', 'day', 3, 8.5], ['Пусто', '', 0, 12.5], ['+1 день Экспрессов', 'express', 1, 14]]},
+  3: {coin: 'g', name: 'Золотое', ranks: 'Изумруд, Рубин', s: [['+3 дня «Все»', 'all', 3, 5], ['Пусто', '', 0, 15], ['+3 дня «Все»', 'all', 3, 5], ['Пусто', '', 0, 15], ['+3 дня «Все»', 'all', 3, 5],
+      ['Пусто', '', 0, 15], ['+3 дня «Все»', 'all', 3, 5], ['Пусто', '', 0, 15], ['+3 дня «Все»', 'all', 3, 5], ['Пусто', '', 0, 15]]}};
+const cnum = v => String(Math.round((+v || 0) * 10) / 10).replace('.', ',');  // монеты бывают дробными: 0,1 за ставку
 const COIN = {b: 'бронзовая', s: 'серебряная', g: 'золотая'};
 const SC = {express: ['#5fdcff', '#2f5bff'], day: ['#ffb23f', '#f0364f'], sel: ['#4ff0a0', '#08926f'], sel_day: ['#c9a0ff', '#5f2ff0'], all: ['#ffe36b', '#ff7a1a'], '': ['#3a3532', '#151312']};
 const ABBR = {day: 'МД', express: 'ЭКС', sel: 'ПОД', sel_day: 'П+МД', all: 'ВСЕ'};
@@ -814,7 +815,7 @@ async function addStat(k, btn, kind) {  // добавляем в статист�
     applyD(r.d);
     const it = D.m.find(x => x.k === k) || D.x.find(x => x.k === k); if (it) it.ad = 1;
     haptic('notificationOccurred', 'success');
-    toastMsg(r.added ? 'Матч добавлен в статистику' : 'Этот матч уже в статистике');
+    toastMsg(r.added ? 'Матч добавлен в статистику' + (r.bonus ? ' · ' + r.bonus : '') : 'Этот матч уже в статистике');
     if (btn) { btn.classList.add('done'); btn.innerHTML = I.check + 'В статистике'; }
   } catch (e) {
     haptic('notificationOccurred', 'error');
@@ -1173,7 +1174,7 @@ function viewWheel() {
   const c = u.c || {b: 0, s: 0, g: 0};
   const ls = D.ls && !seen(D.ls.id) ? D.ls : null;
   if (!wsel) wsel = ls ? ls.w : (u.wh || 1);
-  const w = W[wsel], have = c[w.coin] || 0;
+  const w = W[wsel], bal = c[w.coin] || 0, have = bal >= 1 ? Math.floor(bal) : 0;
   const rows = [];
   let emp = 0, empN = 0;
   w.s.forEach(x => { if (x[1]) rows.push(x); else { emp += x[3]; empN++; } });
@@ -1186,13 +1187,14 @@ function viewWheel() {
   <div class="coinsel">${[1, 2, 3].map(k => {
     const n = c[W[k].coin] || 0;
     return `<div class="copt ${wsel === k ? 'on' : ''}" data-k="${k}" onclick="pickWheel(${k})" role="button" tabindex="0">${u.wh === k ? '<span class="mine">ваш уровень</span>' : ''}
-      <div class="coinw">${coinSVG(W[k].coin)}</div><b>${W[k].name}</b><small>${W[k].ranks}</small><span class="cnt ${n ? 'has' : ''}">× ${n}</span></div>`;
+      <div class="coinw">${coinSVG(W[k].coin)}</div><b>${W[k].name}</b><small>${W[k].ranks}</small><span class="cnt ${n >= 1 ? 'has' : ''}">× ${cnum(n)}</span></div>`;
   }).join('')}</div>
   <div class="arena"><div class="wheelbox">${wheelSVG(wsel)}</div></div>
   ${last && !ls ? `<div class="lastspin">Прошлый прокрут: <b>${last[1] ? last[0] : 'пусто'}</b></div>` : ''}
   <button class="btn ${have ? 'hot' : ''}" id="spinbtn" ${have ? `onclick="spinNow()"` : 'disabled'}>${have
     ? `${I.bolt}Крутить · монет: ${have}`
-    : `${I.lock}Нужна ${COIN[w.coin]} монета`}</button>
+    : `${I.lock}Нужна ${COIN[w.coin]} монета${bal ? ' · есть ' + cnum(bal) : ''}`}</button>
+  <div class="hint" style="margin-top:10px">${I.info}<span>За каждую ставку, добавленную в статистику, — +0,1 монеты вашего колеса (до 1 монеты в день).</span></div>
   <div class="sect"><h2>Шансы</h2><span>${w.s.length} секторов</span></div>
   <div class="panel"><div class="odds">${rows.map((r, j) => {
     const col = r[1] ? (wsel === 3 ? ['#ffe98f', '#e3a41c'] : (j % 2 ? WBLUE : WRED)) : WEMPTY;
