@@ -33,10 +33,10 @@ body{--top-safe:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-a
 @keyframes drift2{to{transform:translate(-30vw,30vh) scale(.9)}}
 @keyframes drift3{to{transform:translate(35vw,-25vh) scale(1.2)}}
 @keyframes drift4{to{transform:translate(-25vw,-30vh) scale(1.1)}}
-.aura .fl{position:absolute;bottom:-80px;will-change:transform;animation:floatUp linear infinite;color:var(--fc)}
-.aura .fl svg{width:100%;height:100%;display:block;animation:spinSlow linear infinite;animation-duration:inherit}
-@keyframes floatUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),calc(-100vh - 160px),0)}}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
+.aura .fl{position:absolute;bottom:-90px;will-change:transform;animation:floatUp linear infinite;color:var(--fc)}
+.aura .fl svg{width:100%;height:100%;display:block;overflow:visible;animation:sway ease-in-out infinite alternate}
+@keyframes floatUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),calc(-100vh - 180px),0)}}
+@keyframes sway{from{transform:rotate(var(--r0)) scale(.96)}to{transform:rotate(var(--r1)) scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.aura .fl{display:none}}
 svg.i{width:20px;height:20px;flex:none;display:block}
 button{font-family:inherit}
@@ -785,23 +785,40 @@ function openBot(arg) {  // бот получит /start <arg>
   if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 300); }
   else location.href = link;
 }
+// Запросы к боту. Кто спрашивает, бот узнаёт по подписи Telegram (initData), а если приложение открыто кнопкой
+// в нижней клавиатуре чата (там Telegram подпись не передаёт) — по подписанному коду клиента из адреса (D.tk).
+const apiOk = () => !!(D.api && ((tg && tg.initData) || D.tk));
+async function api(path, extra, ms = 9000) {
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const body = Object.assign({initData: (tg && tg.initData) || '', tk: D.tk || ''}, extra || {});
+    const resp = await fetch(D.api + path, {method: 'POST', body: JSON.stringify(body), signal: ctrl.signal});
+    return await resp.json();
+  } finally { clearTimeout(t); }
+}
+function applyD(d) {  // свежие данные от бота
+  if (!d) return;
+  const keep = D.api;
+  Object.assign(D, d); D.api = d.api || keep;
+  D.m = D.m || []; D.x = D.x || []; D.a = D.a || {};
+}
+const netErr = e => e && (e.name === 'AbortError' || e instanceof TypeError) ? 'Бот не отвечает. Попробуйте ещё раз через минуту.' : ((e && e.message) || 'Ошибка');
 async function addStat(k, btn, kind) {  // добавляем в статистику через бота в фоне, приложение не закрывается
   if (btn && btn.disabled) return;
-  if (!(D.api && tg && tg.initData)) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
+  if (!apiOk()) { toastMsg('Нет связи с ботом. Откройте приложение заново кнопкой в боте.', 1); return; }
   const html = btn ? btn.innerHTML : '';
   if (btn) { btn.disabled = true; btn.innerHTML = 'Добавляю…'; }
   try {
-    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 8000);
-    const r = await (await fetch(D.api + '/api/stat', {method: 'POST', body: JSON.stringify({initData: tg.initData, k, kind}), signal: ctrl.signal})).json();
+    const r = await api('/api/stat', {k, kind});
     if (!r.ok) throw new Error(r.error || 'Не удалось добавить');
-    if (r.d) { const api = D.api; Object.assign(D, r.d); D.api = r.d.api || api; D.m = D.m || []; D.x = D.x || []; D.a = D.a || {}; }
+    applyD(r.d);
     const it = D.m.find(x => x.k === k) || D.x.find(x => x.k === k); if (it) it.ad = 1;
     haptic('notificationOccurred', 'success');
     toastMsg(r.added ? 'Матч добавлен в статистику' : 'Этот матч уже в статистике');
     if (btn) { btn.classList.add('done'); btn.innerHTML = I.check + 'В статистике'; }
   } catch (e) {
     haptic('notificationOccurred', 'error');
-    toastMsg(e.name === 'AbortError' || e instanceof TypeError ? 'Бот не отвечает. Попробуйте ещё раз через минуту.' : e.message, 1);
+    toastMsg(netErr(e), 1);
     if (btn) { btn.disabled = false; btn.innerHTML = html; }
   }
 }
@@ -946,8 +963,26 @@ function ticket(p, u) {
       <div class="state ${until ? 'on' : ''}" style="color:#fff"><i></i>${until ? 'Действует до ' + until : 'Не подключена'}</div>
     </div>
     <div class="stub">${until ? '<span class="on">активна</span>' : ''}<div class="price fit">${sp(P.p)}${NB}₽</div><div class="per">за 7 дней</div>
-      ${u.tb ? `<button class="buy" onclick="openBot('buy_${p}')">Неделя</button>
-      <button class="buy month" onclick="openBot('buy_${p}_m')">Месяц<small>${sp(P.p * 4)}${NB}₽</small></button>` : ''}</div></div>`;
+      ${u.tb ? `<button class="buy" onclick="buyPlan('${p}', 0, this)">Неделя</button>
+      <button class="buy month" onclick="buyPlan('${p}', 1, this)">Месяц<small>${sp(P.p * 4)}${NB}₽</small></button>` : ''}</div></div>`;
+}
+async function buyPlan(p, month, btn) {  // тестовая покупка (БЕТА) прямо в приложении
+  if (btn && btn.disabled) return;
+  if (!apiOk()) { openBot('buy_' + p + (month ? '_m' : '')); return; }
+  const html = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const r = await api('/api/buy', {plan: p, m: month ? 1 : 0});
+    if (!r.ok) throw new Error(r.error || 'Не удалось оформить');
+    applyD(r.d);
+    haptic('notificationOccurred', 'success');
+    toastMsg(r.msg || 'Подписка оформлена');
+    const y = scrollY; viewMe(); scrollTo(0, y);
+  } catch (e) {
+    haptic('notificationOccurred', 'error');
+    toastMsg(netErr(e), 1);
+    if (btn) { btn.disabled = false; btn.innerHTML = html; }
+  }
 }
 function viewMe(anchor) {
   const u = D.u;
@@ -1025,7 +1060,7 @@ function wheelSVG(w) {  // колесо с серебряным ободом
     <clipPath id="disc"><circle cx="${C}" cy="${C}" r="${RIN}"/></clipPath>
     <clipPath id="hubclip"><circle cx="${C}" cy="${C}" r="23"/></clipPath>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>`;
-  const WGOLD = ['#fff1a6', '#f2b828', '#a06c00'];
+  const WGOLD = ['#ffffb8', '#ffee00', '#a89600'];  // кислотный лимонно-неоновый
   let sec = '', txt = '', pi = 0;
   s.forEach((x, i) => {
     const d0 = i * a, d1 = d0 + a, [x0, y0] = pt(RIN, d0), [x1, y1] = pt(RIN, d1), k = x[1], id = `s${w}_${i}`;
@@ -1036,13 +1071,13 @@ function wheelSVG(w) {  // колесо с серебряным ободом
     const [e0x, e0y] = pt(RIN - 4, d0 + 1.2), [e1x, e1y] = pt(RIN - 4, d1 - 1.2);
     sec += `<path d="M${e0x} ${e0y}A${RIN - 4} ${RIN - 4} 0 0 1 ${e1x} ${e1y}" stroke="#fff" stroke-opacity="${empty ? .07 : .4}" stroke-width="2" fill="none"/>`;
     const [f0x, f0y] = pt(RIN - 14, d0 + 4), [f1x, f1y] = pt(RIN - 14, d1 - 4), [g0x, g0y] = pt(64, d0 + 9), [g1x, g1y] = pt(64, d1 - 9);
-    sec += `<path d="M${g0x} ${g0y}L${f0x} ${f0y}A${RIN - 14} ${RIN - 14} 0 0 1 ${f1x} ${f1y}L${g1x} ${g1y}" stroke="${gold && !empty ? '#5a3a00' : '#fff'}" stroke-opacity="${empty ? .05 : .16}" stroke-width="1" fill="none"/>`;
+    sec += `<path d="M${g0x} ${g0y}L${f0x} ${f0y}A${RIN - 14} ${RIN - 14} 0 0 1 ${f1x} ${f1y}L${g1x} ${g1y}" stroke="${gold && !empty ? '#4d4400' : '#fff'}" stroke-opacity="${empty ? .05 : .16}" stroke-width="1" fill="none"/>`;
     const m = d0 + a / 2;
     if (!empty) {
       const big = x[0].match(/\+(\d+)/)[1], t = ABBR[k], pw = 12 + t.length * 8.6;
-      const numFill = gold ? '#3a2400' : '#fff', pill = '#0b0908', pillTxt = '#ffbe7a';
+      const numFill = gold ? '#262000' : '#fff', pill = '#0b0908', pillTxt = '#ffbe7a';
       txt += `<g transform="rotate(${m} ${C} ${C})" text-anchor="middle">
-        <text x="${C}" y="${C - RIN + 44}" fill="${numFill}" font-family="Unbounded,Onest,sans-serif" font-size="28" font-weight="900" style="paint-order:stroke" stroke="${gold ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.28)'}" stroke-width="4">+${big}</text>
+        <text x="${C}" y="${C - RIN + 44}" fill="${numFill}" font-family="Unbounded,Onest,sans-serif" font-size="28" font-weight="900" style="paint-order:stroke" stroke="${gold ? 'rgba(255,255,210,.55)' : 'rgba(0,0,0,.28)'}" stroke-width="4">+${big}</text>
         <rect x="${C - pw / 2}" y="${C - RIN + 53}" width="${pw}" height="18" rx="9" fill="${pill}" stroke="#000" stroke-opacity=".25"/>
         <text x="${C}" y="${C - RIN + 66}" fill="${pillTxt}" font-family="Unbounded,Onest,sans-serif" font-size="10" font-weight="900">${t}</text></g>`;
     } else {
@@ -1173,21 +1208,22 @@ async function spinNow() {  // приз определяет бот: монет�
   if (spinning) return;
   haptic('impactOccurred', 'heavy');
   const b = $('#spinbtn');
-  if (!(D.api && tg && tg.initData)) {  // туннель к боту не запущен — крутим через чат
+  if (!apiOk()) {  // туннель к боту не запущен — крутим через чат
     b.disabled = true; b.textContent = 'Открываем бота…'; openBot('spin_' + wsel); return;
   }
   b.disabled = true; b.textContent = 'Крутим…';
   const w = wsel;
   let r;
   try {
-    const resp = await fetch(D.api + '/api/spin', {method: 'POST', body: JSON.stringify({initData: tg.initData, w})});
-    r = await resp.json();
+    r = await api('/api/spin', {w}, 12000);
   } catch (e) { r = {ok: false, error: 'Нет связи с ботом. Закройте приложение и откройте его снова кнопкой «Приложение» в боте.'}; }
   if (r.coins) D.u.c = r.coins;
   if (r.plans) D.u.pl = r.plans;
   if (!r.ok) {
     viewWheel();  // перерисовать с настоящим числом монет
-    if (tg.showAlert) tg.showAlert(r.error || 'Не получилось прокрутить колесо.'); return;
+    const t = r.error || 'Не получилось прокрутить колесо.';
+    if (tg && tg.showAlert) tg.showAlert(t); else toastMsg(t, 1);
+    return;
   }
   if (r.id) markSeen(r.id);
   spinTo(r.sector, () => { result(W[w].s[r.sector]); });
@@ -1283,10 +1319,12 @@ function betCard(e) {
 function viewStats() {
   if (!D.u) { $('#view').innerHTML = nouser; return; }
   crestN = 0;
-  const all = D.st || [], list = sflt === 'all' ? all : all.filter(e => e.k === sflt), s = sumOf(list), settled = s.w + s.l;
+  const all = D.st || [], list = sflt === 'all' ? all : all.filter(e => e.k === sflt);
+  const sa = D.sa || {}, cnt = k => sa[k] ? sa[k].n : (k === 'all' ? all : all.filter(e => e.k === k)).length;
+  const s = sa[sflt] || sumOf(list), settled = s.w + s.l;
   const tabs = [['all', 'Общая'], ['day', 'Матч дня'], ['sel', 'Подборка'], ['exp', 'Экспрессы']];
   let h = `<h1>Статистика</h1><div class="lead">${sflt === 'all' ? 'Все ставки, которые вы добавили' : 'Ставки из тарифа «' + SKIND[sflt][0] + '»'}</div>
-  <div class="sseg">${tabs.map(([k, t]) => `<button class="${sflt === k ? 'on' : ''}" onclick="sflt='${k}';viewStats()">${t}<i>${(n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'ставка' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'ставки' : 'ставок')))(k === 'all' ? all.length : all.filter(e => e.k === k).length)}</i></button>`).join('')}</div>
+  <div class="sseg">${tabs.map(([k, t]) => `<button class="${sflt === k ? 'on' : ''}" onclick="sflt='${k}';viewStats()">${t}<i>${(n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'ставка' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'ставки' : 'ставок')))(cnt(k))}</i></button>`).join('')}</div>
   <div class="sbig"><div class="lbl">Прибыль</div><div class="num ${s.pr > 0 ? 'ev-p' : (s.pr < 0 ? 'ev-n' : '')}">${rub(s.pr, s.pr !== 0)}</div>
     <div class="lbl" style="margin-top:4px">Поставлено в рассчитанных ставках: ${rub(s.st)}</div>
     <div class="wl">${settled ? `<i style="flex:${s.w};background:var(--pitch)"></i><i style="flex:${s.l};background:var(--red)"></i>` : '<i style="flex:1;background:rgba(255,255,255,.08)"></i>'}</div>
@@ -1297,14 +1335,15 @@ function viewStats() {
       <div><div class="lbl">Проиграли</div><div class="num ev-n">${s.l}</div></div>
       <div><div class="lbl">Возврат</div><div class="num">${s.v}</div></div>
       <div><div class="lbl">Ждут</div><div class="num" style="color:var(--gold)">${s.pe}</div></div></div></div>`;
-  const olds = all.filter(e => !SKIND[e.k]).length;
+  const olds = sa.old ? sa.old.n : all.filter(e => !SKIND[e.k]).length;
   if (sflt === 'all' && olds) h += `<div class="hint" style="margin:-2px 0 10px">${I.info}<span>${olds === 1 ? '1 ставка добавлена' : olds + ' ставки добавлены'} до разделения по тарифам — ${olds === 1 ? 'она учитывается' : 'они учитываются'} только в общей статистике.</span></div>`;
-  if (sflt === 'all' && all.length) {
-    h += `<div class="sect"><h2>По тарифам</h2></div><div class="kinds">${Object.entries(SKIND).map(([k, [t, ic]]) => { const q = sumOf(all.filter(e => e.k === k));
+  if (sflt === 'all' && cnt('all')) {
+    h += `<div class="sect"><h2>По тарифам</h2></div><div class="kinds">${Object.entries(SKIND).map(([k, [t, ic]]) => { const q = sa[k] || sumOf(all.filter(e => e.k === k));
       return `<div class="kd" onclick="sflt='${k}';viewStats();scrollTo(0,0)"><div class="kh">${ic}${t}</div><div class="num ${q.pr > 0 ? 'ev-p' : (q.pr < 0 ? 'ev-n' : '')}">${rub(q.pr, q.pr !== 0)}</div>
         <div class="lbl">${q.n ? `${q.w}–${q.l}${q.pe ? ' · ждут ' + q.pe : ''}` : 'ставок нет'}</div></div>`; }).join('')}</div>`;
   }
-  h += `<div class="sect"><h2>${sflt === 'all' ? 'Все ставки' : 'Ставки'}</h2><span>${list.length}</span></div>`;
+  h += `<div class="sect"><h2>${sflt === 'all' ? 'Все ставки' : 'Ставки'}</h2><span>${cnt(sflt)}</span></div>`;
+  if (cnt(sflt) > list.length) h += `<div class="hint" style="margin:-4px 0 12px">${I.info}<span>Показаны последние ${list.length} из ${cnt(sflt)} — итоги выше посчитаны по всем ставкам.</span></div>`;
   h += list.length ? list.map(betCard).join('') : `<div class="panel empty">Здесь пока пусто.<br>Нажмите «Добавить в статистику» под матчем${sflt === 'exp' ? ' или экспрессом' : ''} во вкладке «Матчи».</div>`;
   $('#view').innerHTML = h;
 }
@@ -1322,23 +1361,43 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 addEventListener('resize', fitAll);
 
 // ---------- фон: тонкие светящиеся контуры мячей, звёзд и монет медленно всплывают и вращаются ----------
-(function floaters() {
+(function floaters() {  // плавающие значки фона: три глубины, плавное покачивание, без тяжёлых фильтров
   const box = document.getElementById('floaters'); if (!box) return;
-  const shapes = [
-    '<circle cx="12" cy="12" r="10"/><path d="M12 7.5l4.3 3.1-1.6 5h-5.4l-1.6-5z"/><path d="M12 2v5.5M21.5 9.5l-5.2 1.1M2.5 9.5l5.2 1.1M6.3 20l2.4-4.4M17.7 20l-2.4-4.4"/>',
-    '<path d="M12 2.5l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/>',
-    '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.5"/><path d="M12 8.5l1.1 2.3 2.5.3-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.3z"/>',
-    '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="1.5 2"/>',
-    '<path d="M6 4h12v4a6 6 0 0 1-12 0z"/><path d="M6 6H3v1.5A3.5 3.5 0 0 0 6.5 11M18 6h3v1.5A3.5 3.5 0 0 1 17.5 11M10 14h4l-.5 3h-3zM8 17h8v3H8z"/>'];
-  const cols = ['#ff8a3d', '#ff4d6d', '#3cf08c', '#ffd166', '#a78bfa'];
-  let html = '';
-  for (let i = 0; i < 14; i++) {
-    const size = 22 + Math.random() * 34, dur = 26 + Math.random() * 30, delay = -Math.random() * dur;
-    const c = cols[i % cols.length], sh = shapes[i % shapes.length];
-    html += `<div class="fl" style="left:${(i * 7.3 + Math.random() * 6) % 100}%;width:${size}px;height:${size}px;--fc:${c};--dx:${(Math.random() * 80 - 40).toFixed(0)}px;
-      animation-duration:${dur.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s;opacity:${(.18 + Math.random() * .22).toFixed(2)};filter:drop-shadow(0 0 6px ${c})">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="animation-duration:${(dur * 1.4).toFixed(1)}s;animation-direction:${i % 2 ? 'reverse' : 'normal'}">${sh}</svg></div>`;
-  }
+  const ICONS = [
+    // футбольный мяч
+    '<circle cx="12" cy="12" r="9.5"/><path d="M12 8.1l3.5 2.6-1.3 4.1H9.8l-1.3-4.1z" fill="currentColor" fill-opacity=".35"/><path d="M12 2.5v5.6M15.5 10.7l5.5-1.8M14.2 14.8l3.4 4.6M9.8 14.8l-3.4 4.6M8.5 10.7L3 8.9"/>',
+    // баскетбольный мяч
+    '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5v19M5.2 5.4c3 2.6 3 10.6 0 13.2M18.8 5.4c-3 2.6-3 10.6 0 13.2"/>',
+    // хоккейная шайба
+    '<ellipse cx="12" cy="9.2" rx="8.5" ry="3.3" fill="currentColor" fill-opacity=".18"/><path d="M3.5 9.2v4.9c0 1.8 3.8 3.3 8.5 3.3s8.5-1.5 8.5-3.3V9.2"/><path d="M3.5 11.7c0 1.8 3.8 3.3 8.5 3.3s8.5-1.5 8.5-3.3" stroke-opacity=".45"/>',
+    // монета с рублём
+    '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.9" stroke-opacity=".5"/><path d="M10.2 16.6V7.4h3a2.4 2.4 0 0 1 0 4.8H8.7M8.7 14.4h4.4"/>',
+    // купон ставки
+    '<path d="M3.5 6.5h17v3.3a2.2 2.2 0 0 0 0 4.4v3.3h-17v-3.3a2.2 2.2 0 0 0 0-4.4z"/><path d="M15.2 6.5v11" stroke-dasharray="1.3 1.8"/><path d="M6.8 10.3h5M6.8 13.7h3.3"/>',
+    // кубок
+    '<path d="M7 4h10v4.6a5 5 0 0 1-10 0z" fill="currentColor" fill-opacity=".18"/><path d="M7 5.5H4v1.3A3.3 3.3 0 0 0 7.3 10.1M17 5.5h3v1.3a3.3 3.3 0 0 1-3.3 3.3M10.4 13.5h3.2l-.4 3h-2.4zM8.5 16.5h7V20h-7z"/>',
+    // график роста
+    '<path d="M3.5 20.5h17"/><path d="M5 16.5l4.4-4.6 3.4 2.9 6.2-7.3"/><path d="M15.3 7.5H19v3.7"/><circle cx="9.4" cy="11.9" r="1.1" fill="currentColor"/><circle cx="12.8" cy="14.8" r="1.1" fill="currentColor"/>',
+    // звезда
+    '<path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor" fill-opacity=".16"/>'];
+  const COLS = ['#ff8a3d', '#ff4f8b', '#39ff14', '#ffee00', '#22d3ee', '#a78bfa'];
+  // глубины: [сколько, размер от–до, прозрачность от–до, время подъёма от–до (с)]
+  const TIERS = [[8, 15, 22, .14, .2, 56, 74], [7, 24, 34, .22, .32, 38, 50], [4, 38, 52, .3, .42, 26, 34]];
+  const total = TIERS.reduce((a, t) => a + t[0], 0);
+  const slots = [...Array(total).keys()].sort(() => Math.random() - .5);  // равномерно по ширине, без кучкования
+  const R = (a, b) => a + Math.random() * (b - a);
+  let html = '', n = 0;
+  TIERS.forEach(([cnt, s0, s1, o0, o1, d0, d1], tier) => {
+    for (let j = 0; j < cnt; j++, n++) {
+      const size = R(s0, s1), dur = R(d0, d1), c = COLS[(n * 5 + tier) % COLS.length], ic = ICONS[(n * 3 + tier) % ICONS.length];
+      const left = (slots[n] + .5) / total * 100 + R(-2, 2), sway = R(10, 24), base = R(-30, 30);
+      html += `<div class="fl" style="left:${left.toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;--fc:${c};--dx:${R(-50, 50).toFixed(0)}px;
+        animation-duration:${dur.toFixed(1)}s;animation-delay:${(-Math.random() * dur).toFixed(1)}s;opacity:${R(o0, o1).toFixed(2)};z-index:${tier}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+          style="--r0:${(base - sway).toFixed(0)}deg;--r1:${(base + sway).toFixed(0)}deg;animation-duration:${R(5, 9).toFixed(1)}s">
+          <g stroke-width="4.2" stroke-opacity=".16">${ic}</g><g stroke-width="${tier === 2 ? 1.25 : 1.5}">${ic}</g></svg></div>`;
+    }
+  });
   box.innerHTML = html;
 })();
 
@@ -1362,15 +1421,11 @@ show(['matches', 'me', 'wheel', 'stats'].includes(start) ? start : 'matches');
 // данные в адресе приложения могут быть устаревшими (кнопка «Приложение» запоминает их на момент выдачи),
 // поэтому сразу спрашиваем у бота актуальные и перерисовываем текущую вкладку
 async function freshState() {
-  if (!(D.api && tg && tg.initData)) return;
+  if (!apiOk()) return;
   try {
-    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 7000);
-    const resp = await fetch(D.api + '/api/state', {method: 'POST', body: JSON.stringify({initData: tg.initData}), signal: ctrl.signal});
-    const j = await resp.json();
+    const j = await api('/api/state', {}, 7000);
     if (!j.ok || !j.d) return;
-    const api = D.api;
-    Object.assign(D, j.d); D.api = j.d.api || api;
-    D.m = D.m || []; D.x = D.x || []; D.a = D.a || {};
+    applyD(j.d);
     if (spinning || $('#modal').classList.contains('on')) return;
     const cur = (document.querySelector('.tab.on') || {}).dataset;
     if (cur && cur.t) { const y = scrollY; ({matches: viewMatches, me: () => viewMe(), wheel: viewWheel, stats: viewStats})[cur.t](); scrollTo(0, y); }
