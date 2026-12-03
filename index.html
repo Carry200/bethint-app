@@ -474,6 +474,49 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 @keyframes kick{from{transform:translateY(0) scale(1,1)}to{transform:translateY(5px) scale(1.12,.84)}}
 .mc.blaze{animation:blaze 1.9s ease-out}
 @keyframes blaze{0%{box-shadow:0 0 0 0 rgba(255,120,30,0)}20%,70%{box-shadow:0 0 0 1px rgba(255,160,60,.75),0 0 46px rgba(255,90,20,.55),inset 0 0 40px rgba(255,120,30,.18)}100%{box-shadow:0 0 0 0 rgba(255,120,30,0)}}
+/* база клиентов (админ) */
+.tabs.five{grid-template-columns:repeat(5,1fr);gap:2px}.tabs.five .tab{font-size:10.5px}.tabs.five .tab svg{width:21px;height:21px}
+.ctiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ctile{background:var(--stand);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;min-width:0}
+.ctile small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.ctile b{display:block;font-family:var(--disp);font-size:21px;font-weight:800;margin:6px 0 3px;white-space:nowrap}
+.ctile em{display:block;font-style:normal;color:var(--mut2);font-size:11.5px}
+.csearch{position:relative;margin:14px 0 10px}.csearch svg{position:absolute;left:14px;top:14px;width:18px;height:18px;color:var(--mut)}
+.csearch input{width:100%;height:46px;border-radius:16px;border:1px solid var(--edge);background:var(--stand);color:var(--flood);padding:0 14px 0 42px;font:inherit;font-size:15px;outline:none}
+.csearch input:focus{border-color:rgba(255,138,31,.6)}
+.cfilt{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 -2px;scrollbar-width:none}.cfilt::-webkit-scrollbar{display:none}
+.cfilt button{flex:none;height:34px;padding:0 13px;border-radius:99px;border:1px solid var(--edge);background:var(--stand);color:var(--mut2);font:inherit;font-size:13px;font-weight:700}
+.cfilt button.on{background:var(--flood);color:var(--night);border-color:var(--flood)}
+.csort{display:flex;align-items:center;gap:8px;margin:10px 0 4px;color:var(--mut);font-size:13px}
+.csort select{flex:1;height:38px;border-radius:12px;border:1px solid var(--edge);background:var(--stand);color:var(--flood);font:inherit;font-size:13.5px;padding:0 10px}
+.cref{width:38px;height:38px;border-radius:12px;border:1px solid var(--edge);background:var(--stand);color:var(--mut2);display:grid;place-items:center}
+.cref svg{width:18px;height:18px}.cref.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ccount{color:var(--mut);font-size:12.5px;margin:10px 0 8px}
+.crow{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;margin-bottom:8px;border-radius:18px;background:var(--stand);border:1px solid var(--edge);cursor:pointer}
+.crow:active{transform:scale(.985)}
+.cava{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:17px;color:var(--rc);
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--rc) 35%,transparent),rgba(255,255,255,.03));border:1.5px solid color-mix(in srgb,var(--rc) 60%,transparent)}
+.cava.big{width:64px;height:64px;font-size:26px}
+.cmain{flex:1;min-width:0}.cn{display:flex;align-items:center;gap:6px;min-width:0}.cn b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cid{color:var(--mut);font-size:12.5px;margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cid a{color:var(--or2);text-decoration:none;cursor:pointer}
+.crole{flex:none;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08);color:var(--mut2)}
+.crole.admin{background:rgba(255,138,31,.16);color:var(--or2)}.crole.tester{background:rgba(34,211,238,.14);color:var(--cyan)}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ctag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.06);color:var(--mut2);font-size:11.5px;font-weight:600;white-space:nowrap}
+.ctag svg{width:12px;height:12px}.ctag.on{background:rgba(43,217,107,.13);color:var(--pitch);font-weight:700}
+.cside{flex:none;text-align:right}.cside b{display:block;font-size:14px;font-weight:800;white-space:nowrap}.cside small{color:var(--mut);font-size:11.5px}
+.cback{height:44px;margin:0 0 16px}
+.chead{display:flex;gap:14px;align-items:center}.chead>div{min-width:0}.chead h1{font-size:23px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chead .crole{display:inline-block;margin-top:6px}
+.ccopy{width:26px;height:26px;border-radius:8px;border:1px solid var(--edge);background:var(--stand2);color:var(--mut2);display:grid;place-items:center}.ccopy svg{width:14px;height:14px}
+.cnone{color:var(--mut);font-size:13.5px}
+.cbuys{margin-top:12px;border-top:1px solid var(--edge)}
+.cbuys>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--edge);font-size:13.5px}
+.cbuys>div:last-child{border-bottom:none}.cbuys small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}.cbuys b{white-space:nowrap}
+.cpeople{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.cperson{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-top:8px;border-radius:12px;border:1px solid var(--edge);
+  background:var(--stand2);color:var(--flood);font:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer}
+.cpeople .cperson{margin-top:0}.cperson small{color:var(--mut);font-size:11.5px;font-weight:600}
 /* режим показа: на экране только матчи */
 body:not(.ready) .top,body:not(.ready) .tabs{visibility:hidden}
 body.fxshow{padding-top:0;padding-bottom:0}
@@ -2299,15 +2342,140 @@ addEventListener('resize', fitAll);
   box.innerHTML = html;
 })();
 
+// ---------- База клиентов (только для админа) ----------
+const CRM = {d: null, q: '', f: 'all', s: 'last', err: '', busy: 0};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const ROLE_T = {admin: 'Админ', tester: 'Тестер', client: 'Клиент'};
+const CRM_F = [['all', 'Все'], ['sub', 'С подпиской'], ['nosub', 'Без подписки'], ['paid', 'Платили'], ['ref', 'Приводят друзей'], ['new', 'Новые за 7 дней']];
+const CRM_S = [['last', 'Недавно заходили'], ['first', 'Новые сначала'], ['paid', 'Больше заплатили'], ['left', 'Больше дней подписки'],
+  ['inv', 'Больше привели'], ['bets', 'Больше ставок']];
+const people = n => n % 10 === 1 && n % 100 !== 11 ? 'человек' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'человека' : 'человек');
+const cname = c => c.name || (c.un ? '@' + c.un : 'Без имени');
+function crmAva(c, big) {
+  const col = (RANKS[c.ri] || RANKS[0])[2], ch = (cname(c).replace('@', '')[0] || '?').toUpperCase();
+  return `<div class="cava${big ? ' big' : ''}" style="--rc:${col}">${esc(ch)}</div>`;
+}
+async function crmLoad() {
+  if (CRM.busy) return;
+  if (!apiOk()) { CRM.err = 'Откройте приложение из бота — без этого база не загрузится.'; viewClients(); return; }
+  CRM.busy = 1; CRM.err = '';
+  try {
+    const j = await api('/api/admin/clients', {}, 12000);
+    if (j && j.ok) CRM.d = j; else CRM.err = (j && j.error) || 'Бот не ответил. Попробуйте ещё раз.';
+  } catch (e) { CRM.err = 'Бот сейчас недоступен. Проверьте, что он запущен на компьютере.'; }
+  CRM.busy = 0;
+  if ((document.querySelector('.tab.on') || {}).dataset?.t === 'clients' && !$('#ccard')) viewClients();
+}
+function viewClients() {
+  const d = CRM.d;
+  if (!d) {
+    $('#view').innerHTML = `<h1>Клиенты</h1><div class="lead">База всех, кто пользуется BetHint</div>
+      ${CRM.err ? `<div class="beta">${I.info}<span>${esc(CRM.err)}</span></div><button class="btn ghost" onclick="crmLoad()">Загрузить ещё раз</button>`
+        : '<div class="empty">Загружаю базу…</div>'}`;
+    if (!CRM.err) crmLoad();
+    return;
+  }
+  const t = d.totals;
+  const tile = (k, v, e) => `<div class="ctile"><small>${k}</small><b class="fit">${v}</b>${e ? `<em>${e}</em>` : ''}</div>`;
+  $('#view').innerHTML = `<h1>Клиенты</h1><div class="lead">База всех, кто пользуется BetHint · на ${esc(d.at)}</div>
+  <div class="ctiles">
+    ${tile('Всего в базе', sp(t.all), `клиентов ${sp(t.clients)}`)}
+    ${tile('С подпиской сейчас', sp(t.active), t.all ? Math.round(t.active / t.all * 100) + '% базы' : '')}
+    ${tile('Новых за 7 дней', sp(t.new7), `заходили за сутки: ${sp(t.seen24)}`)}
+    ${tile('Оплачено всего', rub(t.paid), `покупали: ${sp(t.buyers)} ${people(t.buyers)}`)}
+    ${tile('Пришли по ссылкам', sp(t.refs), 'по реферальной программе')}
+    ${tile('Ставок в статистике', sp(t.bets), 'у всех клиентов')}
+  </div>
+  <div class="beta">${I.info}<span>Идёт бета-тест: оплата не подключена, суммы — по тестовым подключениям тарифов.</span></div>
+  <div class="csearch">${ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input id="cq" type="search" placeholder="Имя, @username или ID" value="${esc(CRM.q)}" oninput="CRM.q=this.value;crmList()"></div>
+  <div class="cfilt">${CRM_F.map(([k, n]) => `<button class="${CRM.f === k ? 'on' : ''}" onclick="CRM.f='${k}';viewClients()">${n}</button>`).join('')}</div>
+  <div class="csort"><span>Сортировка</span><select onchange="CRM.s=this.value;crmList()">${CRM_S.map(([k, n]) => `<option value="${k}"${CRM.s === k ? ' selected' : ''}>${n}</option>`).join('')}</select>
+    <button class="cref" onclick="crmRefresh(this)" aria-label="Обновить">${ic('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>')}</button></div>
+  <div id="clist"></div>`;
+  crmList();
+}
+function crmRefresh(b) { b.classList.add('spin'); haptic('impactOccurred', 'light'); CRM.d = null; crmLoad(); }
+function crmList() {
+  const box = $('#clist'); if (!box || !CRM.d) return;
+  const q = CRM.q.trim().toLowerCase().replace(/^@/, ''), wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  let L = CRM.d.users.filter(c => {
+    if (q && !(c.name.toLowerCase().includes(q) || c.un.toLowerCase().includes(q) || String(c.id).includes(q))) return false;
+    return ({all: 1, sub: c.plans.length, nosub: !c.plans.length, paid: c.nb, ref: c.inv.length, new: c.fs >= wk})[CRM.f];
+  });
+  const key = {last: c => c.ls, first: c => c.fs, paid: c => c.paid, left: c => c.left, inv: c => c.inv.length, bets: c => c.bets.n}[CRM.s];
+  L = L.slice().sort((a, b) => { const x = key(a), y = key(b); return x < y ? 1 : x > y ? -1 : 0; });
+  box.innerHTML = `<div class="ccount">${L.length ? `Показано: ${sp(L.length)}` : ''}</div>` + (L.length ? L.map(c => `
+    <div class="crow" onclick="crmCard(${c.id})">${crmAva(c)}
+      <div class="cmain"><div class="cn"><b>${esc(cname(c))}</b>${c.role !== 'client' ? `<span class="crole ${c.role}">${ROLE_T[c.role]}</span>` : ''}</div>
+        <div class="cid">${c.un ? '@' + esc(c.un) + ' · ' : ''}ID ${c.id}</div>
+        <div class="ctags">${c.plans.length ? c.plans.map(p => `<span class="ctag on">${esc(p.t)} · ${p.left}${NB}${days(p.left)}</span>`).join('') : '<span class="ctag">Нет подписки</span>'}
+          ${c.inv.length ? `<span class="ctag">${I.gift}${c.inv.length}</span>` : ''}${c.bets.n ? `<span class="ctag">${I.chart}${c.bets.n}</span>` : ''}</div></div>
+      <div class="cside"><b>${c.paid ? rub(c.paid) : '—'}</b><small>${esc((c.last || '').slice(0, 10)) || '—'}</small></div></div>`).join('')
+    : '<div class="empty">Никого не нашлось. Измените поиск или фильтр.</div>');
+}
+function crmCard(id) {
+  const c = CRM.d && CRM.d.users.find(x => x.id === id); if (!c) return;
+  haptic('selectionChanged');
+  const sect = (h, s) => `<div class="sect"><h2>${h}</h2><span>${s || ''}</span></div>`;
+  const kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+  const who = p => `<button class="cperson" onclick="crmCard(${p.id})">${esc(p.name || 'ID ' + p.id)}<small>ID ${p.id}</small></button>`;
+  const b = c.bets, coins = c.coins || {};
+  $('#view').innerHTML = `<div id="ccard"><button class="btn ghost cback" onclick="crmBack()">${I.back}К списку клиентов</button>
+  <div class="chead">${crmAva(c, 1)}<div><h1 class="fit">${esc(cname(c))}</h1>
+    <div class="cid">${c.un ? `<a onclick="crmTg('${esc(c.un)}')">@${esc(c.un)}</a> · ` : ''}ID ${c.id} <button class="ccopy" onclick="crmCopy('${c.id}')">${I.copy}</button></div>
+    <span class="crole ${c.role}">${ROLE_T[c.role]}</span></div></div>
+
+  ${sect('Подписка', c.plans.length ? 'активна' : 'нет')}
+  <div class="panel">${c.plans.length ? c.plans.map(p => kv(esc(p.t), `до ${p.until} · ${p.left}${NB}${days(p.left)}`)).join('') : '<div class="cnone">Сейчас нет активной подписки</div>'}
+    ${kv('Всего куплено дней', sp(c.pd))}</div>
+
+  ${sect('Оплаты', c.nb ? `${c.nb} ${c.nb === 1 ? 'покупка' : c.nb < 5 ? 'покупки' : 'покупок'}` : 'не было')}
+  <div class="panel">${kv('Заплатил всего', c.paid ? rub(c.paid) : '0' + NB + '₽')}
+    ${c.buys.length ? `<div class="cbuys">${c.buys.map(x => `<div><span>${esc(x.t)} · ${x.w === 4 ? 'месяц' : x.w + NB + 'нед.'}<small>${esc(x.at)}</small></span><b>${rub(x.price)}</b></div>`).join('')}</div>` : ''}</div>
+
+  ${sect('Рефералы', `привёл ${c.inv.length} ${people(c.inv.length)}`)}
+  <div class="panel">${kv('Кто пригласил', c.rb ? '' : 'пришёл сам')}${c.rb ? who(c.rb) : ''}
+    ${kv('Пришли по его ссылке', sp(c.inv.length))}${kv('Из них оформили подписку', sp(c.refs))}
+    ${c.inv.length ? `<div class="cpeople">${c.inv.map(who).join('')}</div>` : ''}</div>
+
+  ${sect('Ставки', 'статистика клиента')}
+  <div class="panel">${b.n ? kv('Всего ставок', sp(b.n)) + kv('Выигрыши / проигрыши', `${b.w} / ${b.l}`) + kv('Ждут результата', sp(b.p))
+      + kv('Поставлено (рассчитанные)', rub(b.staked)) + kv('Прибыль', `<span style="color:${b.profit >= 0 ? 'var(--pitch)' : 'var(--red)'}">${rub(b.profit, 1)}</span>`)
+      + kv('ROI', b.roi == null ? '—' : pct(b.roi)) + kv('Проходимость', b.hit == null ? '—' : Math.round(b.hit * 100) + '%')
+    : '<div class="cnone">Ставок в статистике пока нет</div>'}</div>
+
+  ${sect('Ранг и монеты', '')}
+  <div class="panel">${kv('Ранг', `<span style="color:${(RANKS[c.ri] || RANKS[0])[2]}">${esc(c.rank)}</span> · ${c.pts}${NB}${pts(c.pts)}`)}
+    ${kv('Монеты', `бронза ${String(coins.b || 0).replace('.', ',')} · серебро ${String(coins.s || 0).replace('.', ',')} · золото ${String(coins.g || 0).replace('.', ',')}`)}
+    ${kv('Прокрутов колеса', sp(c.spins))}
+    ${c.lspins.length ? `<div class="cbuys">${c.lspins.map(x => `<div><span>${esc(x.label)}<small>${esc(x.at)}</small></span></div>`).join('')}</div>` : ''}</div>
+
+  ${sect('Активность', '')}
+  <div class="panel">${kv('Первый визит', esc(c.first || '—'))}${kv('Последний визит', esc(c.last || '—'))}
+    ${c.budgets && Object.keys(c.budgets).length ? kv('Бюджеты', ['day', 'sel', 'exp'].filter(k => c.budgets[k]).map(k => ({day: 'МД', sel: 'Подб.', exp: 'Экспр.'})[k] + ' ' + rub(c.budgets[k])).join(' · ')) : ''}</div></div>`;
+  scrollTo(0, 0);
+  typeof fitAll === 'function' && fitAll();
+}
+function crmBack() { viewClients(); }
+function crmTg(un) { const l = 'https://t.me/' + un; if (tg && tg.openTelegramLink) tg.openTelegramLink(l); else open(l, '_blank'); }
+function crmCopy(t) {
+  const ok = () => { haptic('notificationOccurred', 'success'); toastMsg('ID скопирован'); };
+  try { navigator.clipboard.writeText(t).then(ok, () => toastMsg('Не удалось скопировать', 1)); } catch (e) { toastMsg('Не удалось скопировать', 1); }
+}
+
 // ---------- навигация ----------
 const TABS = [['matches', 'Матчи', I.ball], ['me', 'Кабинет', I.user], ['wheel', 'Колесо', I.wheel], ['stats', 'Статистика', I.chart]];
+if (D.u && D.u.r === 'admin') {  // админу — пятая вкладка с базой клиентов
+  TABS.push(['clients', 'Клиенты', ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.6 3.6-5.5 6.5-5.5s5.3 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.6.8 2.8 2.5 3.5 5.2"/>')]);
+  $('#tabs').classList.add('five');
+}
 $('#tabs').innerHTML = TABS.map(([k, t, i]) => `<div class="tab" data-t="${k}" role="button" tabindex="0">${i}<span>${t}</span></div>`).join('');
 function show(t, anchor) {
   if (spinning) return;
   cancelAnimationFrame(raf);
   document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.dataset.t === t));
   if (t === 'matches') fxGo = 1;
-  ({matches: viewMatches, me: () => viewMe(anchor), wheel: viewWheel, stats: viewStats})[t]();
+  ({matches: viewMatches, me: () => viewMe(anchor), wheel: viewWheel, stats: viewStats, clients: viewClients})[t]();
   if (!anchor) scrollTo(0, 0);
   haptic('selectionChanged');
 }
@@ -2315,7 +2483,7 @@ document.querySelectorAll('.tab').forEach(e => e.onclick = () => show(e.dataset.
 if (D.u && D.u.r === 'admin') $('#chip').innerHTML = '<i></i>Админ';
 let start = new URLSearchParams(location.hash.slice(1)).get('tab') || 'matches';
 if (start === 'day' || start === 'list') { sub = start === 'day' ? 'day' : 'sel'; start = 'matches'; }
-show(['matches', 'me', 'wheel', 'stats'].includes(start) ? start : 'matches');
+show(['matches', 'me', 'wheel', 'stats'].concat(D.u && D.u.r === 'admin' ? ['clients'] : []).includes(start) ? start : 'matches');
 document.body.classList.add('ready');  // до этого шапка и меню скрыты — чтобы не мелькали перед показом
 
 // данные в адресе приложения могут быть устаревшими (кнопка «Приложение» запоминает их на момент выдачи),
@@ -2333,7 +2501,7 @@ async function freshState() {
 }
 function rerender() {  // перерисовать текущую вкладку, не сбивая прокрутку
   const cur = (document.querySelector('.tab.on') || {}).dataset;
-  if (cur && cur.t) { const y = scrollY; ({matches: viewMatches, me: () => viewMe(), wheel: viewWheel, stats: viewStats})[cur.t](); scrollTo(0, y); }
+  if (cur && cur.t) { const y = scrollY; ({matches: viewMatches, me: () => viewMe(), wheel: viewWheel, stats: viewStats, clients: () => {}})[cur.t](); scrollTo(0, y); }
 }
 freshState();
 </script>
