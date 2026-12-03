@@ -500,7 +500,8 @@ h2{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.2px}
 .cmain{flex:1;min-width:0}.cn{display:flex;align-items:center;gap:6px;min-width:0}.cn b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cid{color:var(--mut);font-size:12.5px;margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cid a{color:var(--or2);text-decoration:none;cursor:pointer}
 .crole{flex:none;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08);color:var(--mut2)}
-.crole.admin{background:rgba(255,138,31,.16);color:var(--or2)}.crole.tester{background:rgba(34,211,238,.14);color:var(--cyan)}
+.crole.admin{background:rgba(255,138,31,.16);color:var(--or2)}.crole.blk{background:rgba(255,77,94,.15);color:var(--red)}.crow.blk{opacity:.6}
+.cact{height:48px}.cact.del{color:var(--red);border-color:rgba(255,77,94,.35)}.cact svg{width:18px;height:18px}.crole.tester{background:rgba(34,211,238,.14);color:var(--cyan)}
 .ctags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .ctag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.06);color:var(--mut2);font-size:11.5px;font-weight:600;white-space:nowrap}
 .ctag svg{width:12px;height:12px}.ctag.on{background:rgba(43,217,107,.13);color:var(--pitch);font-weight:700}
@@ -2346,7 +2347,7 @@ addEventListener('resize', fitAll);
 const CRM = {d: null, q: '', f: 'all', s: 'last', err: '', busy: 0};
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const ROLE_T = {admin: 'Админ', tester: 'Тестер', client: 'Клиент'};
-const CRM_F = [['all', 'Все'], ['sub', 'С подпиской'], ['nosub', 'Без подписки'], ['paid', 'Платили'], ['ref', 'Приводят друзей'], ['new', 'Новые за 7 дней']];
+const CRM_F = [['all', 'Все'], ['sub', 'С подпиской'], ['nosub', 'Без подписки'], ['paid', 'Платили'], ['ref', 'Приводят друзей'], ['new', 'Новые за 7 дней'], ['blk', 'Заблокированы']];
 const CRM_S = [['last', 'Недавно заходили'], ['first', 'Новые сначала'], ['paid', 'Больше заплатили'], ['left', 'Больше дней подписки'],
   ['inv', 'Больше привели'], ['bets', 'Больше ставок']];
 const people = n => n % 10 === 1 && n % 100 !== 11 ? 'человек' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'человека' : 'человек');
@@ -2379,7 +2380,7 @@ function viewClients() {
   const tile = (k, v, e) => `<div class="ctile"><small>${k}</small><b class="fit">${v}</b>${e ? `<em>${e}</em>` : ''}</div>`;
   $('#view').innerHTML = `<h1>Клиенты</h1><div class="lead">База всех, кто пользуется BetHint · на ${esc(d.at)}</div>
   <div class="ctiles">
-    ${tile('Всего в базе', sp(t.all), `клиентов ${sp(t.clients)}`)}
+    ${tile('Всего в базе', sp(t.all), `клиентов ${sp(t.clients)}` + (t.blocked ? ` · заблокировано ${sp(t.blocked)}` : ''))}
     ${tile('С подпиской сейчас', sp(t.active), t.all ? Math.round(t.active / t.all * 100) + '% базы' : '')}
     ${tile('Новых за 7 дней', sp(t.new7), `заходили за сутки: ${sp(t.seen24)}`)}
     ${tile('Оплачено всего', rub(t.paid), `покупали: ${sp(t.buyers)} ${people(t.buyers)}`)}
@@ -2400,13 +2401,13 @@ function crmList() {
   const q = CRM.q.trim().toLowerCase().replace(/^@/, ''), wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
   let L = CRM.d.users.filter(c => {
     if (q && !(c.name.toLowerCase().includes(q) || c.un.toLowerCase().includes(q) || String(c.id).includes(q))) return false;
-    return ({all: 1, sub: c.plans.length, nosub: !c.plans.length, paid: c.nb, ref: c.inv.length, new: c.fs >= wk})[CRM.f];
+    return ({all: 1, sub: c.plans.length, nosub: !c.plans.length, paid: c.nb, ref: c.inv.length, new: c.fs >= wk, blk: c.blk})[CRM.f];
   });
   const key = {last: c => c.ls, first: c => c.fs, paid: c => c.paid, left: c => c.left, inv: c => c.inv.length, bets: c => c.bets.n}[CRM.s];
   L = L.slice().sort((a, b) => { const x = key(a), y = key(b); return x < y ? 1 : x > y ? -1 : 0; });
   box.innerHTML = `<div class="ccount">${L.length ? `Показано: ${sp(L.length)}` : ''}</div>` + (L.length ? L.map(c => `
-    <div class="crow" onclick="crmCard(${c.id})">${crmAva(c)}
-      <div class="cmain"><div class="cn"><b>${esc(cname(c))}</b>${c.role !== 'client' ? `<span class="crole ${c.role}">${ROLE_T[c.role]}</span>` : ''}</div>
+    <div class="crow${c.blk ? ' blk' : ''}" onclick="crmCard(${c.id})">${crmAva(c)}
+      <div class="cmain"><div class="cn"><b>${esc(cname(c))}</b>${c.role !== 'client' ? `<span class="crole ${c.role}">${ROLE_T[c.role]}</span>` : ''}${c.blk ? '<span class="crole blk">Заблокирован</span>' : ''}</div>
         <div class="cid">${c.un ? '@' + esc(c.un) + ' · ' : ''}ID ${c.id}</div>
         <div class="ctags">${c.plans.length ? c.plans.map(p => `<span class="ctag on">${esc(p.t)} · ${p.left}${NB}${days(p.left)}</span>`).join('') : '<span class="ctag">Нет подписки</span>'}
           ${c.inv.length ? `<span class="ctag">${I.gift}${c.inv.length}</span>` : ''}${c.bets.n ? `<span class="ctag">${I.chart}${c.bets.n}</span>` : ''}</div></div>
@@ -2423,7 +2424,7 @@ function crmCard(id) {
   $('#view').innerHTML = `<div id="ccard"><button class="btn ghost cback" onclick="crmBack()">${I.back}К списку клиентов</button>
   <div class="chead">${crmAva(c, 1)}<div><h1 class="fit">${esc(cname(c))}</h1>
     <div class="cid">${c.un ? `<a onclick="crmTg('${esc(c.un)}')">@${esc(c.un)}</a> · ` : ''}ID ${c.id} <button class="ccopy" onclick="crmCopy('${c.id}')">${I.copy}</button></div>
-    <span class="crole ${c.role}">${ROLE_T[c.role]}</span></div></div>
+    <span class="crole ${c.role}">${ROLE_T[c.role]}</span>${c.blk ? ` <span class="crole blk">Заблокирован${c.bat ? ' ' + esc(c.bat) : ''}</span>` : ''}</div></div>
 
   ${sect('Подписка', c.plans.length ? 'активна' : 'нет')}
   <div class="panel">${c.plans.length ? c.plans.map(p => kv(esc(p.t), `до ${p.until} · ${p.left}${NB}${days(p.left)}`)).join('') : '<div class="cnone">Сейчас нет активной подписки</div>'}
@@ -2452,11 +2453,37 @@ function crmCard(id) {
 
   ${sect('Активность', '')}
   <div class="panel">${kv('Первый визит', esc(c.first || '—'))}${kv('Последний визит', esc(c.last || '—'))}
-    ${c.budgets && Object.keys(c.budgets).length ? kv('Бюджеты', ['day', 'sel', 'exp'].filter(k => c.budgets[k]).map(k => ({day: 'МД', sel: 'Подб.', exp: 'Экспр.'})[k] + ' ' + rub(c.budgets[k])).join(' · ')) : ''}</div></div>`;
+    ${c.budgets && Object.keys(c.budgets).length ? kv('Бюджеты', ['day', 'sel', 'exp'].filter(k => c.budgets[k]).map(k => ({day: 'МД', sel: 'Подб.', exp: 'Экспр.'})[k] + ' ' + rub(c.budgets[k])).join(' · ')) : ''}</div>
+  ${c.role === 'admin' ? '' : `${sect('Управление', '')}
+  <div class="panel"><div class="cnone">${c.blk ? 'Клиент заблокирован: бот ему не отвечает, приложение не открывается.' : 'Заблокированный клиент не сможет пользоваться ботом и приложением, пока вы его не разблокируете.'}</div>
+    <button class="btn ghost cact" onclick="crmAct(${c.id}, '${c.blk ? 'unblock' : 'block'}')">${c.blk ? I.check + 'Разблокировать' : I.lock + 'Заблокировать'}</button>
+    <button class="btn ghost cact del" onclick="crmAct(${c.id}, 'delete')">${I.x}Удалить из базы</button>
+    <div class="hint">${I.info}Удаление стирает профиль, подписки, оплаты и статистику клиента. Если он снова напишет боту, то появится в базе как новый — чтобы не пускать его, лучше заблокировать.</div></div>`}</div>`;
   scrollTo(0, 0);
   typeof fitAll === 'function' && fitAll();
 }
 function crmBack() { viewClients(); }
+function crmAsk(text, yes) {  // подтверждение: окно Telegram, а вне Telegram — обычное окно браузера
+  if (tg && tg.showConfirm) { try { tg.showConfirm(text, ok => ok && yes()); return; } catch (e) {} }
+  if (confirm(text)) yes();
+}
+function crmAct(id, act) {
+  const c = CRM.d && CRM.d.users.find(x => x.id === id); if (!c) return;
+  const q = {block: `Заблокировать ${cname(c)}? Бот перестанет ему отвечать.`, unblock: `Разблокировать ${cname(c)}?`,
+    delete: `Удалить ${cname(c)} из базы? Профиль, подписки, оплаты и статистика будут стёрты без возврата.`}[act];
+  crmAsk(q, async () => {
+    document.querySelectorAll('.cact').forEach(b => b.disabled = true);
+    try {
+      const j = await api('/api/admin/client', {id, act}, 12000);
+      if (!j || !j.ok) throw new Error((j && j.error) || 'Не получилось. Попробуйте ещё раз.');
+      CRM.d = j; haptic('notificationOccurred', 'success'); toastMsg(j.msg || 'Готово');
+      if (act === 'delete') viewClients(); else crmCard(id);
+    } catch (e) {
+      toastMsg(e.message && !/fetch|abort/i.test(e.message) ? e.message : 'Бот сейчас недоступен.', 1);
+      document.querySelectorAll('.cact').forEach(b => b.disabled = false);
+    }
+  });
+}
 function crmTg(un) { const l = 'https://t.me/' + un; if (tg && tg.openTelegramLink) tg.openTelegramLink(l); else open(l, '_blank'); }
 function crmCopy(t) {
   const ok = () => { haptic('notificationOccurred', 'success'); toastMsg('ID скопирован'); };
